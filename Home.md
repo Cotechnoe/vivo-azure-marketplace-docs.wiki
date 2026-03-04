@@ -8,13 +8,16 @@ VIVO is an open-source research networking platform used by universities and res
 
 ## Quick Start
 
+VIVO is available directly from the [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com). Once deployed, follow these steps:
+
 | Step | Description | Page |
 |------|-------------|------|
-| 1 | Deploy a VIVO VM from the Azure Portal | [[Deploying from the Azure Portal]] |
-| 2 | Connect to the VM via SSH | [[SSH Connection]] |
-| 3 | Verify services are running | [[Post-Deployment Verification]] |
-| 4 | Configure VIVO settings | [[Configuring VIVO]] |
-| 5 | Troubleshoot common issues | [[Troubleshooting]] |
+| 1 | Connect to the VM via SSH | [[SSH Connection]] |
+| 2 | Verify services are running | [[Post-Deployment Verification]] |
+| 3 | Configure VIVO settings | [[Configuring VIVO]] |
+| 4 | Load sample data to explore features | [[Loading Sample Data]] |
+| 5 | Explore the VIVO interface | [[Exploring VIVO]] |
+| 6 | Troubleshoot common issues | [[Troubleshooting]] |
 
 ---
 
@@ -59,10 +62,11 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Wiki Pages
 
-- [[Deploying from the Azure Portal]] — Step-by-step guide using the ARM template
 - [[SSH Connection]] — How to connect to the VM using a PEM key
 - [[Post-Deployment Verification]] — Validate that all services are running correctly
 - [[Configuring VIVO]] — Update namespace, admin email, languages, and other settings
+- [[Loading Sample Data]] — Load the VIVO sample dataset (with and without i18n)
+- [[Exploring VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin
 - [[Troubleshooting]] — Common errors and their solutions
 
 ---

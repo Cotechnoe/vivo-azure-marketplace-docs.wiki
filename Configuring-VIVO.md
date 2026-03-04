@@ -57,19 +57,82 @@ Or reset it via the VIVO admin interface at `https://<public-ip>/admin/sparql`.
 
 ---
 
-## Language configuration
+## Internationalization (i18n)
 
-Single language (force locale):
+VIVO supports two language modes, automatically configured at deployment time based on the `vivoLanguages` and `vivoLanguageFilter` ARM template parameters.
+
+### Deployment parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `vivoLanguages` | `en_US` | Comma-separated list of locale codes (e.g. `en_US,fr_CA`) |
+| `vivoLanguageFilter` | `false` | Filter RDF data to active locale only (`true` / `false`) |
+
+### Mode 1 — Single locale (one value in `vivoLanguages`)
+
+The UI is locked to the specified locale — no language selector is shown.
+
 ```properties
+# runtime.properties (set automatically on first boot)
 languages.forceLocale = en_US
+RDFService.languageFilter = false
 ```
 
-Multi-language (language selector enabled):
+Use this mode when your instance serves a single-language audience.
+
+### Mode 2 — Multi-locale (two or more values in `vivoLanguages`)
+
+A language selector appears in the VIVO interface. The first locale in the list is the default.
+
 ```properties
+# runtime.properties (set automatically on first boot)
 languages.selectableLocales = en_US, fr_CA
+RDFService.languageFilter = true
 ```
 
-After editing `runtime.properties`, restart Tomcat:
+Use this mode when your RDF data contains `rdfs:label` values in multiple languages and you want users to switch between them.
+
+### RDF language filter
+
+When `vivoLanguageFilter = true` (recommended for multi-locale deployments), VIVO filters RDF triples to return only those matching the active locale. This prevents the interface from displaying mixed-language literals.
+
+Set it to `false` if your data is not consistently tagged with language literals.
+
+### Supported locales
+
+| Locale code | Language |
+|-------------|----------|
+| `en_US` | English (United States) |
+| `fr_CA` | French (Canada) |
+
+> Additional locales require installing the corresponding Vitro/VIVO i18n language pack on the VM before use.
+
+### Changing language settings after deployment
+
+Edit `runtime.properties` directly on the VM:
+
+**Switch to single locale:**
 ```bash
+sudo sed -i \
+  -e 's|^languages\.selectableLocales|#languages.selectableLocales|' \
+  -e 's|^#\?languages\.forceLocale.*|languages.forceLocale = en_US|' \
+  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = false|' \
+  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
 sudo systemctl restart tomcat
+```
+
+**Switch to multi-locale:**
+```bash
+sudo sed -i \
+  -e 's|^languages\.forceLocale|#languages.forceLocale|' \
+  -e 's|^#\?languages\.selectableLocales.*|languages.selectableLocales = en_US, fr_CA|' \
+  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = true|' \
+  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+sudo systemctl restart tomcat
+```
+
+**Verify current i18n settings:**
+```bash
+grep -E "languageFilter|forceLocale|selectableLocales" \
+  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
 ```

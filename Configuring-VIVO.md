@@ -26,10 +26,12 @@ ADMIN_USERNAME=azureuser
 
 ## runtime.properties location
 
-VIVO's main configuration file is located at:
+VIVO's main configuration file is located in the VIVO home directory:
 ```
-/opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+/data/vivo/home/config/runtime.properties
 ```
+
+> This is the `vivo_home_dir/config/runtime.properties` path referenced in the [official VIVO documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization).
 
 ---
 
@@ -41,7 +43,7 @@ The namespace is a permanent identifier for your institution's RDF entities.
 To update it:
 ```bash
 sudo sed -i 's|^Vitro.defaultNamespace.*|Vitro.defaultNamespace = http://vivo.myuniversity.edu/individual/|' \
-  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+  /data/vivo/home/config/runtime.properties
 sudo systemctl restart tomcat
 ```
 
@@ -73,7 +75,7 @@ VIVO supports two language modes, automatically configured at deployment time ba
 The UI is locked to the specified locale — no language selector is shown.
 
 ```properties
-# runtime.properties (set automatically on first boot)
+# /data/vivo/home/config/runtime.properties (set automatically on first boot)
 languages.forceLocale = en_US
 RDFService.languageFilter = false
 ```
@@ -85,27 +87,35 @@ Use this mode when your instance serves a single-language audience.
 A language selector appears in the VIVO interface. The first locale in the list is the default.
 
 ```properties
-# runtime.properties (set automatically on first boot)
+# /data/vivo/home/config/runtime.properties (set automatically on first boot)
 languages.selectableLocales = en_US, fr_CA
 RDFService.languageFilter = true
 ```
 
 Use this mode when your RDF data contains `rdfs:label` values in multiple languages and you want users to switch between them.
 
-### RDF language filter
+### RDF language filter (`RDFService.languageFilter`)
 
-When `vivoLanguageFilter = true` (recommended for multi-locale deployments), VIVO filters RDF triples to return only those matching the active locale. This prevents the interface from displaying mixed-language literals.
+When enabled (`true`), VIVO filters RDF triples to display only values matching the user's active locale. If no exact match is found, VIVO falls back to the closest matching language tag.
 
-Set it to `false` if your data is not consistently tagged with language literals.
+Set it to `false` if your data is not consistently tagged with language literals — untagged strings will always be shown regardless of locale.
+
+> **Note:** Locale codes use an **underscore** in `runtime.properties` (`fr_CA`) but a **hyphen** in RDF data files (`@fr-CA`). This is standard Java i18n behaviour.
 
 ### Supported locales
+
+This Marketplace image ships with language packs for:
 
 | Locale code | Language |
 |-------------|----------|
 | `en_US` | English (United States) |
+| `en_CA` | English (Canada) |
 | `fr_CA` | French (Canada) |
+| `de_DE` | German |
+| `es` | Spanish |
+| `pt_BR` | Portuguese (Brazil) |
 
-> Additional locales require installing the corresponding Vitro/VIVO i18n language pack on the VM before use.
+For other locales, see [Creating new language files](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization) in the official VIVO documentation.
 
 ### Changing language settings after deployment
 
@@ -117,7 +127,7 @@ sudo sed -i \
   -e 's|^languages\.selectableLocales|#languages.selectableLocales|' \
   -e 's|^#\?languages\.forceLocale.*|languages.forceLocale = en_US|' \
   -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = false|' \
-  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+  /data/vivo/home/config/runtime.properties
 sudo systemctl restart tomcat
 ```
 
@@ -127,12 +137,20 @@ sudo sed -i \
   -e 's|^languages\.forceLocale|#languages.forceLocale|' \
   -e 's|^#\?languages\.selectableLocales.*|languages.selectableLocales = en_US, fr_CA|' \
   -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = true|' \
-  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+  /data/vivo/home/config/runtime.properties
 sudo systemctl restart tomcat
 ```
 
 **Verify current i18n settings:**
 ```bash
 grep -E "languageFilter|forceLocale|selectableLocales" \
-  /opt/tomcat/webapps/ROOT/WEB-INF/resources/runtime.properties
+  /data/vivo/home/config/runtime.properties
 ```
+
+---
+
+## References
+
+- [VIVO 1.15.x — Internationalization](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization) (LYRASIS wiki)
+- [Enabling Interface Languages in VIVO as an Administrator](https://wiki.lyrasis.org/display/VIVODOC115x/Enabling+Interface+Languages+in+VIVO+as+an+Administrator)
+- [Using VIVO's i18n Features](https://wiki.lyrasis.org/display/VIVODOC115x/Using+VIVO%27s+Internationalization+%28i18n%29+Features)

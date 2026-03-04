@@ -1,1 +1,75 @@
-Welcome to the vivo-azure-marketplace-docs wiki!
+# VIVO Knowledge Graph — Azure Marketplace Documentation
+
+Welcome to the official documentation for **VIVO Knowledge Graph** deployed via the Microsoft Azure Marketplace.
+
+VIVO is an open-source research networking platform used by universities and research institutions to represent, manage, and share scholarly data as a semantic knowledge graph.
+
+---
+
+## Quick Start
+
+| Step | Description | Page |
+|------|-------------|------|
+| 1 | Deploy a VIVO VM from the Azure Portal | [[Deploying from the Azure Portal]] |
+| 2 | Connect to the VM via SSH | [[SSH Connection]] |
+| 3 | Verify services are running | [[Post-Deployment Verification]] |
+| 4 | Configure VIVO settings | [[Configuring VIVO]] |
+| 5 | Troubleshoot common issues | [[Troubleshooting]] |
+
+---
+
+## Architecture Overview
+
+```
+Internet (HTTPS 443 / HTTP 80)
+        │
+     nginx  ──  reverse proxy + self-signed TLS certificate
+        │
+     Tomcat 9  (port 8080 — internal only)
+        │
+     VIVO application  (ROOT.war)
+        │
+     Apache Solr  (port 8983 — internal only)
+        │
+     /data  ──  Azure managed data disk  (TDB2 triplestore, Solr index, logs)
+```
+
+> **Security:** Ports **8080** (Tomcat) and **8983** (Solr) are blocked at the NSG level.
+> Only ports **80** (HTTP → HTTPS redirect) and **443** (HTTPS) are publicly accessible.
+
+---
+
+## Deployment Parameters
+
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `adminUsername` | VM SSH administrator username | `azureuser` |
+| `adminPublicKey` | SSH public key (OpenSSH format) | `ssh-ed25519 AAAA...` |
+| `vmSize` | Azure VM size | `Standard_D2s_v3` |
+| `dataDiskSizeGB` | Data disk size for VIVO storage | `64` |
+| `sshSourceIP` | Allowed CIDR for SSH access | `203.0.113.0/32` or `*` |
+| `vivoNamespace` | RDF base URI for VIVO entities | `http://vivo.myuniversity.edu/individual/` |
+| `vivoAdminEmail` | VIVO administrator login email | `vivo_root@myuniversity.edu` |
+| `vivoAdminPassword` | VIVO administrator password *(min. 12 chars)* | — |
+| `vivoLanguages` | Supported locale(s) | `en_US` or `en_US,fr_ca` |
+| `vivoLanguageFilter` | Enable RDF language filter | `false` |
+| `imageId` | Full resource ID of the VM image in Azure Compute Gallery | `/subscriptions/.../versions/1.0.9` |
+
+---
+
+## Wiki Pages
+
+- [[Deploying from the Azure Portal]] — Step-by-step guide using the ARM template
+- [[SSH Connection]] — How to connect to the VM using a PEM key
+- [[Post-Deployment Verification]] — Validate that all services are running correctly
+- [[Configuring VIVO]] — Update namespace, admin email, languages, and other settings
+- [[Troubleshooting]] — Common errors and their solutions
+
+---
+
+## Resources
+
+- [Source repository — vivo-marketplace](https://github.com/michel-heon/vivo-marketplace)
+- [VIVO Project](https://vivoweb.org/)
+- [VIVO Documentation](https://wiki.lyrasis.org/display/VIVODOC)
+- [Azure ARM Templates documentation](https://learn.microsoft.com/azure/azure-resource-manager/templates/)

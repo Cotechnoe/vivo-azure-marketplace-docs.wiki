@@ -14,11 +14,11 @@ VIVO is available directly from the [Microsoft Azure Marketplace](https://azurem
 |------|-------------|------|
 | 1 | Connect to the VM via SSH | [[SSH Connection]] |
 | 2 | Verify services are running | [[Post-Deployment Verification]] |
-| 2b | HTTPS certificate status | [[HTTPS TLS Certificate]] |
-| 3 | Configure VIVO settings | [[Configuring VIVO]] |
-| 4 | Load sample data to explore features | [[Loading Sample Data]] |
-| 5 | Explore the VIVO interface | [[Exploring VIVO]] |
-| 6 | Troubleshoot common issues | [[Troubleshooting]] |
+| 3 | Confirm HTTPS certificate is active | [[HTTPS TLS Certificate]] |
+| 4 | Configure VIVO settings | [[Configuring VIVO]] |
+| 5 | Load sample data to explore features | [[Loading Sample Data]] |
+| 6 | Explore the VIVO interface | [[Exploring VIVO]] |
+| 7 | Troubleshoot common issues | [[Troubleshooting]] |
 
 ---
 
@@ -55,9 +55,8 @@ Internet (HTTPS 443 / HTTP 80)
 | `vivoNamespace` | RDF base URI for VIVO entities | `http://vivo.myuniversity.edu/individual/` |
 | `vivoAdminEmail` | VIVO administrator login email | `vivo_root@myuniversity.edu` |
 | `vivoAdminPassword` | VIVO administrator password *(min. 12 chars)* | — |
-| `vivoLanguages` | Supported locale(s) | `en_US` or `en_US,fr_ca` |
+| `vivoLanguages` | Supported locale(s) | `en_US` or `en_US,fr_CA` |
 | `vivoLanguageFilter` | Enable RDF language filter | `false` |
-| `imageId` | Full resource ID of the VM image in Azure Compute Gallery | `/subscriptions/.../versions/1.0.9` |
 
 ---
 
@@ -76,8 +75,7 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Resources
 
-- [Source repository — vivo-marketplace](https://github.com/michel-heon/vivo-marketplace)
 - [VIVO Project](https://vivoweb.org/)
 - [VIVO Documentation](https://wiki.lyrasis.org/display/VIVODOC)
-- [Azure ARM Templates documentation](https://learn.microsoft.com/azure/azure-resource-manager/templates/)
+- [Azure Marketplace](https://azuremarketplace.microsoft.com)
 - [Support](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/Support) — Contact publisher or VIVO community

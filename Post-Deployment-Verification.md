@@ -61,9 +61,9 @@ Log in at `https://<public-ip>/` and change the admin password on first login.
 
 ---
 
-## View first-boot log
+## View the VM initialization log
 
-For detailed information about what happened during VM initialization:
+For detailed information about what happened during deployment:
 ```bash
-sudo tail -100 /var/log/cloud-init-output.log
+sudo tail -100 /var/log/vivo-first-boot.log
 ```

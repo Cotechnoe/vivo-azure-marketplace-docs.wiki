@@ -10,14 +10,14 @@ Starting with image version **1.0.11**, the VM automatically obtains a trusted T
 
 **How it works:**
 
-1. At first boot, nginx starts with a self-signed certificate.
-2. `vivo-first-boot.sh` runs `certbot --nginx` against the Azure FQDN:
+1. At first boot, nginx starts with a temporary self-signed certificate.
+2. The VM automatically runs `certbot --nginx` against the Azure-assigned FQDN:
    ```
    {projectName}-{uniqueHash}.{region}.cloudapp.azure.com
    ```
-3. Certbot completes the ACME HTTP-01 challenge on port 80 (already open in the NSG).
-4. Nginx is automatically reconfigured and reloaded with the new certificate.
-5. Automatic renewal is enabled via `certbot.timer` (every 90 days).
+3. Certbot completes the ACME HTTP-01 challenge on port 80 (open by default).
+4. Nginx is automatically reconfigured and reloaded with the trusted certificate.
+5. Automatic renewal is enabled (every 90 days).
 
 > **No manual action required.** The certificate is provisioned automatically in the background during first boot (~2–5 minutes).
 
@@ -97,11 +97,11 @@ If `certbot.timer` is not present (older Ubuntu versions), a cron job at `/etc/c
 ## Logs
 
 ```bash
-# First-boot provisioning log (includes certbot output)
-sudo cat /var/log/vivo-first-boot.log | grep -i certbot
+# VM initialization log (includes certbot output)
+sudo grep -i certbot /var/log/vivo-first-boot.log
 
-# Certbot logs
-sudo cat /var/log/letsencrypt/letsencrypt.log | tail -50
+# Certbot full log
+sudo tail -50 /var/log/letsencrypt/letsencrypt.log
 ```
 
 ---

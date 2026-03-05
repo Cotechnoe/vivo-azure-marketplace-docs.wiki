@@ -4,17 +4,17 @@ Common issues encountered when deploying and running VIVO on Azure Marketplace.
 
 ---
 
-## cloud-init fails — `unbound variable` on VIVO_LANGUAGES
+## Deployment fails — `VIVO_LANGUAGES: unbound variable`
 
 **Symptom:**
 ```
-/usr/local/bin/vivo-first-boot.sh: line 139: VIVO_LANGUAGES: unbound variable
+VIVO_LANGUAGES: unbound variable
 cloud-final.service: Failed
 ```
 
-**Cause:** The VM was created using the standard Azure Portal "Create a virtual machine" flow instead of the ARM template custom deployment. The `customData` block was never passed — `install.conf` is missing `VIVO_LANGUAGES` and `VIVO_LANGUAGE_FILTER`.
+**Cause:** The VM was created outside of the Marketplace deployment template — the required configuration parameters were never injected.
 
-**Fix:** Delete the VM and redeploy using the ARM template. See [[Deploying from the Azure Portal]].
+**Fix:** Delete the VM and redeploy from the Azure Marketplace offer page using the standard deployment template.
 
 ---
 
@@ -45,9 +45,9 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 "message": "The specified disk size 64 GB is less than the size of the corresponding disk in the VM image: 256 GB."
 ```
 
-**Cause:** An older version of `mainTemplate.json` had `diskSizeGB: 64` hardcoded on the OS disk. This has been fixed.
+**Cause:** The deployment template from a previous offer version set a disk size smaller than the image requires. This has been fixed.
 
-**Fix:** Use the latest version of `mainTemplate.json` (no `diskSizeGB` on `osDisk`).
+**Fix:** Redeploy using the current offer version from the Azure Marketplace.
 
 ---
 

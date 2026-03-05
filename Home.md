@@ -68,6 +68,7 @@ Internet (HTTPS 443 / HTTP 80)
 - [[Loading Sample Data]] — Load the VIVO sample dataset (with and without i18n)
 - [[Exploring VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin
 - [[Troubleshooting]] — Common errors and their solutions
+- [[Support]] — Publisher and community support channels, contact information
 
 ---
 
@@ -77,3 +78,4 @@ Internet (HTTPS 443 / HTTP 80)
 - [VIVO Project](https://vivoweb.org/)
 - [VIVO Documentation](https://wiki.lyrasis.org/display/VIVODOC)
 - [Azure ARM Templates documentation](https://learn.microsoft.com/azure/azure-resource-manager/templates/)
+- [Support](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/Support) — Contact publisher or VIVO community

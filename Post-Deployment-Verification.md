@@ -44,8 +44,9 @@ Expected: `200`
 
 Navigate to `https://<public-ip>/`
 
-> A browser security warning about the self-signed TLS certificate is expected.
-> Click **Advanced → Proceed** to access VIVO.
+> The VM automatically provisions a trusted **Let's Encrypt** certificate during first boot (~2–5 min).
+> If you connect immediately after deployment, you may briefly see a browser security warning for the self-signed fallback cert.
+> Wait a few minutes and reload, or see [[HTTPS TLS Certificate]] for details.
 
 ---
 

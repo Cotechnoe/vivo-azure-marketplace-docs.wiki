@@ -14,6 +14,7 @@ VIVO is available directly from the [Microsoft Azure Marketplace](https://azurem
 |------|-------------|------|
 | 1 | Connect to the VM via SSH | [[SSH Connection]] |
 | 2 | Verify services are running | [[Post-Deployment Verification]] |
+| 2b | HTTPS certificate status | [[HTTPS TLS Certificate]] |
 | 3 | Configure VIVO settings | [[Configuring VIVO]] |
 | 4 | Load sample data to explore features | [[Loading Sample Data]] |
 | 5 | Explore the VIVO interface | [[Exploring VIVO]] |
@@ -26,7 +27,7 @@ VIVO is available directly from the [Microsoft Azure Marketplace](https://azurem
 ```
 Internet (HTTPS 443 / HTTP 80)
         │
-     nginx  ──  reverse proxy + self-signed TLS certificate
+     nginx  ──  reverse proxy + Let's Encrypt TLS certificate (auto-provisioned)
         │
      Tomcat 9  (port 8080 — internal only)
         │
@@ -64,6 +65,7 @@ Internet (HTTPS 443 / HTTP 80)
 
 - [[SSH Connection]] — How to connect to the VM using a PEM key
 - [[Post-Deployment Verification]] — Validate that all services are running correctly
+- [[HTTPS TLS Certificate]] — TLS certificate provisioning, Let's Encrypt, renewal, and custom certs
 - [[Configuring VIVO]] — Update namespace, admin email, languages, and other settings
 - [[Loading Sample Data]] — Load the VIVO sample dataset (with and without i18n)
 - [[Exploring VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin

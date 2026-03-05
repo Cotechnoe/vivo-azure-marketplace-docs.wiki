@@ -73,6 +73,22 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 
 ---
 
+## Browser security warning — certificate not trusted
+
+**Symptom:** Firefox/Chrome shows "Potential Security Risk" or "Your connection is not private" for the FQDN.
+
+**Cause:** certbot failed to obtain a Let's Encrypt certificate during first boot.
+
+**Diagnose:**
+```bash
+sudo grep -i certbot /var/log/vivo-first-boot.log
+sudo cat /var/log/letsencrypt/letsencrypt.log | tail -30
+```
+
+**Fix:** Run certbot manually — see [[HTTPS TLS Certificate]].
+
+---
+
 ## Services status check
 
 ```bash

@@ -12,8 +12,9 @@ VIVO is available directly from the [Microsoft Azure Marketplace](https://azurem
 
 | Step | Description | Page |
 |------|-------------|------|
-| 1 | Connect to the VM via SSH | [[SSH Connection]] |
-| 2 | Verify services are running | [[Post-Deployment Verification]] |
+| 1 | Deploy VIVO and fill in configuration parameters | [[Deploying from Marketplace]] |
+| 2 | Connect to the VM via SSH | [[SSH Connection]] |
+| 3 | Verify services are running | [[Post-Deployment Verification]] |
 | 3 | Confirm HTTPS certificate is active | [[HTTPS TLS Certificate]] |
 | 4 | Configure VIVO settings | [[Configuring VIVO]] |
 | 5 | Load sample data to explore features | [[Loading Sample Data]] |
@@ -70,6 +71,24 @@ Internet (HTTPS 443 / HTTP 80)
 - [[Exploring VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin
 - [[Troubleshooting]] — Common errors and their solutions
 - [[Support]] — Publisher and community support channels, contact information
+
+---
+
+## Available languages
+
+The following pages are also available in French / Les pages suivantes sont également disponibles en français :
+
+| Page | Français |
+|------|----------|
+| [[Deploying from Marketplace]] | [[Deploying from Marketplace fr]] |
+| [[SSH Connection]] | [[SSH Connection fr]] |
+| [[Post-Deployment Verification]] | [[Post-Deployment Verification fr]] |
+| [[HTTPS TLS Certificate]] | [[HTTPS TLS Certificate fr]] |
+| [[Configuring VIVO]] | [[Configuring VIVO fr]] |
+| [[Loading Sample Data]] | [[Loading Sample Data fr]] |
+| [[Exploring VIVO]] | [[Exploring VIVO fr]] |
+| [[Troubleshooting]] | [[Troubleshooting fr]] |
+| [[Support]] | [[Support fr]] |
 
 ---
 

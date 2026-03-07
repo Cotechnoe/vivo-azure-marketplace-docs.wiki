@@ -114,6 +114,10 @@ This Marketplace image ships with language packs for:
 | `de_DE` | German |
 | `es` | Spanish |
 | `pt_BR` | Portuguese (Brazil) |
+| `ru_RU` | Russian |
+| `sr_Latn_RS` | Serbian (Latin, Serbia) |
+
+> Source: [vivo-project/VIVO-languages](https://github.com/vivo-project/VIVO-languages) and [vivo-project/Vitro i18n](https://github.com/vivo-project/Vitro/tree/main/webapp/src/main/webapp/i18n).
 
 For other locales, see [Creating new language files](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization) in the official VIVO documentation.
 

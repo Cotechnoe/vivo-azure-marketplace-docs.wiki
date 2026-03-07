@@ -29,7 +29,7 @@ When you deploy VIVO from the [Microsoft Azure Marketplace](https://azuremarketp
 | Field | Description | Recommended |
 |-------|-------------|-------------|
 | **VM size** | Compute capacity | `Standard_D4s_v3` for production |
-| **Data disk size (GB)** | Storage for TDB2, Solr, and logs | `64 GB` (production light) |
+| **Data disk size (GB)** | Storage for TDB1, Solr, and logs | `128 GB` (LYRASIS minimum for production) |
 | **Allowed SSH source IP** | CIDR range for SSH access | Your IP (e.g. `203.0.113.42/32`) |
 
 > Setting SSH source IP to `*` allows access from any IP — acceptable for testing but **not recommended for production**.
@@ -102,15 +102,14 @@ write_files:
       VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
       VIVO_ADMIN_EMAIL=vivo_root@myuniversity.edu
       ADMIN_USERNAME=azureuser
-      DATA_DISK_SIZE_GB=64
+      DATA_DISK_SIZE_GB=128
       VIVO_LANGUAGES=en_US
       VIVO_LANGUAGE_FILTER=false
-      TOMCAT_HEAP_MIN=2g
-      TOMCAT_HEAP_MAX=6g
-      VIVO_FQDN=vivo-<uniqueString>.<region>.cloudapp.azure.com
 runcmd:
   - /usr/local/bin/vivo-first-boot.sh
 ```
+
+> **Auto-computed by the ARM template:** `TOMCAT_HEAP_MIN`, `TOMCAT_HEAP_MAX` (derived from the selected VM size), and `VIVO_FQDN` (derived from VM name + region) are injected automatically in Path 1. In Path 2, `vivo-first-boot.sh` defaults to `1g` / `3g` heap if those variables are absent. `VIVO_FQDN` is optional — set it to enable automatic TLS via Let's Encrypt.
 
 > **Size limit:** Custom data cannot exceed **64 KB** (per Microsoft documentation). The above block is well within this limit.
 
@@ -122,9 +121,8 @@ runcmd:
 | `VIVO_ADMIN_EMAIL` | Email used to log into the VIVO admin interface |
 | `ADMIN_USERNAME` | Must match the admin username set in the **Basics** tab |
 | `DATA_DISK_SIZE_GB` | Must match the data disk size selected in the **Disks** tab |
-| `VIVO_LANGUAGES` | Comma-separated list of supported locale codes (see table below). First code = default display language. **Use a space after each comma** (e.g. `en_US, fr_CA`). | `en_US` or `en_US, fr_CA` |
+| `VIVO_LANGUAGES` | Comma-separated list of supported locale codes (see table below). First code = default display language. **Use a space after each comma** (e.g. `en_US, fr_CA`). |
 | `VIVO_LANGUAGE_FILTER` | `true` or `false` |
-| `TOMCAT_HEAP_MIN` / `TOMCAT_HEAP_MAX` | See table below |
 
 #### Supported locale codes
 
@@ -142,30 +140,6 @@ runcmd:
 > Source: [vivo-project/VIVO-languages](https://github.com/vivo-project/VIVO-languages) and [vivo-project/Vitro](https://github.com/vivo-project/Vitro/tree/main/webapp/src/main/webapp/i18n).
 
 > **Important:** When specifying multiple locales, always include a space after each comma: `en_US, fr_CA` — not `en_US,fr_CA`. This is required by VIVO's `runtime.properties` parser.
-| `VIVO_FQDN` | Leave as a placeholder for now — the actual FQDN is assigned by Azure after provisioning |
-
-#### Heap values by VM size
-
-Azure VM names encode the vCPU count directly: `Standard_**[Family]N**[a]s_vX` where **[Family]** is the series letter (`D`, `E`, `F`, etc.) and **N** is the number of vCPUs. The formula is the same regardless of family:
-
-$$\text{TOMCAT\_HEAP\_MIN} = \frac{N}{2} \text{ GB} \qquad \text{TOMCAT\_HEAP\_MAX} = N \times 1.5 \text{ GB}$$
-
-For example, `Standard_D4s_v3` has **N = 4** vCPUs → MIN = `2g`, MAX = `6g`.
-
-| Series | VM size | vCPUs (N) | `TOMCAT_HEAP_MIN` (N ÷ 2) | `TOMCAT_HEAP_MAX` (N × 1.5) |
-|--------|---------|:---------:|---------------------------|------------------------------|
-| D — General Purpose | `Standard_D2s_v3` | 2 | `1g` | `3g` |
-| D — General Purpose | `Standard_D4s_v3` / `Standard_D4as_v4` | 4 | `2g` | `6g` |
-| D — General Purpose | `Standard_D8s_v3` / `Standard_D8as_v4` | 8 | `4g` | `12g` |
-| D — General Purpose | `Standard_D16s_v3` | 16 | `8g` | `24g` |
-| E — Memory Optimized | `Standard_E4s_v3` / `Standard_E4as_v4` | 4 | `2g` | `6g` |
-| E — Memory Optimized | `Standard_E8s_v3` / `Standard_E8as_v4` | 8 | `4g` | `12g` |
-| E — Memory Optimized | `Standard_E16s_v3` | 16 | `8g` | `24g` |
-| F — Compute Optimized | `Standard_F4s_v2` | 4 | `2g` | `6g` |
-| F — Compute Optimized | `Standard_F8s_v2` | 8 | `4g` | `12g` |
-| F — Compute Optimized | `Standard_F16s_v2` | 16 | `8g` | `24g` |
-
-> To find **N** for any VM name, locate the number immediately following the family letter (e.g., `D`, `E`, `F`). The optional `a` suffix (AMD CPU), `s` suffix (Premium Storage), and `_v3`/`_v4`/`_v5` version segment do not affect vCPU count. The formula applies equally to D, E, and F series.
 
 ### Common mistakes in preview mode
 

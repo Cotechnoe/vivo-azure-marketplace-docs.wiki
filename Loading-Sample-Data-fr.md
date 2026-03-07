@@ -1,5 +1,7 @@
 # Chargement des données d'exemple
 
+> 🇬🇧 This page is also available in English: [[Loading Sample Data]]
+
 Les [données d'exemple VIVO](https://github.com/vivo-project/sample-data) fournissent une université fictive (personnes, départements, publications, bourses, adhésions) pour explorer les fonctionnalités de VIVO sur une instance fraîchement déployée.
 
 Deux scénarios de chargement sont couverts ci-dessous :

@@ -1,5 +1,7 @@
 # SSH Connection
 
+> 🇫🇷 Cette page est également disponible en français : [[SSH Connection fr]]
+
 How to connect to your VIVO VM using an SSH private key.
 
 ---

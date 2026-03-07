@@ -1,5 +1,7 @@
 # Loading Sample Data
 
+> 🇫🇷 Cette page est également disponible en français : [[Loading Sample Data fr]]
+
 The [VIVO sample data](https://github.com/vivo-project/sample-data) provides a fictional university (people, departments, publications, grants, memberships) to explore VIVO features on a freshly deployed instance.
 
 Two loading scenarios are covered below:

@@ -1,5 +1,7 @@
 # Support
 
+> 🇬🇧 This page is also available in English: [[Support]]
+
 Cette page répertorie tous les canaux d'assistance disponibles pour l'offre **VIVO Research Profiles** sur Azure Marketplace.
 
 ---

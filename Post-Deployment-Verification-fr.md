@@ -1,5 +1,7 @@
 # Vérification post-déploiement
 
+> 🇬🇧 This page is also available in English: [[Post-Deployment Verification]]
+
 Après le déploiement, vérifiez que tous les services VIVO fonctionnent correctement.
 
 ---

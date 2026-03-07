@@ -1,5 +1,7 @@
 # Certificat HTTPS / TLS
 
+> 🇬🇧 This page is also available in English: [[HTTPS TLS Certificate]]
+
 VIVO est servi exclusivement via HTTPS (port 443). Cette page explique comment le certificat TLS est provisionné et ce à quoi vous devez vous attendre.
 
 ---

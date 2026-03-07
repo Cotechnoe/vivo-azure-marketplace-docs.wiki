@@ -1,5 +1,7 @@
 # Deploying VIVO from the Azure Marketplace
 
+> 🇫🇷 Cette page est également disponible en français : [[Deploying from Marketplace fr]]
+
 This page walks you through the configuration steps required to deploy VIVO from the Microsoft Azure Marketplace.
 
 > **Two deployment paths exist.** The experience differs depending on whether you reach the creation wizard via the **Marketplace listing** (recommended) or directly via the **Azure portal** (preview mode). Both are described below.

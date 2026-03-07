@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> 🇫🇷 Cette page est également disponible en français : [[Troubleshooting fr]]
+
 Common issues encountered when deploying and running VIVO on Azure Marketplace.
 
 ---

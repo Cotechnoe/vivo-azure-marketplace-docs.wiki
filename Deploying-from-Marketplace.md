@@ -203,8 +203,11 @@ Once the VM is running, connect via SSH and check that the configuration was app
 # Verify install.conf was written
 sudo cat /etc/vivo/install.conf
 
-# Check first-boot log
+# Check first-boot log (cloud-init summary)
 sudo journalctl -u cloud-final --no-pager | tail -30
+
+# Check detailed first-boot provisioning log
+sudo cat /var/log/vivo-first-boot.log
 
 # Confirm VIVO is accessible
 curl -sk https://localhost/ | grep -i vivo

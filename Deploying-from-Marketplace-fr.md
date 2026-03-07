@@ -203,8 +203,11 @@ Une fois la VM démarrée, connectez-vous via SSH et vérifiez que la configurat
 # Vérifier que install.conf a été écrit
 sudo cat /etc/vivo/install.conf
 
-# Consulter le journal du premier démarrage
+# Consulter le journal du premier démarrage (résumé cloud-init)
 sudo journalctl -u cloud-final --no-pager | tail -30
+
+# Consulter le journal détaillé de provisionnement au premier démarrage
+sudo cat /var/log/vivo-first-boot.log
 
 # Confirmer que VIVO est accessible
 curl -sk https://localhost/ | grep -i vivo

@@ -41,6 +41,8 @@ Click **Submit**.
 
 Navigate to the VIVO home page. You should see research areas, people, and organizations populated. Try searching for `Chemistry`, `Roberts`, or `Pringle`.
 
+> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+
 ---
 
 ## Scenario 2 — With i18n (English + French Canadian)
@@ -107,6 +109,70 @@ Click **Submit**.
 
 Navigate to the VIVO home page. A **language selector** should appear in the header. Switch between **English** and **Français** — labels on organizations, people, and research areas should change accordingly.
 
+> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+
+---
+
+## Post-load verification
+
+After loading either scenario, confirm that data is fully indexed and the Capability Map is functional.
+
+### Check Solr index count
+
+The base sample data (without i18n locale files) adds approximately **436 documents** to the Solr index.
+
+```bash
+curl -s "http://localhost:8983/solr/vivocore/select?q=*:*&rows=0" | python3 -c \
+  "import sys, json; d=json.load(sys.stdin); print('Docs indexed:', d['response']['numFound'])"
+```
+
+Expected output after sample data load:
+```
+Docs indexed: 436
+```
+
+If the count is lower (typically ~394 after a clean boot), Solr indexing may still be in progress or the load did not complete successfully.
+
+### Check Capability Map data endpoint
+
+Verify the visualization data API returns results before testing the browser UI:
+
+```bash
+# List all indexed research area concepts
+curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
+
+# Retrieve researchers linked to a specific concept
+curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
+```
+
+Expected: A JavaScript JSONP callback containing JSON data (`ipretResults({...})`).
+
+If the response is HTML (a VIVO error page), the data is missing. If the browser blocks the request, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+
+### Check Content-Type header
+
+Browsers enforce strict MIME checking. Confirm nginx returns the correct type:
+
+```bash
+curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+  | grep -i content-type
+```
+
+Expected:
+```
+content-type: application/javascript; charset=UTF-8
+```
+
+If it returns `text/html`, apply the nginx fix described in [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+
+---
+
+## Namespace note
+
+The VIVO sample data from [vivo-project/sample-data](https://github.com/vivo-project/sample-data) uses the default namespace `http://vivo.mydomain.edu/individual/`. When your VIVO instance is configured with a custom namespace (e.g. `http://vivo.myinstitution.edu/individual/`), the Capability Map and search features will work correctly, but direct URI navigation to individual profile pages may not resolve.
+
+This is expected when using Lyrasis sample data as-is on a customized deployment. The data serves its purpose for exploring VIVO features; it is not intended for production use.
+
 ---
 
 ## Resetting to a clean state
@@ -140,3 +206,5 @@ VIVO will reload its built-in ontology data on first start (~2–3 minutes). Whe
 - [vivo-project/sample-data](https://github.com/vivo-project/sample-data) — GitHub repository
 - [Sample Data — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Sample+Data) — LYRASIS wiki
 - [Restoring VIVO to First Time State](https://wiki.lyrasis.org/display/VIVODOC115x/Restoring+VIVO+to+First+Time+State) — LYRASIS wiki
+- [Language Filter — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Language+Filter) — LYRASIS wiki
+- [[Troubleshooting]] — Capability Map empty, MIME type issue

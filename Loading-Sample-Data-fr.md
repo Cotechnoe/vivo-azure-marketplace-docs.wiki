@@ -41,6 +41,8 @@ Cliquez sur **Submit**.
 
 Naviguez vers la page d'accueil VIVO. Vous devriez voir les domaines de recherche, les personnes et les organisations renseignés. Essayez de rechercher `Chemistry`, `Roberts` ou `Pringle`.
 
+> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+
 ---
 
 ## Scénario 2 — Avec i18n (anglais + français canadien)
@@ -108,6 +110,70 @@ Cliquez sur **Submit**.
 
 Naviguez vers la page d'accueil VIVO. Un **sélecteur de langue** devrait apparaître dans l'en-tête. Basculez entre **English** et **Français** — les étiquettes des organisations, des personnes et des domaines de recherche devraient changer en conséquence.
 
+> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+
+---
+
+## Vérification post-chargement
+
+Après le chargement, quel que soit le scénario, confirmez que les données sont entièrement indexées et que la carte des compétences est fonctionnelle.
+
+### Vérifier le nombre de documents Solr
+
+Les données d'exemple de base (sans les fichiers de locale i18n) ajoutent environ **436 documents** à l'index Solr.
+
+```bash
+curl -s "http://localhost:8983/solr/vivocore/select?q=*:*&rows=0" | python3 -c \
+  "import sys, json; d=json.load(sys.stdin); print('Docs indexés :', d['response']['numFound'])"
+```
+
+Résultat attendu après le chargement des données d'exemple :
+```
+Docs indexés : 436
+```
+
+Si le nombre est inférieur (typiquement ~394 après un démarrage initial), l'indexation Solr est peut-être encore en cours ou le chargement n'a pas abouti.
+
+### Vérifier l'API de données de la carte des compétences
+
+Confirmez que l'API retourne des résultats avant de tester l'interface navigateur :
+
+```bash
+# Lister tous les domaines de recherche indexés
+curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
+
+# Récupérer les chercheurs liés à un concept spécifique
+curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
+```
+
+Résultat attendu : une fonction de rappel JSONP contenant des données JSON (`ipretResults({...})`).
+
+Si la réponse est du HTML (page d'erreur VIVO), les données sont manquantes. Si le navigateur bloque la requête, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+
+### Vérifier l'en-tête Content-Type
+
+Les navigateurs appliquent une vérification stricte du type MIME. Confirmez que nginx retourne le bon type :
+
+```bash
+curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+  | grep -i content-type
+```
+
+Résultat attendu :
+```
+content-type: application/javascript; charset=UTF-8
+```
+
+Si la réponse retourne `text/html`, appliquez la correction nginx décrite dans [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+
+---
+
+## Note sur les espaces de nommage (namespace)
+
+Les données d'exemple VIVO de [vivo-project/sample-data](https://github.com/vivo-project/sample-data) utilisent le namespace par défaut `http://vivo.mydomain.edu/individual/`. Lorsque votre instance VIVO est configurée avec un namespace personnalisé (ex. : `http://vivo.moninstitution.edu/individual/`), la carte des compétences et les fonctions de recherche fonctionneront correctement, mais la navigation directe vers les pages de profil individuel par URI risque de ne pas aboutir.
+
+Ceci est attendu lorsque les données d'exemple Lyrasis sont utilisées telles quelles sur un déploiement personnalisé. Ces données permettent d'explorer les fonctionnalités de VIVO ; elles ne sont pas destinées à un usage en production.
+
 ---
 
 ## Remettre l'instance à zéro
@@ -141,6 +207,8 @@ VIVO rechargera ses données d'ontologie intégrées au premier démarrage (~2�
 - [vivo-project/sample-data](https://github.com/vivo-project/sample-data) — dépôt GitHub
 - [Sample Data — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Sample+Data) — wiki LYRASIS
 - [Restoring VIVO to First Time State](https://wiki.lyrasis.org/display/VIVODOC115x/Restoring+VIVO+to+First+Time+State) — wiki LYRASIS
+- [Language Filter — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Language+Filter) — wiki LYRASIS
+- [[Troubleshooting-fr]] — Carte des compétences vide, problème de type MIME
 
 ---
 

@@ -107,4 +107,80 @@ sudo tail -100 /opt/tomcat/logs/catalina.out
 
 ---
 
+## Carte des compétences vide — JSONP bloqué par le type MIME
+
+**Symptôme :**
+
+La carte des compétences VIVO à `/vis/capabilitymap` charge son cadre mais n'affiche aucun nœud, même après le chargement des données d'exemple et avec plus de 400 documents dans Solr. La console du navigateur affiche :
+
+```
+La ressource à l'adresse /visualizationAjax... a été bloquée en raison d'un type MIME
+(« text/html ») incorrect (X-Content-Type-Options: nosniff)
+```
+
+**Cause :**
+
+L'endpoint `/visualizationAjax` de VIVO retourne `Content-Type: text/html` pour toutes les réponses, y compris les réponses JSONP (dont le corps est du JavaScript de la forme `ipretResults({...})`). Nginx applique `X-Content-Type-Options: nosniff` de manière globale. Les navigateurs respectent cette directive et bloquent l'exécution du rappel JSONP, ce qui rend la carte vide.
+
+**Étape 1 — Vérifier que les données sont présentes côté serveur**
+
+Avant de corriger nginx, confirmez que le backend retourne des données :
+
+```bash
+curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 200
+```
+
+Résultat attendu (JSONP) :
+```
+ipretResults({"researchers":[...], "researchAreas":[...]})
+```
+
+Si la sortie est du HTML vide, les données d'exemple n'ont pas été chargées — consultez [[Loading Sample Data fr]].
+
+**Étape 2 — Vérifier l'en-tête Content-Type**
+
+```bash
+curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+  | grep -i content-type
+```
+
+- Retourne `text/html` → correction nginx requise (voir Étape 3)
+- Retourne `application/javascript` → nginx est déjà corrigé, vérifiez la console du navigateur pour d'autres erreurs
+
+**Étape 3 — Appliquer la correction nginx**
+
+Ajoutez un bloc `location /visualizationAjax {}` dédié dans **chaque** bloc `server { listen 443 ... }` du fichier `/etc/nginx/conf.d/vivo.conf` :
+
+```nginx
+# Correctif JSONP — VIVO retourne text/html pour /visualizationAjax
+location /visualizationAjax {
+    proxy_pass         http://127.0.0.1:8080;
+    proxy_set_header   Host              $host;
+    proxy_set_header   X-Real-IP         $remote_addr;
+    proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header   X-Forwarded-Proto https;
+    proxy_read_timeout 300s;
+    proxy_connect_timeout 60s;
+    proxy_hide_header  Content-Type;
+    add_header Content-Type              "application/javascript; charset=UTF-8" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains"   always;
+    add_header X-Frame-Options           "SAMEORIGIN"                            always;
+    add_header Referrer-Policy           "strict-origin-when-cross-origin"       always;
+}
+```
+
+> **Pourquoi pas de `X-Content-Type-Options: nosniff` ici ?** Lorsqu'un bloc `location` définit un `add_header`, il **remplace** tous les `add_header` hérités des blocs parents (règle d'héritage nginx). Le bloc ci-dessus omet intentionnellement `nosniff` pour permettre au navigateur d'accepter `Content-Type: application/javascript`. Les autres en-têtes de sécurité (HSTS, X-Frame-Options, Referrer-Policy) sont explicitement répétés pour maintenir la posture de sécurité.
+
+Après modification, validez et rechargez nginx :
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Relancez la vérification de l'Étape 2 — `content-type: application/javascript; charset=UTF-8` confirme que la correction est active.
+
+> Ce correctif est inclus dans le modèle d'image Packer (`packer/provisioners/04-configure-nginx.sh`) et la configuration nginx Docker (`docker/nginx/vivo.conf`) depuis le commit `f92ba3f`. Les nouveaux déploiements depuis ces sources ne sont pas affectés.
+
+---
+
 *Page originale (English) : [[Troubleshooting]]*

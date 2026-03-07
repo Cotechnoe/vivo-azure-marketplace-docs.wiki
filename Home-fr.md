@@ -1,0 +1,103 @@
+# VIVO Knowledge Graph — Documentation Azure Marketplace
+
+Bienvenue dans la documentation officielle de **VIVO Knowledge Graph** déployé via le Microsoft Azure Marketplace.
+
+VIVO est une plateforme open source de mise en réseau de la recherche, utilisée par les universités et les institutions de recherche pour représenter, gérer et partager des données scientifiques sous forme de graphe de connaissances sémantique.
+
+> 🇬🇧 This page is also available in English: [[Home]]
+
+---
+
+## Démarrage rapide
+
+VIVO est disponible directement depuis le [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com). Une fois déployé, suivez ces étapes :
+
+| Étape | Description | Page |
+|-------|-------------|------|
+| 1 | Déployer VIVO et remplir les paramètres de configuration | [[Deploying from Marketplace fr]] |
+| 2 | Se connecter à la VM via SSH | [[SSH Connection fr]] |
+| 3 | Vérifier que les services sont en cours d'exécution | [[Post-Deployment Verification fr]] |
+| 3 | Confirmer que le certificat HTTPS est actif | [[HTTPS TLS Certificate fr]] |
+| 4 | Configurer les paramètres VIVO | [[Configuring VIVO fr]] |
+| 5 | Charger des données d'exemple pour explorer les fonctionnalités | [[Loading Sample Data fr]] |
+| 6 | Explorer l'interface VIVO | [[Exploring VIVO fr]] |
+| 7 | Résoudre les problèmes courants | [[Troubleshooting fr]] |
+
+---
+
+## Vue d'ensemble de l'architecture
+
+```
+Internet (HTTPS 443 / HTTP 80)
+        │
+     nginx  ──  proxy inverse + certificat TLS Let's Encrypt (provisionné automatiquement)
+        │
+     Tomcat 9  (port 8080 — interne uniquement)
+        │
+     Application VIVO  (ROOT.war)
+        │
+     Apache Solr  (port 8983 — interne uniquement)
+        │
+     /data  ──  Disque de données géré Azure  (triplestore TDB2, index Solr, journaux)
+```
+
+> **Sécurité :** Les ports **8080** (Tomcat) et **8983** (Solr) sont bloqués au niveau du NSG.
+> Seuls les ports **80** (HTTP → redirection HTTPS) et **443** (HTTPS) sont accessibles publiquement.
+
+---
+
+## Paramètres de déploiement
+
+| Paramètre | Description | Exemple |
+|-----------|-------------|---------|
+| `adminUsername` | Nom d'utilisateur administrateur SSH de la VM | `azureuser` |
+| `adminPublicKey` | Clé publique SSH (format OpenSSH) | `ssh-ed25519 AAAA...` |
+| `vmSize` | Taille de la VM Azure | `Standard_D2s_v3` |
+| `dataDiskSizeGB` | Taille du disque de données pour le stockage VIVO | `64` |
+| `sshSourceIP` | CIDR autorisé pour l'accès SSH | `203.0.113.0/32` ou `*` |
+| `vivoNamespace` | URI de base RDF pour les entités VIVO | `http://vivo.monuniversite.ca/individual/` |
+| `vivoAdminEmail` | Courriel de connexion de l'administrateur VIVO | `vivo_root@monuniversite.ca` |
+| `vivoAdminPassword` | Mot de passe de l'administrateur VIVO *(min. 12 caractères)* | — |
+| `vivoLanguages` | Langue(s) supportée(s) | `en_US` ou `en_US,fr_CA` |
+| `vivoLanguageFilter` | Activer le filtre de langue RDF | `false` |
+
+---
+
+## Pages du wiki
+
+- [[SSH Connection fr]] — Comment se connecter à la VM avec une clé PEM
+- [[Post-Deployment Verification fr]] — Valider que tous les services fonctionnent correctement
+- [[HTTPS TLS Certificate fr]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
+- [[Configuring VIVO fr]] — Mettre à jour l'espace de noms, le courriel admin, les langues et autres paramètres
+- [[Loading Sample Data fr]] — Charger le jeu de données d'exemple VIVO (avec et sans i18n)
+- [[Exploring VIVO fr]] — Naviguer dans l'interface, rechercher, parcourir les profils et utiliser l'administration du site
+- [[Troubleshooting fr]] — Erreurs courantes et leurs solutions
+- [[Support fr]] — Canaux de support de l'éditeur et de la communauté, coordonnées
+
+---
+
+## Langues disponibles
+
+Les pages suivantes sont également disponibles en anglais / The following pages are also available in English:
+
+| Page (français) | English |
+|-----------------|---------|
+| [[Home-fr]] | [[Home]] |
+| [[Deploying from Marketplace fr]] | [[Deploying from Marketplace]] |
+| [[SSH Connection fr]] | [[SSH Connection]] |
+| [[Post-Deployment Verification fr]] | [[Post-Deployment Verification]] |
+| [[HTTPS TLS Certificate fr]] | [[HTTPS TLS Certificate]] |
+| [[Configuring VIVO fr]] | [[Configuring VIVO]] |
+| [[Loading Sample Data fr]] | [[Loading Sample Data]] |
+| [[Exploring VIVO fr]] | [[Exploring VIVO]] |
+| [[Troubleshooting fr]] | [[Troubleshooting]] |
+| [[Support fr]] | [[Support]] |
+
+---
+
+## Ressources
+
+- [VIVO Project](https://vivoweb.org/)
+- [Documentation VIVO](https://wiki.lyrasis.org/display/VIVODOC)
+- [Azure Marketplace](https://azuremarketplace.microsoft.com)
+- [Support](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/Support-fr) — Contacter l'éditeur ou la communauté VIVO

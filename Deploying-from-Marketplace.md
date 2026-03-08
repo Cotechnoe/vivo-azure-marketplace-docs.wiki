@@ -20,7 +20,7 @@ When you deploy VIVO from the [Microsoft Azure Marketplace](https://azuremarketp
 | **SSH public key** | Paste your OpenSSH public key | `ssh-ed25519 AAAA...` |
 | **Region** | Azure region for deployment | `Canada East` |
 
-> To generate or retrieve your SSH public key, see [[_SSH-Connection]].
+> To generate or retrieve your SSH public key, see [[SSH-Connection]].
 
 ---
 
@@ -55,7 +55,7 @@ This is the key step. All fields here are written to `/etc/vivo/install.conf` an
 | Bilingual institution with tagged RDF data | Two locales (e.g. `en_US, fr_CA`) | `Yes` |
 | Multilingual institution, untagged RDF | Multiple locales | `No` |
 
-> See [[_Configuring-VIVO#internationalization-i18n]] for detailed i18n behavior.
+> See [[Configuring-VIVO#internationalization-i18n]] for detailed i18n behavior.
 
 ---
 
@@ -187,7 +187,7 @@ sudo cat /var/log/vivo-first-boot.log
 curl -sk https://localhost/ | grep -i vivo
 ```
 
-> See [[_Post-Deployment-Verification]] for a full checklist.
+> See [[Post-Deployment-Verification]] for a full checklist.
 
 ---
 
@@ -195,6 +195,6 @@ curl -sk https://localhost/ | grep -i vivo
 
 - [Microsoft — Custom data and cloud-init on Azure VMs](https://learn.microsoft.com/azure/virtual-machines/custom-data)
 - [Microsoft — cloud-init support for VMs in Azure](https://learn.microsoft.com/azure/virtual-machines/linux/using-cloud-init)
-- [[_Configuring-VIVO]] — Internationalization, namespace, and post-deployment changes
-- [[_Post-Deployment-Verification]] — Health checks after deployment
-- [[_Troubleshooting]] — Common issues and solutions
+- [[Configuring-VIVO]] — Internationalization, namespace, and post-deployment changes
+- [[Post-Deployment-Verification]] — Health checks after deployment
+- [[Troubleshooting]] — Common issues and solutions

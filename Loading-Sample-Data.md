@@ -41,7 +41,7 @@ Click **Submit**.
 
 Navigate to the VIVO home page. You should see research areas, people, and organizations populated. Try searching for `Chemistry`, `Roberts`, or `Pringle`.
 
-> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[_Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ---
 
@@ -109,7 +109,7 @@ Click **Submit**.
 
 Navigate to the VIVO home page. A **language selector** should appear in the header. Switch between **English** and **Français** — labels on organizations, people, and research areas should change accordingly.
 
-> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[_Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+> **Capability Map:** If the Capability Map at `/vis/capabilitymap` shows no nodes despite data being present, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ---
 
@@ -147,7 +147,7 @@ curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&call
 
 Expected: A JavaScript JSONP callback containing JSON data (`ipretResults({...})`).
 
-If the response is HTML (a VIVO error page), the data is missing. If the browser blocks the request, see [[_Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+If the response is HTML (a VIVO error page), the data is missing. If the browser blocks the request, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ### Check Content-Type header
 
@@ -163,7 +163,7 @@ Expected:
 content-type: application/javascript; charset=UTF-8
 ```
 
-If it returns `text/html`, apply the nginx fix described in [[_Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+If it returns `text/html`, apply the nginx fix described in [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ---
 
@@ -207,4 +207,4 @@ VIVO will reload its built-in ontology data on first start (~2–3 minutes). Whe
 - [Sample Data — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Sample+Data) — LYRASIS wiki
 - [Restoring VIVO to First Time State](https://wiki.lyrasis.org/display/VIVODOC115x/Restoring+VIVO+to+First+Time+State) — LYRASIS wiki
 - [Language Filter — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Language+Filter) — LYRASIS wiki
-- [[_Troubleshooting]] — Capability Map empty, MIME type issue
+- [[Troubleshooting]] — Capability Map empty, MIME type issue

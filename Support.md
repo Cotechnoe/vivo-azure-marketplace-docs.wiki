@@ -41,7 +41,7 @@ For questions about VIVO configuration, ontology customization, data ingestion, 
 | This wiki | [https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki) |
 | VIVO official documentation | [https://wiki.lyrasis.org/display/VIVODOC](https://wiki.lyrasis.org/display/VIVODOC) |
 | VIVO project website | [https://vivoweb.org/](https://vivoweb.org/) |
-| Troubleshooting guide | [[_Troubleshooting]] |
+| Troubleshooting guide | [[Troubleshooting]] |
 
 ---
 

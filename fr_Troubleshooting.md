@@ -1,6 +1,6 @@
 # Résolution de problèmes
 
-> 🇬🇧 This page is also available in English: [[_Troubleshooting]]
+> 🇬🇧 This page is also available in English: [[Troubleshooting]]
 
 Problèmes courants rencontrés lors du déploiement et de l'exploitation de VIVO sur Azure Marketplace.
 
@@ -183,4 +183,4 @@ Relancez la vérification de l'Étape 2 — `content-type: application/javascrip
 
 ---
 
-*Page originale (English) : [[_Troubleshooting]]*
+*Page originale (English) : [[Troubleshooting]]*

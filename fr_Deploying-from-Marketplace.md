@@ -1,6 +1,6 @@
 # Déployer VIVO depuis Azure Marketplace
 
-> 🇬🇧 This page is also available in English: [[_Deploying-from-Marketplace]]
+> 🇬🇧 This page is also available in English: [[Deploying-from-Marketplace]]
 
 Cette page décrit les étapes de configuration nécessaires pour déployer VIVO depuis le Microsoft Azure Marketplace.
 
@@ -20,7 +20,7 @@ Lorsque vous déployez VIVO depuis le [Microsoft Azure Marketplace](https://azur
 | **Clé publique SSH** | Collez votre clé publique OpenSSH | `ssh-ed25519 AAAA...` |
 | **Région** | Région Azure pour le déploiement | `Canada East` |
 
-> Pour générer ou récupérer votre clé publique SSH, consultez [[_SSH-Connection]].
+> Pour générer ou récupérer votre clé publique SSH, consultez [[SSH-Connection]].
 
 ---
 
@@ -55,7 +55,7 @@ Il s'agit de l'étape clé. Tous les champs renseignés ici sont écrits dans `/
 | Institution bilingue avec données RDF balisées | Deux codes (ex. `fr_CA, en_US`) | `Oui` |
 | Institution multilingue, données RDF non balisées | Plusieurs codes | `Non` |
 
-> Consultez [[_Configuring-VIVO#internationalization-i18n]] pour le comportement détaillé de l'internationalisation.
+> Consultez [[Configuring-VIVO#internationalization-i18n]] pour le comportement détaillé de l'internationalisation.
 
 ---
 
@@ -187,7 +187,7 @@ sudo cat /var/log/vivo-first-boot.log
 curl -sk https://localhost/ | grep -i vivo
 ```
 
-> Consultez [[_Post-Deployment-Verification]] pour une liste de vérification complète.
+> Consultez [[Post-Deployment-Verification]] pour une liste de vérification complète.
 
 ---
 
@@ -195,6 +195,6 @@ curl -sk https://localhost/ | grep -i vivo
 
 - [Microsoft — Données personnalisées et cloud-init sur les VM Azure](https://learn.microsoft.com/fr-fr/azure/virtual-machines/custom-data)
 - [Microsoft — Prise en charge de cloud-init pour les VM dans Azure](https://learn.microsoft.com/fr-fr/azure/virtual-machines/linux/using-cloud-init)
-- [[_Configuring-VIVO]] — Internationalisation, espace de noms et modifications post-déploiement
-- [[_Post-Deployment-Verification]] — Vérifications de santé après le déploiement
-- [[_Troubleshooting]] — Problèmes courants et solutions
+- [[Configuring-VIVO]] — Internationalisation, espace de noms et modifications post-déploiement
+- [[Post-Deployment-Verification]] — Vérifications de santé après le déploiement
+- [[Troubleshooting]] — Problèmes courants et solutions

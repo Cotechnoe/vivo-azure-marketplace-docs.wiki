@@ -4,7 +4,7 @@
 
 This page walks you through the VIVO interface after a successful deployment. It covers logging in, searching, browsing profiles, and using the site administration tools.
 
-> The examples below assume the [[_Loading-Sample-Data|sample data]] has been loaded. On a fresh empty instance, search results will be empty until real or sample data is added.
+> The examples below assume the [[Loading-Sample-Data|sample data]] has been loaded. On a fresh empty instance, search results will be empty until real or sample data is added.
 
 ---
 

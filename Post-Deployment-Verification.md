@@ -48,7 +48,7 @@ Navigate to `https://<public-ip>/`
 
 > The VM automatically provisions a trusted **Let's Encrypt** certificate during first boot (~2–5 min).
 > If you connect immediately after deployment, you may briefly see a browser security warning for the self-signed fallback cert.
-> Wait a few minutes and reload, or see [[_HTTPS-TLS-Certificate]] for details.
+> Wait a few minutes and reload, or see [[HTTPS-TLS-Certificate]] for details.
 
 ---
 

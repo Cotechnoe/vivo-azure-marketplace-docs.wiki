@@ -1,6 +1,6 @@
 # Explorer VIVO
 
-> 🇬🇧 This page is also available in English: [[_Exploring-VIVO]]
+> 🇬🇧 This page is also available in English: [[Exploring-VIVO]]
 
 Cette page vous guide à travers l'interface VIVO après un déploiement réussi. Elle couvre la connexion, la recherche, la consultation des profils et l'utilisation des outils d'administration du site.
 
@@ -139,4 +139,4 @@ Ces visualisations sont disponibles sous l'onglet **Visualization** des pages de
 
 ---
 
-*Page originale (English) : [[_Exploring-VIVO]]*
+*Page originale (English) : [[Exploring-VIVO]]*

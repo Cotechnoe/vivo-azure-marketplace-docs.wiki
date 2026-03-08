@@ -1,6 +1,6 @@
 # Support
 
-> 🇬🇧 This page is also available in English: [[Support]]
+> 🇬🇧 This page is also available in English: [[_Support]]
 
 Cette page répertorie tous les canaux d'assistance disponibles pour l'offre **VIVO Research Profiles** sur Azure Marketplace.
 
@@ -55,4 +55,4 @@ Pour les problèmes avec l'infrastructure Azure elle-même (VM ne démarrant pas
 
 ---
 
-*Page originale (English) : [[Support]]*
+*Page originale (English) : [[_Support]]*

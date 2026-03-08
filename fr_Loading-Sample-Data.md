@@ -1,6 +1,6 @@
 # Chargement des données d'exemple
 
-> 🇬🇧 This page is also available in English: [[Loading Sample Data]]
+> 🇬🇧 This page is also available in English: [[_Loading-Sample-Data]]
 
 Les [données d'exemple VIVO](https://github.com/vivo-project/sample-data) fournissent une université fictive (personnes, départements, publications, bourses, adhésions) pour explorer les fonctionnalités de VIVO sur une instance fraîchement déployée.
 
@@ -212,4 +212,4 @@ VIVO rechargera ses données d'ontologie intégrées au premier démarrage (~2�
 
 ---
 
-*Page originale (English) : [[Loading Sample Data]]*
+*Page originale (English) : [[_Loading-Sample-Data]]*

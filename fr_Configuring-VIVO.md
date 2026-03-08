@@ -1,6 +1,6 @@
 # Configuration de VIVO
 
-> 🇬🇧 This page is also available in English: [[Configuring VIVO]]
+> 🇬🇧 This page is also available in English: [[_Configuring-VIVO]]
 
 La configuration de VIVO est injectée au moment du déploiement via les paramètres du modèle ARM.
 Les valeurs sont écrites dans `/etc/vivo/install.conf` et appliquées à `runtime.properties` lors du premier démarrage.
@@ -169,4 +169,4 @@ grep -E "languageFilter|forceLocale|selectableLocales" \
 
 ---
 
-*Page originale (English) : [[Configuring VIVO]]*
+*Page originale (English) : [[_Configuring-VIVO]]*

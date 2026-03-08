@@ -14,14 +14,14 @@ VIVO is available directly from the [Microsoft Azure Marketplace](https://azurem
 
 | Step | Description | Page |
 |------|-------------|------|
-| 1 | Deploy VIVO and fill in configuration parameters | [[Deploying from Marketplace]] |
-| 2 | Connect to the VM via SSH | [[SSH Connection]] |
-| 3 | Verify services are running | [[Post-Deployment Verification]] |
-| 3 | Confirm HTTPS certificate is active | [[HTTPS TLS Certificate]] |
-| 4 | Configure VIVO settings | [[Configuring VIVO]] |
-| 5 | Load sample data to explore features | [[Loading Sample Data]] |
-| 6 | Explore the VIVO interface | [[Exploring VIVO]] |
-| 7 | Troubleshoot common issues | [[Troubleshooting]] |
+| 1 | Deploy VIVO and fill in configuration parameters | [[_Deploying-from-Marketplace]] |
+| 2 | Connect to the VM via SSH | [[_SSH-Connection]] |
+| 3 | Verify services are running | [[_Post-Deployment-Verification]] |
+| 3 | Confirm HTTPS certificate is active | [[_HTTPS-TLS-Certificate]] |
+| 4 | Configure VIVO settings | [[_Configuring-VIVO]] |
+| 5 | Load sample data to explore features | [[_Loading-Sample-Data]] |
+| 6 | Explore the VIVO interface | [[_Exploring-VIVO]] |
+| 7 | Troubleshoot common issues | [[_Troubleshooting]] |
 
 ---
 
@@ -65,14 +65,14 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Wiki Pages
 
-- [[SSH Connection]] — How to connect to the VM using a PEM key
-- [[Post-Deployment Verification]] — Validate that all services are running correctly
-- [[HTTPS TLS Certificate]] — TLS certificate provisioning, Let's Encrypt, renewal, and custom certs
-- [[Configuring VIVO]] — Update namespace, admin email, languages, and other settings
-- [[Loading Sample Data]] — Load the VIVO sample dataset (with and without i18n)
-- [[Exploring VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin
-- [[Troubleshooting]] — Common errors and their solutions
-- [[Support]] — Publisher and community support channels, contact information
+- [[_SSH-Connection]] — How to connect to the VM using a PEM key
+- [[_Post-Deployment-Verification]] — Validate that all services are running correctly
+- [[_HTTPS-TLS-Certificate]] — TLS certificate provisioning, Let's Encrypt, renewal, and custom certs
+- [[_Configuring-VIVO]] — Update namespace, admin email, languages, and other settings
+- [[_Loading-Sample-Data]] — Load the VIVO sample dataset (with and without i18n)
+- [[_Exploring-VIVO]] — Navigate the interface, search, browse profiles, and use Site Admin
+- [[_Troubleshooting]] — Common errors and their solutions
+- [[_Support]] — Publisher and community support channels, contact information
 
 ---
 
@@ -83,15 +83,15 @@ The following pages are also available in French / Les pages suivantes sont éga
 | Page | Français |
 |------|----------|
 | [[Home]] | [[fr_Home]] |
-| [[Deploying from Marketplace]] | [[fr_Deploying-from-Marketplace]] |
-| [[SSH Connection]] | [[fr_SSH-Connection]] |
-| [[Post-Deployment Verification]] | [[fr_Post-Deployment-Verification]] |
-| [[HTTPS TLS Certificate]] | [[fr_HTTPS-TLS-Certificate]] |
-| [[Configuring VIVO]] | [[fr_Configuring-VIVO]] |
-| [[Loading Sample Data]] | [[fr_Loading-Sample-Data]] |
-| [[Exploring VIVO]] | [[fr_Exploring-VIVO]] |
-| [[Troubleshooting]] | [[fr_Troubleshooting]] |
-| [[Support]] | [[fr_Support]] |
+| [[_Deploying-from-Marketplace]] | [[fr_Deploying-from-Marketplace]] |
+| [[_SSH-Connection]] | [[fr_SSH-Connection]] |
+| [[_Post-Deployment-Verification]] | [[fr_Post-Deployment-Verification]] |
+| [[_HTTPS-TLS-Certificate]] | [[fr_HTTPS-TLS-Certificate]] |
+| [[_Configuring-VIVO]] | [[fr_Configuring-VIVO]] |
+| [[_Loading-Sample-Data]] | [[fr_Loading-Sample-Data]] |
+| [[_Exploring-VIVO]] | [[fr_Exploring-VIVO]] |
+| [[_Troubleshooting]] | [[fr_Troubleshooting]] |
+| [[_Support]] | [[fr_Support]] |
 
 ---
 

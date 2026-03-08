@@ -1,6 +1,6 @@
 # Connexion SSH
 
-> 🇬🇧 This page is also available in English: [[SSH Connection]]
+> 🇬🇧 This page is also available in English: [[_SSH-Connection]]
 
 Comment se connecter à votre VM VIVO à l'aide d'une clé privée SSH.
 
@@ -53,4 +53,4 @@ Les clés RSA (`ssh-rsa AAAA...`) sont également supportées.
 
 ---
 
-*Page originale (English) : [[SSH Connection]]*
+*Page originale (English) : [[_SSH-Connection]]*

@@ -1,6 +1,6 @@
 # Certificat HTTPS / TLS
 
-> 🇬🇧 This page is also available in English: [[HTTPS TLS Certificate]]
+> 🇬🇧 This page is also available in English: [[_HTTPS-TLS-Certificate]]
 
 VIVO est servi exclusivement via HTTPS (port 443). Cette page explique comment le certificat TLS est provisionné et ce à quoi vous devez vous attendre.
 
@@ -134,4 +134,4 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ---
 
-*Page originale (English) : [[HTTPS TLS Certificate]]*
+*Page originale (English) : [[_HTTPS-TLS-Certificate]]*

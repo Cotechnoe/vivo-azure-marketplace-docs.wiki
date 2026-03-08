@@ -1,6 +1,6 @@
 # Vérification post-déploiement
 
-> 🇬🇧 This page is also available in English: [[Post-Deployment Verification]]
+> 🇬🇧 This page is also available in English: [[_Post-Deployment-Verification]]
 
 Après le déploiement, vérifiez que tous les services VIVO fonctionnent correctement.
 
@@ -75,4 +75,4 @@ sudo tail -100 /var/log/vivo-first-boot.log
 
 ---
 
-*Page originale (English) : [[Post-Deployment Verification]]*
+*Page originale (English) : [[_Post-Deployment-Verification]]*

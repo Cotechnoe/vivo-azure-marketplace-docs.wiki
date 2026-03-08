@@ -82,7 +82,7 @@ Les pages suivantes sont également disponibles en anglais / The following pages
 
 | Page (français) | English |
 |-----------------|---------|
-| [[Home-fr]] | [[Home]] |
+| [[fr_Home]] | [[Home]] |
 | [[Deploying from Marketplace fr]] | [[Deploying from Marketplace]] |
 | [[SSH Connection fr]] | [[SSH Connection]] |
 | [[Post-Deployment Verification fr]] | [[Post-Deployment Verification]] |
@@ -100,4 +100,4 @@ Les pages suivantes sont également disponibles en anglais / The following pages
 - [VIVO Project](https://vivoweb.org/)
 - [Documentation VIVO](https://wiki.lyrasis.org/display/VIVODOC)
 - [Azure Marketplace](https://azuremarketplace.microsoft.com)
-- [Support](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/Support-fr) — Contacter l'éditeur ou la communauté VIVO
+- [Support](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/fr_Support) — Contacter l'éditeur ou la communauté VIVO

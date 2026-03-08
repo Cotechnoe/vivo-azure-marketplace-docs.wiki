@@ -41,7 +41,7 @@ Cliquez sur **Submit**.
 
 Naviguez vers la page d'accueil VIVO. Vous devriez voir les domaines de recherche, les personnes et les organisations renseignés. Essayez de rechercher `Chemistry`, `Roberts` ou `Pringle`.
 
-> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ---
 
@@ -110,7 +110,7 @@ Cliquez sur **Submit**.
 
 Naviguez vers la page d'accueil VIVO. Un **sélecteur de langue** devrait apparaître dans l'en-tête. Basculez entre **English** et **Français** — les étiquettes des organisations, des personnes et des domaines de recherche devraient changer en conséquence.
 
-> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+> **Carte des compétences :** Si la carte des compétences à `/vis/capabilitymap` n'affiche aucun nœud malgré la présence des données, consultez [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ---
 
@@ -148,7 +148,7 @@ curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&call
 
 Résultat attendu : une fonction de rappel JSONP contenant des données JSON (`ipretResults({...})`).
 
-Si la réponse est du HTML (page d'erreur VIVO), les données sont manquantes. Si le navigateur bloque la requête, consultez [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+Si la réponse est du HTML (page d'erreur VIVO), les données sont manquantes. Si le navigateur bloque la requête, consultez [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ### Vérifier l'en-tête Content-Type
 
@@ -164,7 +164,7 @@ Résultat attendu :
 content-type: application/javascript; charset=UTF-8
 ```
 
-Si la réponse retourne `text/html`, appliquez la correction nginx décrite dans [[Troubleshooting-fr#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+Si la réponse retourne `text/html`, appliquez la correction nginx décrite dans [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ---
 
@@ -208,7 +208,7 @@ VIVO rechargera ses données d'ontologie intégrées au premier démarrage (~2�
 - [Sample Data — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Sample+Data) — wiki LYRASIS
 - [Restoring VIVO to First Time State](https://wiki.lyrasis.org/display/VIVODOC115x/Restoring+VIVO+to+First+Time+State) — wiki LYRASIS
 - [Language Filter — VIVO 1.15.x Documentation](https://wiki.lyrasis.org/display/VIVODOC115x/Language+Filter) — wiki LYRASIS
-- [[Troubleshooting-fr]] — Carte des compétences vide, problème de type MIME
+- [[fr_Troubleshooting]] — Carte des compétences vide, problème de type MIME
 
 ---
 

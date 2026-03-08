@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **VIVO Knowledge Graph** deployed via the Microsoft Azure Marketplace.
 
-> 🇫🇷 Cette page est également disponible en français : [[Home-fr]]
+> 🇫🇷 Cette page est également disponible en français : [[fr_Home]]
 
 VIVO is an open-source research networking platform used by universities and research institutions to represent, manage, and share scholarly data as a semantic knowledge graph.
 
@@ -82,7 +82,7 @@ The following pages are also available in French / Les pages suivantes sont éga
 
 | Page | Français |
 |------|----------|
-| [[Home]] | [[Home-fr]] |
+| [[Home]] | [[fr_Home]] |
 | [[Deploying from Marketplace]] | [[Deploying from Marketplace fr]] |
 | [[SSH Connection]] | [[SSH Connection fr]] |
 | [[Post-Deployment Verification]] | [[Post-Deployment Verification fr]] |

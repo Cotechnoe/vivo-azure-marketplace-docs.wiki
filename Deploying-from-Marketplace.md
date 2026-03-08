@@ -2,188 +2,88 @@
 
 > 🇫🇷 Cette page est également disponible en français : [[fr_Deploying-from-Marketplace]]
 
-This page walks you through the configuration steps required to deploy VIVO from the Microsoft Azure Marketplace.
-
-> **Two deployment paths exist.** The experience differs depending on whether you reach the creation wizard via the **Marketplace listing** (recommended) or directly via the **Azure portal** (preview mode). Both are described below.
+This page describes the configuration steps of the Azure Marketplace deployment wizard.
 
 ---
 
-## Path 1 — Marketplace wizard (recommended)
+## Prerequisites
 
-When you deploy VIVO from the [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com), the portal presents a customized wizard with dedicated steps. All VIVO-specific parameters are collected in a dedicated **VIVO Configuration** step — you do **not** need to touch the "Advanced" tab.
+You need an SSH public key before starting. See [[SSH-Connection]] to generate one.
 
-### Step 1 — Basics
+---
+
+## Step 1 — Basics
 
 | Field | Description | Example |
 |-------|-------------|---------|
 | **Admin username** | SSH login for the VM | `azureuser` |
 | **SSH public key** | Paste your OpenSSH public key | `ssh-ed25519 AAAA...` |
-| **Region** | Azure region for deployment | `Canada East` |
-
-> To generate or retrieve your SSH public key, see [[SSH-Connection]].
 
 ---
 
-### Step 2 — VM Configuration
+## Step 2 — VM Configuration
 
 | Field | Description | Recommended |
 |-------|-------------|-------------|
-| **VM size** | Compute capacity | `Standard_D4s_v3` for production |
-| **Data disk size (GB)** | Storage for TDB1, Solr, and logs | `128 GB` (LYRASIS minimum for production) |
-| **Allowed SSH source IP** | CIDR range for SSH access | Your IP (e.g. `203.0.113.42/32`) |
+| **VM size** | Compute capacity | `Standard_D4s_v3` (production) |
+| **Data disk size** | Storage for VIVO data (TDB1, Solr, logs) | `128 GB` minimum / `512 GB` for production |
+| **Allowed SSH source IP** | CIDR range for SSH access | Your IP, e.g. `203.0.113.42/32` |
 
-> Setting SSH source IP to `*` allows access from any IP — acceptable for testing but **not recommended for production**.
+> Setting SSH source IP to `*` allows access from any IP — acceptable for testing only.
 
 ---
 
-### Step 3 — VIVO Configuration
-
-This is the key step. All fields here are written to `/etc/vivo/install.conf` and applied automatically on first boot.
+## Step 3 — VIVO Configuration
 
 | Field | Description | Example |
 |-------|-------------|---------|
-| **RDF Namespace** | Base URI for all VIVO entities. Must end with `/`. Cannot be changed after data is loaded. | `http://vivo.myuniversity.edu/individual/` |
+| **RDF Namespace** | Base URI for all VIVO entities. Must end with `/`. **Cannot be changed after data is loaded.** | `http://vivo.myuniversity.edu/individual/` |
 | **Admin email** | Login for the VIVO administrator account | `vivo_root@myuniversity.edu` |
-| **Language(s)** | One or more interface locales. First selected = default. Supported: `en_US`, `en_CA`, `fr_CA`, `de_DE`, `es`, `pt_BR`, `ru_RU`, `sr_Latn_RS`. **Use a space after each comma** when specifying multiple locales. | `en_US` or `en_US, fr_CA` |
-| **Enable RDF Language Filter** | Filter RDF content by language tag | `No` (recommended unless multilingual RDF) |
+| **Language(s)** | One or more interface locales. First selected = default. | `en_US` |
+| **Enable RDF Language Filter** | Filter RDF content by language tag | `No` (recommended) |
 
-#### Choosing the right language mode
+### Supported languages
 
-| Scenario | Languages selection | Language filter |
-|----------|--------------------|-----------------|
-| Single-language institution | One locale (e.g. `en_US`) | `No` |
-| Bilingual institution with tagged RDF data | Two locales (e.g. `en_US, fr_CA`) | `Yes` |
-| Multilingual institution, untagged RDF | Multiple locales | `No` |
+| Code | Language |
+|------|----------|
+| `en_US` | English — United States |
+| `en_CA` | English — Canada |
+| `fr_CA` | French — Canada |
+| `de_DE` | German |
+| `es` | Spanish |
+| `pt_BR` | Portuguese — Brazil |
+| `ru_RU` | Russian |
+| `sr_Latn_RS` | Serbian — Latin |
+
+### Language filter guidance
+
+| Scenario | Language filter |
+|----------|-----------------|
+| Single-language deployment | `No` |
+| Multilingual with untagged RDF | `No` |
+| Multilingual with consistently tagged RDF | `Yes` |
 
 > See [[Configuring-VIVO#internationalization-i18n]] for detailed i18n behavior.
 
 ---
 
-### Step 4 — Review + Create
+## Step 4 — Review + Create
 
-Review the summary and click **Create**. Azure will:
+Review the summary and click **Create**. Azure will provision the VM and VIVO configures itself automatically on first boot. Allow **5–10 minutes** before connecting.
 
-1. Provision the VM with the selected size and disk.
-2. Inject the VIVO configuration as `cloud-init` custom data.
-3. Run `/usr/local/bin/vivo-first-boot.sh` on the first boot.
-4. Configure nginx, Tomcat, Solr, and VIVO automatically.
-
-Allow **5–10 minutes** for the first-boot setup to complete before connecting.
+The ARM template automatically computes:
+- Tomcat heap size (`TOMCAT_HEAP_MIN` / `TOMCAT_HEAP_MAX`) based on the selected VM size
+- VIVO FQDN from project name + region (used for HTTPS / TLS)
 
 ---
 
-## Path 2 — Azure portal in preview mode
+## After deployment
 
-When accessing the offer via the **preview** link in the Azure portal, the customized wizard is not shown. The portal displays the standard VM creation tabs: **Basics**, **Disks**, **Networking**, **Management**, **Monitoring**, **Advanced**, **Tags**.
-
-In this mode, you must provide the VIVO configuration manually using the **Custom data** field under the **Advanced** tab.
-
-### How Custom data works (per Microsoft documentation)
-
-According to [Microsoft's documentation on custom data and cloud-init](https://learn.microsoft.com/en-us/azure/virtual-machines/custom-data):
-
-> *Custom data is made available to the VM during first startup or setup, which is called provisioning.*
-
-On Linux VMs using cloud-init (which is the case for this VIVO image), custom data is passed to the VM via `ovf-env.xml` and processed by cloud-init at first boot.
-
-> **Base64 encoding:** When passing custom data through the Azure portal UI, the portal base64-encodes the content automatically. Paste the YAML block below as **plain text** — do not encode it manually.
-
-### What to paste in the "Custom data" field
-
-Navigate to **Advanced** tab → **Custom data** field. Copy the block below, replace the placeholder values, and paste as plain text.
-
-```yaml
-#cloud-config
-write_files:
-  - path: /etc/vivo/install.conf
-    permissions: '0600'
-    owner: root:root
-    content: |
-      VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
-      VIVO_ADMIN_EMAIL=vivo_root@myuniversity.edu
-      ADMIN_USERNAME=azureuser
-      DATA_DISK_SIZE_GB=128
-      VIVO_LANGUAGES=en_US
-      VIVO_LANGUAGE_FILTER=false
-runcmd:
-  - /usr/local/bin/vivo-first-boot.sh
-```
-
-> **Auto-computed by the ARM template:** `TOMCAT_HEAP_MIN`, `TOMCAT_HEAP_MAX` (derived from the selected VM size), and `VIVO_FQDN` (derived from VM name + region) are injected automatically in Path 1. In Path 2, `vivo-first-boot.sh` defaults to `1g` / `3g` heap if those variables are absent. `VIVO_FQDN` is optional — set it to enable automatic TLS via Let's Encrypt.
-
-> **Size limit:** Custom data cannot exceed **64 KB** (per Microsoft documentation). The above block is well within this limit.
-
-#### Adapting the values
-
-| Variable | How to set it |
-|----------|--------------|
-| `VIVO_NAMESPACE` | Your institution's RDF base URI — must end with `/` |
-| `VIVO_ADMIN_EMAIL` | Email used to log into the VIVO admin interface |
-| `ADMIN_USERNAME` | Must match the admin username set in the **Basics** tab |
-| `DATA_DISK_SIZE_GB` | Must match the data disk size selected in the **Disks** tab |
-| `VIVO_LANGUAGES` | Comma-separated list of supported locale codes (see table below). First code = default display language. **Use a space after each comma** (e.g. `en_US, fr_CA`). |
-| `VIVO_LANGUAGE_FILTER` | `true` or `false` |
-
-#### Supported locale codes
-
-| Code | Language |
-|------|----------|
-| `en_US` | English (United States) |
-| `en_CA` | English (Canada) |
-| `fr_CA` | French (Canada) |
-| `de_DE` | German |
-| `es` | Spanish |
-| `pt_BR` | Portuguese (Brazil) |
-| `ru_RU` | Russian |
-| `sr_Latn_RS` | Serbian (Latin, Serbia) |
-
-> Source: [vivo-project/VIVO-languages](https://github.com/vivo-project/VIVO-languages) and [vivo-project/Vitro](https://github.com/vivo-project/Vitro/tree/main/webapp/src/main/webapp/i18n).
-
-> **Important:** When specifying multiple locales, always include a space after each comma: `en_US, fr_CA` — not `en_US,fr_CA`. This is required by VIVO's `runtime.properties` parser.
-
-### Common mistakes in preview mode
-
-#### Mistake 1 — Entering VIVO parameters in the Tags tab
-
-The Azure portal VM creation wizard has a **Tags** tab. It accepts key-value pairs and looks like a configuration form, which can lead to confusion.
-
-**Azure Tags have nothing to do with VM configuration.** They are billing and organizational metadata — visible in your Azure subscription's cost reports and resource groups, but never passed to the VM at boot time. The VIVO provisioning script (`vivo-first-boot.sh`) never reads Azure tags.
-
-- ✅ Use the **Advanced** tab → **Custom data** field to configure VIVO.
-- ❌ The **Tags** tab is for billing labels such as `environment: production` or `team: research`.
-
-#### Mistake 2 — Manually base64-encoding the cloud-init block
-
-The Azure portal documentation mentions that custom data must be base64-encoded. This is true for direct API calls (e.g., ARM templates, Azure CLI), but **the portal UI encodes the content automatically**.
-
-If you encode the YAML block manually before pasting it into the Custom data field, the portal will encode it a second time → the VM receives double-encoded data → cloud-init cannot parse it → VIVO provisioning silently fails.
-
-- ✅ Paste the YAML block as **plain text** directly into the Custom data field.
-- ❌ Do not run `base64` or any encoder on the content before pasting.
-
-#### Mistake 3 — Pasting too much content
-
-Azure enforces a hard **64 KB** limit on custom data. The cloud-init block shown on this page is well under 1 KB, so in practice this is only relevant if you significantly expand the block (e.g., embedding large certificates or scripts inline).
-
-If the custom data exceeds 64 KB, Azure silently truncates or rejects it, and provisioning will fail without a clear error message.
-
----
-
-## Verifying the configuration after deployment
-
-Once the VM is running, connect via SSH and check that the configuration was applied:
+Connect via SSH and verify:
 
 ```bash
-# Verify install.conf was written
-sudo cat /etc/vivo/install.conf
-
-# Check first-boot log (cloud-init summary)
-sudo journalctl -u cloud-final --no-pager | tail -30
-
-# Check detailed first-boot provisioning log
-sudo cat /var/log/vivo-first-boot.log
-
-# Confirm VIVO is accessible
+sudo cat /etc/vivo/install.conf        # confirm configuration was applied
+sudo cat /var/log/vivo-first-boot.log  # provisioning log
 curl -sk https://localhost/ | grep -i vivo
 ```
 
@@ -193,8 +93,7 @@ curl -sk https://localhost/ | grep -i vivo
 
 ## References
 
-- [Microsoft — Custom data and cloud-init on Azure VMs](https://learn.microsoft.com/azure/virtual-machines/custom-data)
-- [Microsoft — cloud-init support for VMs in Azure](https://learn.microsoft.com/azure/virtual-machines/linux/using-cloud-init)
-- [[Configuring-VIVO]] — Internationalization, namespace, and post-deployment changes
+- [[SSH-Connection]] — Generate and use your SSH key
 - [[Post-Deployment-Verification]] — Health checks after deployment
+- [[Configuring-VIVO]] — Namespace, i18n, and post-deployment changes
 - [[Troubleshooting]] — Common issues and solutions

@@ -23,7 +23,7 @@
 
 ## 🇫🇷 Français
 
-**[[fr_Home|Accueil]]**
+**[[Accueil|fr_Home]]**
 
 **Démarrage**
 - [[fr_Deploying-from-Marketplace|Déployer depuis le Marketplace]]

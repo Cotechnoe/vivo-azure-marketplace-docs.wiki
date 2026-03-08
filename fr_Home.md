@@ -14,14 +14,14 @@ VIVO est disponible directement depuis le [Microsoft Azure Marketplace](https://
 
 | Étape | Description | Page |
 |-------|-------------|------|
-| 1 | Déployer VIVO et remplir les paramètres de configuration | [[fr_Deploying-from-Marketplace]] |
-| 2 | Se connecter à la VM via SSH | [[fr_SSH-Connection]] |
-| 3 | Vérifier que les services sont en cours d'exécution | [[fr_Post-Deployment-Verification]] |
-| 3 | Confirmer que le certificat HTTPS est actif | [[fr_HTTPS-TLS-Certificate]] |
-| 4 | Configurer les paramètres VIVO | [[fr_Configuring-VIVO]] |
-| 5 | Charger des données d'exemple pour explorer les fonctionnalités | [[fr_Loading-Sample-Data]] |
-| 6 | Explorer l'interface VIVO | [[fr_Exploring-VIVO]] |
-| 7 | Résoudre les problèmes courants | [[fr_Troubleshooting]] |
+| 1 | Déployer VIVO et remplir les paramètres de configuration | [[Déployer VIVO depuis Azure Marketplace|fr_Deploying-from-Marketplace]] |
+| 2 | Se connecter à la VM via SSH | [[Connexion SSH|fr_SSH-Connection]] |
+| 3 | Vérifier que les services sont en cours d'exécution | [[Vérification post-déploiement|fr_Post-Deployment-Verification]] |
+| 3 | Confirmer que le certificat HTTPS est actif | [[Certificat HTTPS / TLS|fr_HTTPS-TLS-Certificate]] |
+| 4 | Configurer les paramètres VIVO | [[Configuration de VIVO|fr_Configuring-VIVO]] |
+| 5 | Charger des données d'exemple pour explorer les fonctionnalités | [[Chargement des données d'exemple|fr_Loading-Sample-Data]] |
+| 6 | Explorer l'interface VIVO | [[Explorer VIVO|fr_Exploring-VIVO]] |
+| 7 | Résoudre les problèmes courants | [[Dépannage|fr_Troubleshooting]] |
 
 ---
 
@@ -65,14 +65,14 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Pages du wiki
 
-- [[fr_SSH-Connection]] — Comment se connecter à la VM avec une clé PEM
-- [[fr_Post-Deployment-Verification]] — Valider que tous les services fonctionnent correctement
-- [[fr_HTTPS-TLS-Certificate]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
-- [[fr_Configuring-VIVO]] — Mettre à jour l'espace de noms, le courriel admin, les langues et autres paramètres
-- [[fr_Loading-Sample-Data]] — Charger le jeu de données d'exemple VIVO (avec et sans i18n)
-- [[fr_Exploring-VIVO]] — Naviguer dans l'interface, rechercher, parcourir les profils et utiliser l'administration du site
-- [[fr_Troubleshooting]] — Erreurs courantes et leurs solutions
-- [[fr_Support]] — Canaux de support de l'éditeur et de la communauté, coordonnées
+- [[Connexion SSH|fr_SSH-Connection]] — Comment se connecter à la VM avec une clé PEM
+- [[Vérification post-déploiement|fr_Post-Deployment-Verification]] — Valider que tous les services fonctionnent correctement
+- [[Certificat HTTPS / TLS|fr_HTTPS-TLS-Certificate]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
+- [[Configuration de VIVO|fr_Configuring-VIVO]] — Mettre à jour l'espace de noms, le courriel admin, les langues et autres paramètres
+- [[Chargement des données d'exemple|fr_Loading-Sample-Data]] — Charger le jeu de données d'exemple VIVO (avec et sans i18n)
+- [[Explorer VIVO|fr_Exploring-VIVO]] — Naviguer dans l'interface, rechercher, parcourir les profils et utiliser l'administration du site
+- [[Dépannage|fr_Troubleshooting]] — Erreurs courantes et leurs solutions
+- [[Support|fr_Support]] — Canaux de support de l'éditeur et de la communauté, coordonnées
 
 ---
 
@@ -82,16 +82,16 @@ Les pages suivantes sont également disponibles en anglais / The following pages
 
 | Page (français) | English |
 |-----------------|---------|
-| [[fr_Home]] | [[Home]] |
-| [[fr_Deploying-from-Marketplace]] | [[Deploying-from-Marketplace]] |
-| [[fr_SSH-Connection]] | [[SSH-Connection]] |
-| [[fr_Post-Deployment-Verification]] | [[Post-Deployment-Verification]] |
-| [[fr_HTTPS-TLS-Certificate]] | [[HTTPS-TLS-Certificate]] |
-| [[fr_Configuring-VIVO]] | [[Configuring-VIVO]] |
-| [[fr_Loading-Sample-Data]] | [[Loading-Sample-Data]] |
-| [[fr_Exploring-VIVO]] | [[Exploring-VIVO]] |
-| [[fr_Troubleshooting]] | [[Troubleshooting]] |
-| [[fr_Support]] | [[Support]] |
+| [[Accueil|fr_Home]] | [[Home]] |
+| [[Déployer VIVO depuis Azure Marketplace|fr_Deploying-from-Marketplace]] | [[Deploying from Marketplace|Deploying-from-Marketplace]] |
+| [[Connexion SSH|fr_SSH-Connection]] | [[SSH Connection|SSH-Connection]] |
+| [[Vérification post-déploiement|fr_Post-Deployment-Verification]] | [[Post-Deployment Verification|Post-Deployment-Verification]] |
+| [[Certificat HTTPS / TLS|fr_HTTPS-TLS-Certificate]] | [[HTTPS / TLS Certificate|HTTPS-TLS-Certificate]] |
+| [[Configuration de VIVO|fr_Configuring-VIVO]] | [[Configuring VIVO|Configuring-VIVO]] |
+| [[Chargement des données d'exemple|fr_Loading-Sample-Data]] | [[Loading Sample Data|Loading-Sample-Data]] |
+| [[Explorer VIVO|fr_Exploring-VIVO]] | [[Exploring VIVO|Exploring-VIVO]] |
+| [[Dépannage|fr_Troubleshooting]] | [[Troubleshooting]] |
+| [[Support|fr_Support]] | [[Support]] |
 
 ---
 

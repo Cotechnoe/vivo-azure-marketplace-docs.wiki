@@ -83,15 +83,15 @@ The following pages are also available in French / Les pages suivantes sont éga
 | Page | Français |
 |------|----------|
 | [[Home]] | [[fr_Home]] |
-| [[Deploying from Marketplace]] | [[Deploying from Marketplace fr]] |
-| [[SSH Connection]] | [[SSH Connection fr]] |
-| [[Post-Deployment Verification]] | [[Post-Deployment Verification fr]] |
-| [[HTTPS TLS Certificate]] | [[HTTPS TLS Certificate fr]] |
-| [[Configuring VIVO]] | [[Configuring VIVO fr]] |
-| [[Loading Sample Data]] | [[Loading Sample Data fr]] |
-| [[Exploring VIVO]] | [[Exploring VIVO fr]] |
-| [[Troubleshooting]] | [[Troubleshooting fr]] |
-| [[Support]] | [[Support fr]] |
+| [[Deploying from Marketplace]] | [[fr_Deploying-from-Marketplace]] |
+| [[SSH Connection]] | [[fr_SSH-Connection]] |
+| [[Post-Deployment Verification]] | [[fr_Post-Deployment-Verification]] |
+| [[HTTPS TLS Certificate]] | [[fr_HTTPS-TLS-Certificate]] |
+| [[Configuring VIVO]] | [[fr_Configuring-VIVO]] |
+| [[Loading Sample Data]] | [[fr_Loading-Sample-Data]] |
+| [[Exploring VIVO]] | [[fr_Exploring-VIVO]] |
+| [[Troubleshooting]] | [[fr_Troubleshooting]] |
+| [[Support]] | [[fr_Support]] |
 
 ---
 

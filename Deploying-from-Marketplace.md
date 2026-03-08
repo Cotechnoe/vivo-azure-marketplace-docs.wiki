@@ -1,6 +1,6 @@
 # Deploying VIVO from the Azure Marketplace
 
-> 🇫🇷 Cette page est également disponible en français : [[Deploying from Marketplace fr]]
+> 🇫🇷 Cette page est également disponible en français : [[fr_Deploying-from-Marketplace]]
 
 This page walks you through the configuration steps required to deploy VIVO from the Microsoft Azure Marketplace.
 

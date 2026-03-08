@@ -1,6 +1,6 @@
 # Post-Deployment Verification
 
-> 🇫🇷 Cette page est également disponible en français : [[Post-Deployment Verification fr]]
+> 🇫🇷 Cette page est également disponible en français : [[fr_Post-Deployment-Verification]]
 
 After deployment, verify that all VIVO services are running correctly.
 

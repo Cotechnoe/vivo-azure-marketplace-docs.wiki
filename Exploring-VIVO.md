@@ -1,6 +1,6 @@
 # Exploring VIVO
 
-> 🇫🇷 Cette page est également disponible en français : [[Exploring VIVO fr]]
+> 🇫🇷 Cette page est également disponible en français : [[fr_Exploring-VIVO]]
 
 This page walks you through the VIVO interface after a successful deployment. It covers logging in, searching, browsing profiles, and using the site administration tools.
 

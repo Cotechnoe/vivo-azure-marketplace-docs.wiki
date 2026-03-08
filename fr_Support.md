@@ -42,7 +42,7 @@ Pour les questions sur la configuration de VIVO, la personnalisation de l'ontolo
 | Ce wiki | [https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki) |
 | Documentation officielle VIVO | [https://wiki.lyrasis.org/display/VIVODOC](https://wiki.lyrasis.org/display/VIVODOC) |
 | Site web du projet VIVO | [https://vivoweb.org/](https://vivoweb.org/) |
-| Guide de résolution de problèmes | [[Troubleshooting fr]] |
+| Guide de résolution de problèmes | [[fr_Troubleshooting]] |
 
 ---
 

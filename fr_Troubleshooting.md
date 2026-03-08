@@ -76,7 +76,7 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 
 **Cause :** Les paramètres de déploiement (`vivoNamespace`, `vivoAdminEmail`) ont été laissés à leurs valeurs par défaut.
 
-**Correction :** Redéployez avec les valeurs de votre institution, ou mettez à jour manuellement `runtime.properties`. Voir [[Configuring VIVO fr]].
+**Correction :** Redéployez avec les valeurs de votre institution, ou mettez à jour manuellement `runtime.properties`. Voir [[fr_Configuring-VIVO]].
 
 ---
 
@@ -93,7 +93,7 @@ sudo grep -i certbot /var/log/vivo-first-boot.log
 sudo cat /var/log/letsencrypt/letsencrypt.log | tail -30
 ```
 
-**Correction :** Exécutez certbot manuellement — voir [[HTTPS TLS Certificate fr]].
+**Correction :** Exécutez certbot manuellement — voir [[fr_HTTPS-TLS-Certificate]].
 
 ---
 
@@ -135,7 +135,7 @@ Résultat attendu (JSONP) :
 ipretResults({"researchers":[...], "researchAreas":[...]})
 ```
 
-Si la sortie est du HTML vide, les données d'exemple n'ont pas été chargées — consultez [[Loading Sample Data fr]].
+Si la sortie est du HTML vide, les données d'exemple n'ont pas été chargées — consultez [[fr_Loading-Sample-Data]].
 
 **Étape 2 — Vérifier l'en-tête Content-Type**
 

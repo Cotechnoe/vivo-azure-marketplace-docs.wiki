@@ -14,14 +14,14 @@ VIVO est disponible directement depuis le [Microsoft Azure Marketplace](https://
 
 | Étape | Description | Page |
 |-------|-------------|------|
-| 1 | Déployer VIVO et remplir les paramètres de configuration | [[Deploying from Marketplace fr]] |
-| 2 | Se connecter à la VM via SSH | [[SSH Connection fr]] |
-| 3 | Vérifier que les services sont en cours d'exécution | [[Post-Deployment Verification fr]] |
-| 3 | Confirmer que le certificat HTTPS est actif | [[HTTPS TLS Certificate fr]] |
-| 4 | Configurer les paramètres VIVO | [[Configuring VIVO fr]] |
-| 5 | Charger des données d'exemple pour explorer les fonctionnalités | [[Loading Sample Data fr]] |
-| 6 | Explorer l'interface VIVO | [[Exploring VIVO fr]] |
-| 7 | Résoudre les problèmes courants | [[Troubleshooting fr]] |
+| 1 | Déployer VIVO et remplir les paramètres de configuration | [[fr_Deploying-from-Marketplace]] |
+| 2 | Se connecter à la VM via SSH | [[fr_SSH-Connection]] |
+| 3 | Vérifier que les services sont en cours d'exécution | [[fr_Post-Deployment-Verification]] |
+| 3 | Confirmer que le certificat HTTPS est actif | [[fr_HTTPS-TLS-Certificate]] |
+| 4 | Configurer les paramètres VIVO | [[fr_Configuring-VIVO]] |
+| 5 | Charger des données d'exemple pour explorer les fonctionnalités | [[fr_Loading-Sample-Data]] |
+| 6 | Explorer l'interface VIVO | [[fr_Exploring-VIVO]] |
+| 7 | Résoudre les problèmes courants | [[fr_Troubleshooting]] |
 
 ---
 
@@ -65,14 +65,14 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Pages du wiki
 
-- [[SSH Connection fr]] — Comment se connecter à la VM avec une clé PEM
-- [[Post-Deployment Verification fr]] — Valider que tous les services fonctionnent correctement
-- [[HTTPS TLS Certificate fr]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
-- [[Configuring VIVO fr]] — Mettre à jour l'espace de noms, le courriel admin, les langues et autres paramètres
-- [[Loading Sample Data fr]] — Charger le jeu de données d'exemple VIVO (avec et sans i18n)
-- [[Exploring VIVO fr]] — Naviguer dans l'interface, rechercher, parcourir les profils et utiliser l'administration du site
-- [[Troubleshooting fr]] — Erreurs courantes et leurs solutions
-- [[Support fr]] — Canaux de support de l'éditeur et de la communauté, coordonnées
+- [[fr_SSH-Connection]] — Comment se connecter à la VM avec une clé PEM
+- [[fr_Post-Deployment-Verification]] — Valider que tous les services fonctionnent correctement
+- [[fr_HTTPS-TLS-Certificate]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
+- [[fr_Configuring-VIVO]] — Mettre à jour l'espace de noms, le courriel admin, les langues et autres paramètres
+- [[fr_Loading-Sample-Data]] — Charger le jeu de données d'exemple VIVO (avec et sans i18n)
+- [[fr_Exploring-VIVO]] — Naviguer dans l'interface, rechercher, parcourir les profils et utiliser l'administration du site
+- [[fr_Troubleshooting]] — Erreurs courantes et leurs solutions
+- [[fr_Support]] — Canaux de support de l'éditeur et de la communauté, coordonnées
 
 ---
 
@@ -83,15 +83,15 @@ Les pages suivantes sont également disponibles en anglais / The following pages
 | Page (français) | English |
 |-----------------|---------|
 | [[fr_Home]] | [[Home]] |
-| [[Deploying from Marketplace fr]] | [[Deploying from Marketplace]] |
-| [[SSH Connection fr]] | [[SSH Connection]] |
-| [[Post-Deployment Verification fr]] | [[Post-Deployment Verification]] |
-| [[HTTPS TLS Certificate fr]] | [[HTTPS TLS Certificate]] |
-| [[Configuring VIVO fr]] | [[Configuring VIVO]] |
-| [[Loading Sample Data fr]] | [[Loading Sample Data]] |
-| [[Exploring VIVO fr]] | [[Exploring VIVO]] |
-| [[Troubleshooting fr]] | [[Troubleshooting]] |
-| [[Support fr]] | [[Support]] |
+| [[fr_Deploying-from-Marketplace]] | [[Deploying from Marketplace]] |
+| [[fr_SSH-Connection]] | [[SSH Connection]] |
+| [[fr_Post-Deployment-Verification]] | [[Post-Deployment Verification]] |
+| [[fr_HTTPS-TLS-Certificate]] | [[HTTPS TLS Certificate]] |
+| [[fr_Configuring-VIVO]] | [[Configuring VIVO]] |
+| [[fr_Loading-Sample-Data]] | [[Loading Sample Data]] |
+| [[fr_Exploring-VIVO]] | [[Exploring VIVO]] |
+| [[fr_Troubleshooting]] | [[Troubleshooting]] |
+| [[fr_Support]] | [[Support]] |
 
 ---
 

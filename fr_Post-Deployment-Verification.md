@@ -50,7 +50,7 @@ Naviguez vers `https://<public-ip>/`
 
 > La VM provisionne automatiquement un certificat **Let's Encrypt** de confiance lors du premier démarrage (~2–5 min).
 > Si vous vous connectez immédiatement après le déploiement, vous pourriez brièvement voir un avertissement de sécurité du navigateur pour le certificat auto-signé de secours.
-> Attendez quelques minutes et rechargez la page, ou consultez [[HTTPS TLS Certificate fr]] pour plus de détails.
+> Attendez quelques minutes et rechargez la page, ou consultez [[fr_HTTPS-TLS-Certificate]] pour plus de détails.
 
 ---
 

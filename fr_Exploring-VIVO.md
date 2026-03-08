@@ -4,7 +4,7 @@
 
 Cette page vous guide à travers l'interface VIVO après un déploiement réussi. Elle couvre la connexion, la recherche, la consultation des profils et l'utilisation des outils d'administration du site.
 
-> Les exemples ci-dessous supposent que les [[Loading Sample Data fr|données d'exemple]] ont été chargées. Sur une instance vide, les résultats de recherche seront vides jusqu'à ce que des données réelles ou d'exemple soient ajoutées.
+> Les exemples ci-dessous supposent que les [[fr_Loading-Sample-Data|données d'exemple]] ont été chargées. Sur une instance vide, les résultats de recherche seront vides jusqu'à ce que des données réelles ou d'exemple soient ajoutées.
 
 ---
 

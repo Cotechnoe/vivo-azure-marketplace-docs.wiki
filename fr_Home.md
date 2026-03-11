@@ -38,7 +38,7 @@ Internet (HTTPS 443 / HTTP 80)
         │
      Apache Solr  (port 8983 — interne uniquement)
         │
-     /data  ──  Disque de données géré Azure  (triplestore TDB2, index Solr, journaux)
+     /data  ──  Disque de données géré Azure  (triplestore TDB1, index Solr, journaux)
 ```
 
 > **Sécurité :** Les ports **8080** (Tomcat) et **8983** (Solr) sont bloqués au niveau du NSG.

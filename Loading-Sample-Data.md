@@ -184,7 +184,7 @@ To remove all sample data and return to an empty VIVO instance:
    ```bash
    sudo systemctl stop tomcat solr
    ```
-3. Clear the TDB2 triplestore and Solr index:
+3. Clear the TDB1 triplestore and Solr index:
    ```bash
    sudo rm -rf /data/vivo/home/tdbContentModels
    sudo rm -rf /data/vivo/home/tdb

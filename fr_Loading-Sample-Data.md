@@ -185,7 +185,7 @@ Pour supprimer toutes les données d'exemple et revenir à une instance VIVO vid
    ```bash
    sudo systemctl stop tomcat solr
    ```
-3. Videz le triplestore TDB2 et l'index Solr :
+3. Videz le triplestore TDB1 et l'index Solr :
    ```bash
    sudo rm -rf /data/vivo/home/tdbContentModels
    sudo rm -rf /data/vivo/home/tdb

@@ -56,6 +56,26 @@ Le script exécute **12 vérifications** et affiche un résumé en couleur :
 
 ---
 
+## Assigner un nom DNS
+
+Les VM déployées via Azure Marketplace reçoivent automatiquement un nom DNS. Si la VM a été créée via l'assistant du Portail ou un script de test, le nom DNS peut être absent.
+
+Assignez un label DNS en une seule commande (nécessite `az` CLI connecté avec l'abonnement approprié) :
+
+```bash
+make set-dns IP=<ip-publique-vm>
+```
+
+Pour spécifier un label personnalisé plutôt que le pattern par défaut `vivo-<ip-tirets>` :
+
+```bash
+make set-dns IP=<ip-publique-vm> DNS=mon-instance-vivo
+```
+
+La commande affiche le FQDN résultant, par ex. `mon-instance-vivo.canadacentral.cloudapp.azure.com`.
+
+---
+
 ## Vérifier l'état de cloud-init
 
 Connectez-vous à la VM en SSH et exécutez :

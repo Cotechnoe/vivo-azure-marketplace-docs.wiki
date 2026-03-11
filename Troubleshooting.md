@@ -4,7 +4,7 @@
 
 Common issues encountered when deploying and running VIVO on Azure Marketplace.
 
-> **Run the automated diagnostic first.** The `vivo-diag.sh` script checks all services, firewall rules, TLS certificate, Solr, SPARQL endpoint, and logs in a single pass from your workstation.
+> **Run the automated diagnostic first.** The `make diag` command checks all services, firewall rules, TLS certificate, Solr, SPARQL endpoint, and logs in a single pass from your workstation.
 > → See [[Post-Deployment-Verification#automated-diagnostic|Automated Diagnostic]] for setup and usage.
 
 ---

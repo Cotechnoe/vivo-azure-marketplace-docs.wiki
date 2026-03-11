@@ -168,6 +168,14 @@ make diag IP=<ip-publique-vm>
 
 > Consultez [[fr_Post-Deployment-Verification#diagnostic-automatisé|Diagnostic automatisé]] pour la liste complète des vérifications et les instructions de mise en place.
 
+Si la VM n'a pas été déployée via Marketplace (ex. assistant du Portail ou script de test), assignez un nom DNS avec :
+
+```bash
+make set-dns IP=<ip-publique-vm>
+```
+
+> Consultez [[fr_Post-Deployment-Verification#assigner-un-nom-dns|Assigner un nom DNS]] pour les détails.
+
 ---
 
 ## Références

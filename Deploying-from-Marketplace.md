@@ -158,7 +158,15 @@ sudo cat /var/log/vivo-first-boot.log  # provisioning log
 curl -sk https://localhost/ | grep -i vivo
 ```
 
-> See [[Post-Deployment-Verification]] for a full checklist.
+Or run the **automated diagnostic** from your workstation to verify everything in one command (services, firewall, TLS, Solr, SPARQL, logs):
+
+```bash
+git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+cd vivo-azure-marketplace-docs
+make diag IP=<vm-public-ip>
+```
+
+> See [[Post-Deployment-Verification#automated-diagnostic|Automated Diagnostic]] for the full list of checks and setup instructions.
 
 ---
 

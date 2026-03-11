@@ -4,6 +4,9 @@
 
 Problèmes courants rencontrés lors du déploiement et de l'exploitation de VIVO sur Azure Marketplace.
 
+> **Lancez d'abord le diagnostic automatisé.** Le script `vivo-diag.sh` vérifie tous les services, les règles de pare-feu, le certificat TLS, Solr, le point de terminaison SPARQL et les journaux en une seule passe depuis votre poste de travail.
+> → Voir [[fr_Post-Deployment-Verification#diagnostic-automatisé|Diagnostic automatisé]] pour la mise en place et l'utilisation.
+
 ---
 
 ## Échec du déploiement — `VIVO_LANGUAGES : unbound variable`

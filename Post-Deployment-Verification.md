@@ -6,6 +6,56 @@ After deployment, verify that all VIVO services are running correctly.
 
 ---
 
+## Automated Diagnostic
+
+A companion tool runs all post-deployment checks in a single command **from your workstation** — no manual SSH sessions required.
+
+**Prerequisites:** Git, `make`, SSH access to the VM, and your `.pem` key.
+
+```bash
+git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+cd vivo-azure-marketplace-docs
+make diag IP=<vm-public-ip>
+```
+
+If your SSH user or key path differ from the defaults:
+
+```bash
+make diag IP=<vm-public-ip> SSH_USER=azureuser SSH_KEY=~/.ssh/your-key.pem
+```
+
+The script runs **12 checks** and prints a colour-coded summary:
+
+| # | Check | What it verifies |
+|---|-------|------------------|
+| 1 | cloud-init | Provisioning completed successfully |
+| 2 | First-boot | `/etc/vivo/.first-boot-done` present (or log confirms completion) |
+| 3 | Install config | `/etc/vivo/install.conf` loaded with correct values |
+| 4 | Systemd services | nginx / tomcat / solr are `active` and `enabled` |
+| 5 | Disk usage | `/mnt/data` (or root) usage below warning threshold |
+| 6 | HTTP/HTTPS | Port 80 redirects (301) and port 443 returns 200 |
+| 7 | TLS certificate | Certificate expiry from the running nginx |
+| 8 | UFW firewall | Ports 8983 (Solr) and 8080 (Tomcat) are explicitly `DENY` |
+| 9 | Solr ping | `vivocore` core responds OK (tested from inside the VM) |
+| 10 | SPARQL endpoint | `/api/sparqlQuery` responds (200 or 403 — both acceptable) |
+| 11 | Tomcat heap | JVM `-Xms`/`-Xmx` settings are configured |
+| 12 | Error scan | No ERROR/Exception lines in first-boot and Tomcat logs |
+
+**Exit codes:** `0` = all passed · `1` = one or more FAIL · `2` = SSH connection error
+
+**Typical healthy output:**
+```
+════════════════════════════════════════════════════════
+  OK  : 16   FAIL: 0   WARN: 2
+════════════════════════════════════════════════════════
+```
+
+> **Expected WARNs:**
+> - *First-boot marker absent* — downgraded to WARN when the log confirms the boot completed. The marker file is created by the first-boot script; if absent it is not critical.
+> - *`/mnt/data` not found* — normal on VMs without a separate data disk. The root filesystem usage is reported as a fallback.
+
+---
+
 ## Check cloud-init status
 
 SSH into the VM and run:

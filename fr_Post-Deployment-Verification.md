@@ -6,6 +6,56 @@ Après le déploiement, vérifiez que tous les services VIVO fonctionnent correc
 
 ---
 
+## Diagnostic automatisé
+
+Un outil compagnon exécute toutes les vérifications post-déploiement en une seule commande **depuis votre poste de travail** — sans session SSH manuelle.
+
+**Prérequis :** Git, `make`, accès SSH à la VM et votre clé `.pem`.
+
+```bash
+git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+cd vivo-azure-marketplace-docs
+make diag IP=<ip-publique-vm>
+```
+
+Si votre utilisateur SSH ou le chemin de la clé diffèrent des valeurs par défaut :
+
+```bash
+make diag IP=<ip-publique-vm> SSH_USER=azureuser SSH_KEY=~/.ssh/votre-cle.pem
+```
+
+Le script exécute **12 vérifications** et affiche un résumé en couleur :
+
+| # | Vérification | Ce qui est contrôlé |
+|---|--------------|---------------------|
+| 1 | cloud-init | Provisionnement terminé avec succès |
+| 2 | Premier boot | Marqueur `/etc/vivo/.first-boot-done` présent (ou journal confirme la fin) |
+| 3 | Config install | `/etc/vivo/install.conf` chargé avec les bonnes valeurs |
+| 4 | Services systemd | nginx / tomcat / solr sont `active` et `enabled` |
+| 5 | Espace disque | Utilisation de `/mnt/data` (ou racine) sous le seuil d'alerte |
+| 6 | HTTP/HTTPS | Le port 80 redirige (301) et le port 443 retourne 200 |
+| 7 | Certificat TLS | Date d'expiration du certificat sur nginx |
+| 8 | Pare-feu UFW | Ports 8983 (Solr) et 8080 (Tomcat) sont explicitement `DENY` |
+| 9 | Solr ping | Le cœur `vivocore` répond OK (testé depuis la VM) |
+| 10 | Endpoint SPARQL | `/api/sparqlQuery` répond (200 ou 403 — les deux sont acceptables) |
+| 11 | Heap Tomcat | Les paramètres JVM `-Xms`/`-Xmx` sont configurés |
+| 12 | Scan erreurs | Aucune ligne ERROR/Exception dans les journaux de démarrage et Tomcat |
+
+**Codes de retour :** `0` = tout est passé · `1` = un ou plusieurs FAIL · `2` = erreur de connexion SSH
+
+**Sortie typique d'une VM saine :**
+```
+════════════════════════════════════════════════════════
+  OK  : 16   FAIL: 0   WARN: 2
+════════════════════════════════════════════════════════
+```
+
+> **WARNs attendus :**
+> - *Marqueur premier boot absent* — rétrogradé en WARN si le journal confirme la fin du boot. Non critique.
+> - *`/mnt/data` introuvable* — normal sur les VM sans disque de données séparé. L'utilisation du système de fichiers racine est affichée en remplacement.
+
+---
+
 ## Vérifier l'état de cloud-init
 
 Connectez-vous à la VM en SSH et exécutez :

@@ -33,6 +33,8 @@ You need an SSH public key before starting. See [[SSH-Connection]] to generate o
 
 > Setting SSH source IP to `*` allows access from any IP — acceptable for testing only.
 
+> ⚠️ **Lyrasis minimum recommendation:** `Standard_D4s_v3` (16 GB RAM, 4 vCPU) is the minimum for production use. `Standard_D2s_v3` (8 GB RAM) is suitable for development and testing only. See the [Lyrasis VIVO installation guide](https://wiki.lyrasis.org/display/VIVODOC115x/Installing+VIVO) and the heap sizing table in Step 3.
+
 ---
 
 ## Step 3 — Advanced: Pre-configure VIVO (optional)
@@ -52,6 +54,8 @@ write_files:
       VIVO_ADMIN_EMAIL=admin@myuniversity.edu
       VIVO_LANGUAGES=en_US
       VIVO_LANGUAGE_FILTER=false
+      TOMCAT_HEAP_MIN=2g
+      TOMCAT_HEAP_MAX=6g
 ```
 
 > **Important:** `VIVO_NAMESPACE` **cannot be changed after data is loaded**. Define it correctly before first boot.
@@ -79,8 +83,25 @@ If you skip this step, VIVO starts with functional defaults. You can reconfigure
 | `VIVO_ADMIN_EMAIL` | `vivo_root@example.org` |
 | `VIVO_LANGUAGES` | `en_US` |
 | `VIVO_LANGUAGE_FILTER` | `false` |
+| `TOMCAT_HEAP_MIN` | `2g` (calibrated for `Standard_D4s_v3`) |
+| `TOMCAT_HEAP_MAX` | `6g` (calibrated for `Standard_D4s_v3`) |
 
 > See [[Configuring-VIVO]] for post-deployment reconfiguration instructions.
+
+### Tomcat heap sizing by VM size
+
+`TOMCAT_HEAP_MIN` and `TOMCAT_HEAP_MAX` must be sized according to the VM's RAM. The formula used is:
+- `TOMCAT_HEAP_MIN = RAM / 8`
+- `TOMCAT_HEAP_MAX = RAM × 3/8`
+
+| VM Size | RAM | `TOMCAT_HEAP_MIN` | `TOMCAT_HEAP_MAX` | Note |
+|---------|-----|-------------------|-------------------|------|
+| `Standard_D2s_v3` | 8 GB | `1g` | `3g` | ⚠️ Below Lyrasis minimum — testing only |
+| `Standard_D4s_v3` / `D4as_v4` | 16 GB | `2g` | `6g` | ✅ Lyrasis recommended minimum |
+| `Standard_D8s_v3` / `D8as_v4` | 32 GB | `4g` | `12g` | ✅ Recommended for production |
+| `Standard_D16s_v3` | 64 GB | `8g` | `24g` | ✅ Large collections |
+
+> Defaults (`2g`/`6g`) are calibrated for `Standard_D4s_v3`. If you select a larger VM, specify the appropriate values in the Custom data block above.
 
 ---
 
@@ -88,8 +109,7 @@ If you skip this step, VIVO starts with functional defaults. You can reconfigure
 
 Review the summary and click **Create**. Azure will provision the VM and VIVO configures itself automatically on first boot. Allow **5–10 minutes** before connecting.
 
-The ARM template automatically computes:
-- Tomcat heap size (`TOMCAT_HEAP_MIN` / `TOMCAT_HEAP_MAX`) based on the selected VM size
+> ⚠️ **Note:** In a Marketplace wizard deployment, `TOMCAT_HEAP_MIN` and `TOMCAT_HEAP_MAX` are **not** computed automatically. Specify them in the Custom data block (Step 3) based on your VM size — see the heap sizing table in Step 3. If omitted, defaults calibrated for `Standard_D4s_v3` (`2g`/`6g`) are used.
 
 ---
 

@@ -2,8 +2,9 @@
 
 > 🇬🇧 This page is also available in English: [[Configuring-VIVO]]
 
-La configuration de VIVO est injectée au moment du déploiement via les paramètres du modèle ARM.
-Les valeurs sont écrites dans `/etc/vivo/install.conf` et appliquées à `runtime.properties` lors du premier démarrage.
+La configuration de VIVO est écrite dans `/etc/vivo/install.conf` et appliquée à `runtime.properties` lors du premier démarrage.
+Pour les déploiements Marketplace, fournissez ces valeurs via le champ **Avancé → Données personnalisées** (voir [[fr_Deploying-from-Marketplace]]).
+Pour les déploiements ARM directs, le modèle ARM écrit le fichier automatiquement.
 
 ---
 
@@ -66,16 +67,16 @@ Ou réinitialisez-le via l'interface d'administration VIVO à `https://<public-i
 
 ## Internationalisation (i18n)
 
-VIVO supporte deux modes de langue, configurés automatiquement au déploiement selon les paramètres ARM `vivoLanguages` et `vivoLanguageFilter`.
+VIVO supporte deux modes de langue, contrôlés par `VIVO_LANGUAGES` et `VIVO_LANGUAGE_FILTER` dans `/etc/vivo/install.conf`.
 
-### Paramètres de déploiement
+### Paramètres de configuration
 
-| Paramètre | Défaut | Description |
-|-----------|--------|-------------|
-| `vivoLanguages` | `en_US` | Liste de codes de locale séparés par des virgules (ex. : `en_US,fr_CA`) |
-| `vivoLanguageFilter` | `false` | Filtrer les données RDF selon la langue active (`true` / `false`) |
+| Variable | Défaut | Description |
+|----------|--------|-------------|
+| `VIVO_LANGUAGES` | `en_US` | Liste de codes de locale séparés par des virgules (ex. : `en_US,fr_CA`) |
+| `VIVO_LANGUAGE_FILTER` | `false` | Filtrer les données RDF selon la langue active (`true` / `false`) |
 
-### Mode 1 — Locale unique (une valeur dans `vivoLanguages`)
+### Mode 1 — Locale unique (une valeur dans `VIVO_LANGUAGES`)
 
 L'interface est verrouillée sur la locale spécifiée — aucun sélecteur de langue n'est affiché.
 
@@ -87,7 +88,7 @@ RDFService.languageFilter = false
 
 Utilisez ce mode lorsque votre instance sert un public unilingue.
 
-### Mode 2 — Multi-locale (deux valeurs ou plus dans `vivoLanguages`)
+### Mode 2 — Multi-locale (deux valeurs ou plus dans `VIVO_LANGUAGES`)
 
 Un sélecteur de langue apparaît dans l'interface VIVO. La première locale de la liste est celle par défaut.
 

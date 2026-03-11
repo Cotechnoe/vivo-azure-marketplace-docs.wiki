@@ -2,8 +2,9 @@
 
 > 🇫🇷 Cette page est également disponible en français : [[fr_Configuring-VIVO]]
 
-VIVO configuration is injected at deployment time via ARM template parameters.
-The values are written to `/etc/vivo/install.conf` and applied to `runtime.properties` on first boot.
+VIVO configuration is written to `/etc/vivo/install.conf` and applied to `runtime.properties` on first boot.
+For Marketplace deployments, supply these values via the **Advanced → Custom data** field (see [[Deploying-from-Marketplace]]).
+For direct ARM deployments, the ARM template writes the file automatically.
 
 ---
 
@@ -63,16 +64,16 @@ Or reset it via the VIVO admin interface at `https://<public-ip>/admin/sparql`.
 
 ## Internationalization (i18n)
 
-VIVO supports two language modes, automatically configured at deployment time based on the `vivoLanguages` and `vivoLanguageFilter` ARM template parameters.
+VIVO supports two language modes, controlled by `VIVO_LANGUAGES` and `VIVO_LANGUAGE_FILTER` in `/etc/vivo/install.conf`.
 
-### Deployment parameters
+### Configuration parameters
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `vivoLanguages` | `en_US` | Comma-separated list of locale codes (e.g. `en_US,fr_CA`) |
-| `vivoLanguageFilter` | `false` | Filter RDF data to active locale only (`true` / `false`) |
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `VIVO_LANGUAGES` | `en_US` | Comma-separated list of locale codes (e.g. `en_US,fr_CA`) |
+| `VIVO_LANGUAGE_FILTER` | `false` | Filter RDF data to active locale only (`true` / `false`) |
 
-### Mode 1 — Single locale (one value in `vivoLanguages`)
+### Mode 1 — Single locale (one value in `VIVO_LANGUAGES`)
 
 The UI is locked to the specified locale — no language selector is shown.
 
@@ -84,7 +85,7 @@ RDFService.languageFilter = false
 
 Use this mode when your instance serves a single-language audience.
 
-### Mode 2 — Multi-locale (two or more values in `vivoLanguages`)
+### Mode 2 — Multi-locale (two or more values in `VIVO_LANGUAGES`)
 
 A language selector appears in the VIVO interface. The first locale in the list is the default.
 

@@ -2,7 +2,9 @@
 
 > 🇬🇧 This page is also available in English: [[Deploying-from-Marketplace]]
 
-Cette page décrit les étapes de configuration de l'assistant de déploiement Azure Marketplace.
+Cette page décrit les étapes de l'assistant de déploiement Azure Marketplace.
+
+> **Note — configuration VIVO :** L'assistant standard Azure Marketplace VM n'expose pas les paramètres ARM personnalisés. Les champs de configuration VIVO ne sont **pas présentés** dans les étapes de l'assistant. Utilisez l'approche **Avancé → Données personnalisées** décrite à l'Étape 3 ci-dessous, ou reconfigurez VIVO après le déploiement via SSH (voir [[fr_Configuring-VIVO]]).
 
 ---
 
@@ -33,19 +35,31 @@ Vous devez disposer d'une clé publique SSH avant de commencer. Consultez [[SSH-
 
 ---
 
-## Étape 3 — Configuration VIVO
+## Étape 3 — Avancé : Préconfigurer VIVO (optionnel)
 
-| Champ | Description | Exemple |
-|-------|-------------|---------|
-| **Espace de noms RDF** | URI de base pour toutes les entités VIVO. Doit se terminer par `/`. **Ne peut pas être modifié après le chargement des données.** | `http://vivo.monuniversite.edu/individual/` |
-| **Courriel administrateur** | Identifiant pour le compte administrateur VIVO | `vivo_root@monuniversite.edu` |
-| **Langue(s)** | Un ou plusieurs codes de langue. Le premier sélectionné est la langue par défaut. | `fr_CA` |
-| **Activer le filtre de langue RDF** | Filtre le contenu RDF selon les balises de langue | `Non` (recommandé) |
+L'assistant standard Azure Marketplace VM n'expose **pas** les champs de configuration VIVO. Pour préconfigurer VIVO avant le premier démarrage, ouvrez l'onglet **Avancé** dans l'assistant et collez un bloc `cloud-config` dans le champ **Données personnalisées**. Cela injecte `/etc/vivo/install.conf` via `cloud-init` avant le premier démarrage — le même mécanisme utilisé par les déploiements ARM directs.
 
-### Langues supportées
+### Bloc de données personnalisées à coller
+
+Remplacez les valeurs par les paramètres de votre institution :
+
+```yaml
+#cloud-config
+write_files:
+  - path: /etc/vivo/install.conf
+    content: |
+      VIVO_NAMESPACE=http://vivo.monuniversite.edu/individual/
+      VIVO_ADMIN_EMAIL=admin@monuniversite.edu
+      VIVO_LANGUAGES=fr_CA
+      VIVO_LANGUAGE_FILTER=false
+```
+
+> **Important :** `VIVO_NAMESPACE` **ne peut pas être modifié après le chargement des données**. Définissez-le correctement avant le premier démarrage.
+
+### Codes de langue supportés
 
 | Code | Langue |
-|------|--------|
+|------|-------|
 | `en_US` | Anglais — États-Unis |
 | `en_CA` | Anglais — Canada |
 | `fr_CA` | Français — Canada |
@@ -55,15 +69,18 @@ Vous devez disposer d'une clé publique SSH avant de commencer. Consultez [[SSH-
 | `ru_RU` | Russe |
 | `sr_Latn_RS` | Serbe — Latin |
 
-### Guide du filtre de langue
+### Valeurs par défaut (si Données personnalisées est omis)
 
-| Scénario | Filtre de langue |
-|----------|-----------------|
-| Déploiement unilingue | `Non` |
-| Multilingue avec données RDF non balisées | `Non` |
-| Multilingue avec données RDF systématiquement balisées | `Oui` |
+Si vous ignorez cette étape, VIVO démarre avec des valeurs fonctionnelles par défaut. Vous pouvez reconfigurer après le déploiement via SSH :
 
-> Consultez [[Configuring-VIVO#internationalization-i18n]] pour le comportement détaillé de l'internationalisation.
+| Paramètre | Valeur par défaut |
+|-----------|------------------|
+| `VIVO_NAMESPACE` | `http://vivo.example.org/individual/` |
+| `VIVO_ADMIN_EMAIL` | `vivo_root@example.org` |
+| `VIVO_LANGUAGES` | `en_US` |
+| `VIVO_LANGUAGE_FILTER` | `false` |
+
+> Consultez [[fr_Configuring-VIVO]] pour les instructions de reconfiguration post-déploiement.
 
 ---
 
@@ -73,7 +90,6 @@ Vérifiez le résumé et cliquez sur **Créer**. Azure provisionne la VM et VIVO
 
 Le modèle ARM calcule automatiquement :
 - La taille du tas Tomcat (`TOMCAT_HEAP_MIN` / `TOMCAT_HEAP_MAX`) selon la taille de VM sélectionnée
-- Le FQDN VIVO à partir du nom de projet + région (utilisé pour HTTPS / TLS)
 
 ---
 

@@ -19,11 +19,13 @@ Contenu :
 ```ini
 VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
 VIVO_ADMIN_EMAIL=vivo_root@myuniversity.edu
-VIVO_ADMIN_PASSWORD=<your-password>
 VIVO_LANGUAGES=en_US
 VIVO_LANGUAGE_FILTER=false
-DATA_DISK_SIZE_GB=64
+TOMCAT_HEAP_MIN=2g
+TOMCAT_HEAP_MAX=6g
+DATA_DISK_SIZE_GB=128
 ADMIN_USERNAME=azureuser
+# VIVO_FQDN=vivo.myuniversity.edu   # optionnel : active le certificat TLS Let's Encrypt automatique
 ```
 
 ---
@@ -57,11 +59,31 @@ sudo systemctl restart tomcat
 
 ## Modifier le mot de passe administrateur
 
-1. Connectez-vous à VIVO à l'adresse `https://<public-ip>/`
+Le mot de passe administrateur initial est `rootPassword` (codé en dur dans Vitro). VIVO exige un changement de mot de passe lors du premier login.
+
+1. Connectez-vous à VIVO à l'adresse `https://<public-ip>/` avec l'adresse courriel de `VIVO_ADMIN_EMAIL` et le mot de passe `rootPassword`
 2. Cliquez sur votre nom (en haut à droite) → **Edit profile**
 3. Mettez à jour le champ mot de passe
 
 Ou réinitialisez-le via l'interface d'administration VIVO à `https://<public-ip>/admin/sparql`.
+
+---
+
+## Certificat TLS (Let's Encrypt)
+
+Si vous définissez `VIVO_FQDN` dans le bloc Données personnalisées (ou `/etc/vivo/install.conf`), le script de premier démarrage demande automatiquement un certificat Let's Encrypt via `certbot --nginx`.
+
+```ini
+# Optionnel — à ajouter dans votre bloc Données personnalisées
+VIVO_FQDN=vivo.monuniversite.edu
+```
+
+**Prérequis :**
+- Le FQDN doit résoudre vers l'IP publique de la VM **avant** le premier démarrage (défi ACME HTTP-01).
+- Le port 80 doit être accessible depuis Internet (le modèle ARM ajoute cette règle NSG automatiquement).
+- Si omis ou si `certbot` échoue, le certificat auto-signé intégré à l'image est conservé.
+
+> Le renouvellement est géré automatiquement via `certbot.timer` (systemd) ou `/etc/cron.d/certbot`.
 
 ---
 

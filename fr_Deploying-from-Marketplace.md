@@ -60,6 +60,25 @@ write_files:
 
 > **Important :** `VIVO_NAMESPACE` **ne peut pas être modifié après le chargement des données**. Définissez-le correctement avant le premier démarrage.
 
+### Exemple : plusieurs langues
+
+Pour servir VIVO en plusieurs langues, listez les codes séparés par des virgules dans `VIVO_LANGUAGES` et activez `VIVO_LANGUAGE_FILTER=true` :
+
+```yaml
+#cloud-config
+write_files:
+  - path: /etc/vivo/install.conf
+    content: |
+      VIVO_NAMESPACE=http://vivo.monuniversite.edu/individual/
+      VIVO_ADMIN_EMAIL=admin@monuniversite.edu
+      VIVO_LANGUAGES=en_US,fr_CA,de_DE
+      VIVO_LANGUAGE_FILTER=true
+      TOMCAT_HEAP_MIN=2g
+      TOMCAT_HEAP_MAX=6g
+```
+
+> Lorsque `VIVO_LANGUAGE_FILTER=true`, VIVO n'affiche que le contenu étiqueté avec l'un des codes de langue listés et masque le contenu non étiqueté. Mettez à `false` pour afficher tout le contenu indépendamment des étiquettes de langue.
+
 ### Codes de langue supportés
 
 | Code | Langue |

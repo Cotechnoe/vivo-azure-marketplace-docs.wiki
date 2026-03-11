@@ -37,6 +37,22 @@ Vous devez disposer d'une clé publique SSH avant de commencer. Consultez [[SSH-
 
 ---
 
+## Ports réseau
+
+Le NSG (Network Security Group) Azure est automatiquement configuré lors du déploiement avec les règles entrantes suivantes :
+
+| Port | Protocole | Service | Règle NSG | Notes |
+|------|-----------|---------|-----------|-------|
+| 443 | TCP | Interface web VIVO (nginx) | **Autoriser** | Accès public |
+| 80 | TCP | Redirection HTTP → HTTPS (nginx) | **Autoriser** | Redirigé automatiquement vers 443 |
+| 22 | TCP | Administration SSH | **Autoriser** | Restreint à l'IP source définie à l'Étape 2 |
+| 8983 | TCP | Interface admin Solr | **Refuser** | Bloqué au niveau NSG — interne uniquement |
+| 8080 | TCP | Tomcat (interne) | **Refuser** | Bloqué au niveau NSG — reverse proxy nginx uniquement |
+
+> ⚠️ Les ports 8080 (Tomcat) et 8983 (Solr) sont **explicitement bloqués** au niveau NSG *et* par le pare-feu de la VM (UFW). N'ajoutez pas de règles NSG pour ouvrir ces ports — ils ne sont pas conçus pour un accès externe direct.
+
+---
+
 ## Étape 3 — Avancé : Préconfigurer VIVO (optionnel)
 
 L'assistant standard Azure Marketplace VM n'expose **pas** les champs de configuration VIVO. Pour préconfigurer VIVO avant le premier démarrage, ouvrez l'onglet **Avancé** dans l'assistant et collez un bloc `cloud-config` dans le champ **Données personnalisées**. Cela injecte `/etc/vivo/install.conf` via `cloud-init` avant le premier démarrage — le même mécanisme utilisé par les déploiements ARM directs.

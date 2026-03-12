@@ -59,7 +59,15 @@ Si certbot échoue lors du premier démarrage (ex. : délai de propagation DNS, 
 
 ## Provisionnement manuel du certificat
 
-Si le provisionnement automatique a échoué, exécutez certbot manuellement après avoir vérifié que le port 80 est accessible :
+Si le provisionnement automatique a échoué, la méthode recommandée depuis votre poste de travail est :
+
+```bash
+make certbot IP=<ip-publique-vm> FQDN=<fqdn> EMAIL=<votre@courriel.com> SSH_KEY=~/.ssh/votre-clé.pem
+```
+
+Cette commande se connecte en SSH à la VM, exécute `certbot --nginx` et active le `certbot.timer` pour le renouvellement automatique.
+
+Sinon, connectez-vous directement en SSH à la VM et exécutez certbot manuellement après avoir vérifié que le port 80 est accessible :
 
 ```bash
 # Remplacez par votre FQDN réel (voir Portail Azure → VM → Nom DNS)

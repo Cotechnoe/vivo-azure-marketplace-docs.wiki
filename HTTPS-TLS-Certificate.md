@@ -59,7 +59,15 @@ If certbot fails during first boot (e.g. DNS propagation delay, Let's Encrypt ra
 
 ## Manual certificate provisioning
 
-If auto-provisioning failed, run certbot manually after verifying that port 80 is reachable:
+If auto-provisioning failed, the recommended way to re-provision from your workstation is:
+
+```bash
+make certbot IP=<vm-public-ip> FQDN=<fqdn> EMAIL=<your@email.com> SSH_KEY=~/.ssh/your-key.pem
+```
+
+This command SSHes into the VM, runs `certbot --nginx`, and enables `certbot.timer` for automatic renewal.
+
+Alternatively, SSH directly into the VM and run certbot manually after verifying that port 80 is reachable:
 
 ```bash
 # Replace with your actual FQDN (see Azure Portal → VM → DNS name)

@@ -176,6 +176,14 @@ make set-dns IP=<vm-public-ip>
 
 > See [[Post-Deployment-Verification#assign-a-dns-name|Assign a DNS Name]] for details.
 
+Once the DNS name is assigned, obtain a trusted Let's Encrypt certificate in one command from your workstation:
+
+```bash
+make certbot IP=<vm-public-ip> FQDN=<fqdn-from-above> EMAIL=<your@email.com> SSH_KEY=~/.ssh/your-key.pem
+```
+
+> See [[HTTPS-TLS-Certificate]] for details on certificate management and renewal.
+
 ---
 
 ## References

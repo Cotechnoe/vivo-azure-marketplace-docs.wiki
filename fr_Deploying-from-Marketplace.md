@@ -10,7 +10,7 @@ Cette page décrit les étapes de l'assistant de déploiement Azure Marketplace.
 
 ## Prérequis
 
-Vous devez disposer d'une clé publique SSH avant de commencer. Consultez [[SSH-Connection]] pour en générer une.
+Vous devez disposer d'une clé publique SSH avant de commencer. Consultez [[fr_SSH-Connection]] pour en générer une.
 
 ---
 
@@ -176,11 +176,19 @@ make set-dns IP=<ip-publique-vm>
 
 > Consultez [[fr_Post-Deployment-Verification#assigner-un-nom-dns|Assigner un nom DNS]] pour les détails.
 
+Une fois le nom DNS assigné, obtenez un certificat de confiance Let's Encrypt en une seule commande depuis votre poste de travail :
+
+```bash
+make certbot IP=<ip-publique-vm> FQDN=<fqdn-ci-dessus> EMAIL=<votre@courriel.com> SSH_KEY=~/.ssh/votre-clé.pem
+```
+
+> Consultez [[fr_HTTPS-TLS-Certificate]] pour plus de détails sur la gestion et le renouvellement du certificat.
+
 ---
 
 ## Références
 
-- [[SSH-Connection]] — Générer et utiliser votre clé SSH
-- [[Post-Deployment-Verification]] — Vérifications après le déploiement
-- [[Configuring-VIVO]] — Espace de noms, i18n et modifications post-déploiement
-- [[Troubleshooting]] — Problèmes courants et solutions
+- [[fr_SSH-Connection]] — Générer et utiliser votre clé SSH
+- [[fr_Post-Deployment-Verification]] — Vérifications après le déploiement
+- [[fr_Configuring-VIVO]] — Espace de noms, i18n et modifications post-déploiement
+- [[fr_Troubleshooting]] — Problèmes courants et solutions

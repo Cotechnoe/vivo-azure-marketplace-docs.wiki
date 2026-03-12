@@ -32,7 +32,7 @@ The script runs **12 checks** and prints a colour-coded summary:
 | 2 | First-boot | `/etc/vivo/.first-boot-done` present (or log confirms completion) |
 | 3 | Install config | `/etc/vivo/install.conf` loaded with correct values |
 | 4 | Systemd services | nginx / tomcat / solr are `active` and `enabled` |
-| 5 | Disk usage | `/mnt/data` (or root) usage below warning threshold |
+| 5 | Disk usage | `/data` (or root) usage below warning threshold |
 | 6 | HTTP/HTTPS | Port 80 redirects (301) and port 443 returns 200 |
 | 7 | TLS certificate | Certificate expiry from the running nginx |
 | 8 | UFW firewall | Ports 8983 (Solr) and 8080 (Tomcat) are explicitly `DENY` |
@@ -52,7 +52,7 @@ The script runs **12 checks** and prints a colour-coded summary:
 
 > **Expected WARNs:**
 > - *First-boot marker absent* — downgraded to WARN when the log confirms the boot completed. The marker file is created by the first-boot script; if absent it is not critical.
-> - *`/mnt/data` not found* — normal on VMs without a separate data disk. The root filesystem usage is reported as a fallback.
+> - *`/data` not found* — normal on VMs without a separate data disk. The root filesystem usage is reported as a fallback.
 
 ---
 

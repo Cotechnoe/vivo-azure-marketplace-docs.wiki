@@ -32,7 +32,7 @@ Le script exécute **12 vérifications** et affiche un résumé en couleur :
 | 2 | Premier boot | Marqueur `/etc/vivo/.first-boot-done` présent (ou journal confirme la fin) |
 | 3 | Config install | `/etc/vivo/install.conf` chargé avec les bonnes valeurs |
 | 4 | Services systemd | nginx / tomcat / solr sont `active` et `enabled` |
-| 5 | Espace disque | Utilisation de `/mnt/data` (ou racine) sous le seuil d'alerte |
+| 5 | Espace disque | Utilisation de `/data` (ou racine) sous le seuil d'alerte |
 | 6 | HTTP/HTTPS | Le port 80 redirige (301) et le port 443 retourne 200 |
 | 7 | Certificat TLS | Date d'expiration du certificat sur nginx |
 | 8 | Pare-feu UFW | Ports 8983 (Solr) et 8080 (Tomcat) sont explicitement `DENY` |
@@ -52,7 +52,7 @@ Le script exécute **12 vérifications** et affiche un résumé en couleur :
 
 > **WARNs attendus :**
 > - *Marqueur premier boot absent* — rétrogradé en WARN si le journal confirme la fin du boot. Non critique.
-> - *`/mnt/data` introuvable* — normal sur les VM sans disque de données séparé. L'utilisation du système de fichiers racine est affichée en remplacement.
+> - *`/data` introuvable* — normal sur les VM sans disque de données séparé. L'utilisation du système de fichiers racine est affichée en remplacement.
 
 ---
 

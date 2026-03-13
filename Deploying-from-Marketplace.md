@@ -166,6 +166,12 @@ cd vivo-azure-marketplace-docs
 make diag IP=<vm-public-ip>
 ```
 
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `IP` | Yes | — | VM public IP address |
+| `SSH_USER` | No | `azureuser` | SSH username |
+| `SSH_KEY` | No | — | Path to SSH private key (uses ssh-agent if omitted) |
+
 > See [[Post-Deployment-Verification#automated-diagnostic|Automated Diagnostic]] for the full list of checks and setup instructions.
 
 If the VM was not deployed through the Marketplace (e.g. Portal wizard or test script), assign a DNS name with:
@@ -174,13 +180,26 @@ If the VM was not deployed through the Marketplace (e.g. Portal wizard or test s
 make set-dns IP=<vm-public-ip>
 ```
 
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `IP` | Yes | — | VM public IP address |
+| `DNS` | No | auto-generated | DNS label prefix (e.g. `vivo-prod` → `vivo-prod.canadacentral.cloudapp.azure.com`) |
+
 > See [[Post-Deployment-Verification#assign-a-dns-name|Assign a DNS Name]] for details.
 
 Once the DNS name is assigned, obtain a trusted Let's Encrypt certificate in one command from your workstation:
 
 ```bash
-make certbot IP=<vm-public-ip> FQDN=<fqdn-from-above> EMAIL=<your@email.com> SSH_KEY=~/.ssh/your-key.pem
+make certbot IP=<vm-public-ip> FQDN=<fqdn> EMAIL=<your@email.com> SSH_KEY=~/.ssh/your-key.pem
 ```
+
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `IP` | Yes | — | VM public IP address |
+| `FQDN` | Yes | — | Fully qualified domain name (e.g. `vivo-prod.canadacentral.cloudapp.azure.com`) |
+| `EMAIL` | Yes | — | Email for Let's Encrypt certificate notifications |
+| `SSH_KEY` | Yes | — | Path to SSH private key |
+| `SSH_USER` | No | `azureuser` | SSH username |
 
 > See [[HTTPS-TLS-Certificate]] for details on certificate management and renewal.
 

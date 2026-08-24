@@ -18,9 +18,15 @@ Use this guide to confirm that the VIVO Azure Marketplace offer deploys and open
 
 Creating the VM, public IP address, and managed disk can incur Azure charges after any free credit or trial period. Review the pricing and subscription terms shown during sign-up before continuing.
 
-### 2. Confirm access
+### 2. Diagnose access for an existing account
 
-For a personal evaluation account, you normally have permission to create resources in your subscription. For an organization account, ask an administrator for **Contributor** access to a resource group or subscription.
+If you have just created a personal Azure account, continue to the next step. For an existing subscription or organization account, check the following in the Azure portal:
+
+1. Open **Subscriptions** and confirm that the subscription you intend to use is active.
+2. If the subscription is not listed, open the account menu, select **Switch directory**, then check the subscriptions available in the correct directory.
+3. Open the intended subscription or resource group, then **Access control (IAM)** and **View my access**. You need the **Contributor** or **Owner** role at that scope.
+
+If the subscription is disabled, missing from the correct directory, or neither role is assigned, ask its administrator to grant you **Contributor** access to the resource group or subscription.
 
 ### 3. Prepare SSH access
 

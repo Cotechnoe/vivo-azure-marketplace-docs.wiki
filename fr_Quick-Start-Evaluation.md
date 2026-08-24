@@ -18,9 +18,15 @@ Utilisez ce guide pour vérifier que l'offre VIVO Azure Marketplace se déploie 
 
 La création de la VM, de l'adresse IP publique et du disque géré peut entraîner des frais Azure après l'épuisement d'un crédit gratuit ou d'une période d'essai. Consultez les tarifs et les conditions de l'abonnement affichés lors de l'inscription avant de continuer.
 
-### 2. Vérifier vos droits d'accès
+### 2. Diagnostiquer l'accès pour un compte existant
 
-Avec un compte personnel d'évaluation, vous disposez normalement des droits nécessaires pour créer des ressources dans votre abonnement. Avec un compte d'organisation, demandez à un administrateur l'accès **Contributeur** à un groupe de ressources ou à l'abonnement.
+Si vous venez de créer un compte Azure personnel, passez à l'étape suivante. Pour un abonnement existant ou un compte d'organisation, vérifiez vous-même les points suivants dans le portail Azure :
+
+1. Ouvrez **Abonnements** et vérifiez que l'abonnement à utiliser est actif.
+2. Si l'abonnement n'apparaît pas, ouvrez le menu de votre compte, choisissez **Changer de répertoire**, puis vérifiez les abonnements disponibles dans le bon annuaire.
+3. Ouvrez l'abonnement ou le groupe de ressources prévu, puis **Contrôle d'accès (IAM)** et **Afficher mon accès**. Vous devez disposer du rôle **Contributeur** ou **Propriétaire** sur ce périmètre.
+
+Si l'abonnement est désactivé, absent du bon annuaire ou si aucun de ces rôles n'est attribué, demandez à son administrateur de vous accorder l'accès **Contributeur** au groupe de ressources ou à l'abonnement.
 
 ### 3. Préparer l'accès SSH
 

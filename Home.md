@@ -10,7 +10,7 @@ VIVO is an open-source research networking platform used by universities and res
 
 ## Quick Start
 
-Want to verify the offer before planning a full deployment? Start with [[Quick evaluation guide|Quick-Start-Evaluation]]. It uses a temporary, test-only environment and includes the cleanup step.
+Want to verify the offer before planning a full deployment? Start with [[Quick Start Evaluation|Quick-Start-Evaluation]]. It uses a temporary, test-only environment and includes the cleanup step.
 
 For a full deployment, VIVO is available directly from the [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com). Follow these steps:
 
@@ -67,7 +67,7 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Wiki Pages
 
-- [[Quick evaluation guide|Quick-Start-Evaluation]] — Deploy a temporary test environment and confirm VIVO opens
+- [[Quick Start Evaluation|Quick-Start-Evaluation]] — Deploy a temporary test environment and confirm VIVO opens
 - [[SSH-Connection]] — How to connect to the VM using a PEM key
 - [[Post-Deployment-Verification]] — Validate that all services are running correctly
 - [[HTTPS-TLS-Certificate]] — TLS certificate provisioning, Let's Encrypt, renewal, and custom certs
@@ -86,7 +86,7 @@ The following pages are also available in French / Les pages suivantes sont éga
 | Page | Français |
 |------|----------|
 | [[Home]] | [[fr_Home]] |
-| [[Quick evaluation guide|Quick-Start-Evaluation]] | [[Guide d'evaluation rapide|fr_Demarrage-rapide-evaluation]] |
+| [[Quick Start Evaluation|Quick-Start-Evaluation]] | [[Évaluation rapide|fr_Quick-Start-Evaluation]] |
 | [[Deploying-from-Marketplace]] | [[fr_Deploying-from-Marketplace]] |
 | [[SSH-Connection]] | [[fr_SSH-Connection]] |
 | [[Post-Deployment-Verification]] | [[fr_Post-Deployment-Verification]] |

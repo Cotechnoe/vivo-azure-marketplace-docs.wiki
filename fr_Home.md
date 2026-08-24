@@ -10,7 +10,7 @@ VIVO est une plateforme open source de mise en réseau de la recherche, utilisé
 
 ## Démarrage rapide
 
-Vous souhaitez verifier l'offre avant de planifier un deploiement complet ? Commencez par le [[Guide d'evaluation rapide|fr_Demarrage-rapide-evaluation]]. Il utilise un environnement temporaire, reserve aux tests, et inclut l'etape de suppression.
+Vous souhaitez vérifier l'offre avant de planifier un déploiement complet ? Commencez par l'[[Évaluation rapide|fr_Quick-Start-Evaluation]]. Elle utilise un environnement temporaire, réservé aux tests, et inclut l'étape de suppression.
 
 Pour un deploiement complet, VIVO est disponible directement depuis le [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com). Suivez ces etapes :
 
@@ -67,7 +67,7 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Pages du wiki
 
-- [[Guide d'evaluation rapide|fr_Demarrage-rapide-evaluation]] — Deployer un environnement de test temporaire et verifier que VIVO s'ouvre
+- [[Évaluation rapide|fr_Quick-Start-Evaluation]] — Déployer un environnement de test temporaire et vérifier que VIVO s'ouvre
 - [[Connexion SSH|fr_SSH-Connection]] — Comment se connecter à la VM avec une clé PEM
 - [[Vérification post-déploiement|fr_Post-Deployment-Verification]] — Valider que tous les services fonctionnent correctement
 - [[Certificat HTTPS / TLS|fr_HTTPS-TLS-Certificate]] — Provisionnement du certificat TLS, Let's Encrypt, renouvellement et certificats personnalisés
@@ -86,7 +86,7 @@ Les pages suivantes sont également disponibles en anglais / The following pages
 | Page (français) | English |
 |-----------------|---------|
 | [Accueil](fr_Home) | [Home](Home) |
-| [Guide d'evaluation rapide](fr_Demarrage-rapide-evaluation) | [Quick evaluation guide](Quick-Start-Evaluation) |
+| [Évaluation rapide](fr_Quick-Start-Evaluation) | [Quick Start Evaluation](Quick-Start-Evaluation) |
 | [Déployer VIVO depuis Azure Marketplace](fr_Deploying-from-Marketplace) | [Deploying from Marketplace](Deploying-from-Marketplace) |
 | [Connexion SSH](fr_SSH-Connection) | [SSH Connection](SSH-Connection) |
 | [Vérification post-déploiement](fr_Post-Deployment-Verification) | [Post-Deployment Verification](Post-Deployment-Verification) |

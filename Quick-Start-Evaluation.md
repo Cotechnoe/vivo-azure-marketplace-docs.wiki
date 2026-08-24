@@ -1,8 +1,12 @@
-# Quick evaluation guide
+# Quick Start Evaluation
 
-> French version: [[fr_Demarrage-rapide-evaluation]]
+> 🇫🇷 Cette page est également disponible en français : [[fr_Quick-Start-Evaluation]]
 
 Use this guide to confirm that the VIVO Azure Marketplace offer deploys and opens successfully. It creates a temporary evaluation environment, not a production service.
+
+> Use the complete [[Deploying-from-Marketplace]] guide when you plan to keep the instance or load institutional data.
+
+---
 
 ## Before you start
 
@@ -12,11 +16,11 @@ Use this guide to confirm that the VIVO Azure Marketplace offer deploys and open
 
 Do not load real institutional data into this environment. The `Standard_D2s_v3` VM and 64 GB data disk below are intended for testing only.
 
-## 1. Open the offer
+## Step 1 — Open the offer
 
 Open **VIVO Knowledge Graph** in the [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com) and select **Create**.
 
-## 2. Complete the essential fields
+## Step 2 — Complete the essential fields
 
 Use these values in the Marketplace wizard:
 
@@ -32,13 +36,13 @@ Use these values in the Marketplace wizard:
 | VIVO Configuration | VIVO Language(s) | Select one language, such as `en_US`. |
 | VIVO Configuration | Enable RDF Language Filter | Leave disabled. |
 
-Do not add a cloud-init file through **Advanced -> Custom data**. The Marketplace template generates the required first-boot configuration from the wizard fields.
+Do not add a cloud-init file through **Advanced → Custom data**. The Marketplace template generates the required first-boot configuration from the wizard fields.
 
-## 3. Create and wait
+## Step 3 — Create and wait
 
 Review the deployment and select **Create**. Allow 5 to 10 minutes after Azure reports that deployment is complete: the VM still needs to initialize VIVO, Solr, Tomcat, and nginx.
 
-## 4. Open VIVO
+## Step 4 — Open VIVO
 
 Find the Azure FQDN created for the VM, then open:
 
@@ -50,7 +54,7 @@ Use the FQDN rather than the public IP address. The initial boot process attempt
 
 Seeing the VIVO home page confirms the basic deployment path is working. For a service-level check, follow [[Post-Deployment-Verification]].
 
-## 5. Delete the evaluation environment
+## Step 5 — Delete the evaluation environment
 
 When you are finished, delete the evaluation resource group in the Azure portal. This removes the VM, public IP address, managed disk, and related resources, and stops further charges.
 

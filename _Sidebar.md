@@ -3,6 +3,7 @@
 **[[Home]]**
 
 **Getting Started**
+- [[Quick evaluation guide|Quick-Start-Evaluation]]
 - [[Deploying from Marketplace|Deploying-from-Marketplace]]
 - [[SSH Connection|SSH-Connection]]
 - [[Post-Deployment Verification|Post-Deployment-Verification]]
@@ -26,6 +27,7 @@
 **[[Accueil|fr_Home]]**
 
 **Démarrage**
+- [[Guide d'evaluation rapide|fr_Demarrage-rapide-evaluation]]
 - [[Déployer depuis le Marketplace|fr_Deploying-from-Marketplace]]
 - [[Connexion SSH|fr_SSH-Connection]]
 - [[Vérification post-déploiement|fr_Post-Deployment-Verification]]

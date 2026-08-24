@@ -4,7 +4,7 @@
 
 Cette page décrit les étapes de l'assistant de déploiement Azure Marketplace.
 
-> **Note — configuration VIVO :** L'assistant standard Azure Marketplace VM n'expose pas les paramètres ARM personnalisés. Les champs de configuration VIVO ne sont **pas présentés** dans les étapes de l'assistant. Utilisez l'approche **Avancé → Données personnalisées** décrite à l'Étape 3 ci-dessous, ou reconfigurez VIVO après le déploiement via SSH (voir [[fr_Configuring-VIVO]]).
+> **Note — configuration VIVO :** L'assistant de l'offre expose les champs de configuration VIVO. Le modèle de déploiement génère lui-même le `customData` nécessaire ; ne fournissez pas un second fichier cloud-init via **Avancé → Données personnalisées**.
 
 ---
 
@@ -53,47 +53,20 @@ Le NSG (Network Security Group) Azure est automatiquement configuré lors du dé
 
 ---
 
-## Étape 3 — Avancé : Préconfigurer VIVO (optionnel)
+## Étape 3 — Configuration VIVO
 
-L'assistant standard Azure Marketplace VM n'expose **pas** les champs de configuration VIVO. Pour préconfigurer VIVO avant le premier démarrage, ouvrez l'onglet **Avancé** dans l'assistant et collez un bloc `cloud-config` dans le champ **Données personnalisées**. Cela injecte `/etc/vivo/install.conf` via `cloud-init` avant le premier démarrage — le même mécanisme utilisé par les déploiements ARM directs.
+La section **VIVO Configuration** de l'assistant transmet ces valeurs au modèle de déploiement. Au premier démarrage, cloud-init écrit `/etc/vivo/install.conf` et lance automatiquement le script d'initialisation VIVO.
 
-### Bloc de données personnalisées à coller
+| Champ | Recommandation |
+|-------|----------------|
+| **VIVO RDF Namespace** | Définissez l'URI RDF définitive, par exemple `https://vivo.monuniversite.edu/individual/`. Elle doit commencer par `http://` ou `https://` et se terminer par `/`. |
+| **VIVO Administrator Email** | Utilisez une adresse institutionnelle contrôlée. |
+| **VIVO Language(s)** | Sélectionnez les langues de l'interface, par exemple `en_CA` et `fr_CA`. |
+| **Enable RDF Language Filter** | Laissez désactivé initialement, sauf si les données RDF sont correctement étiquetées par langue. |
 
-Remplacez les valeurs par les paramètres de votre institution :
+> **Important :** l'espace de noms RDF ne peut pas être modifié après le chargement de données réelles. Définissez-le correctement avant le premier déploiement.
 
-```yaml
-#cloud-config
-write_files:
-  - path: /etc/vivo/install.conf
-    content: |
-      VIVO_NAMESPACE=http://vivo.monuniversite.edu/individual/
-      VIVO_ADMIN_EMAIL=admin@monuniversite.edu
-      VIVO_LANGUAGES=fr_CA
-      VIVO_LANGUAGE_FILTER=false
-      TOMCAT_HEAP_MIN=2g
-      TOMCAT_HEAP_MAX=6g
-```
-
-> **Important :** `VIVO_NAMESPACE` **ne peut pas être modifié après le chargement des données**. Définissez-le correctement avant le premier démarrage.
-
-### Exemple : plusieurs langues
-
-Pour servir VIVO en plusieurs langues, listez les codes séparés par des virgules dans `VIVO_LANGUAGES` et activez `VIVO_LANGUAGE_FILTER=true` :
-
-```yaml
-#cloud-config
-write_files:
-  - path: /etc/vivo/install.conf
-    content: |
-      VIVO_NAMESPACE=http://vivo.monuniversite.edu/individual/
-      VIVO_ADMIN_EMAIL=admin@monuniversite.edu
-      VIVO_LANGUAGES=en_US,fr_CA,de_DE
-      VIVO_LANGUAGE_FILTER=true
-      TOMCAT_HEAP_MIN=2g
-      TOMCAT_HEAP_MAX=6g
-```
-
-> Lorsque `VIVO_LANGUAGE_FILTER=true`, VIVO n'affiche que le contenu étiqueté avec l'un des codes de langue listés et masque le contenu non étiqueté. Mettez à `false` pour afficher tout le contenu indépendamment des étiquettes de langue.
+> Lorsque le filtre de langue RDF est activé, VIVO n'affiche que le contenu étiqueté avec l'une des langues sélectionnées et masque le contenu non étiqueté.
 
 ### Codes de langue supportés
 
@@ -108,9 +81,9 @@ write_files:
 | `ru_RU` | Russe |
 | `sr_Latn_RS` | Serbe — Latin |
 
-### Valeurs par défaut (si Données personnalisées est omis)
+### Valeurs par défaut du modèle
 
-Si vous ignorez cette étape, VIVO démarre avec des valeurs fonctionnelles par défaut. Vous pouvez reconfigurer après le déploiement via SSH :
+Les valeurs suivantes ne s'appliquent que lorsqu'un déploiement ARM omet le paramètre correspondant. Les utilisateurs Marketplace doivent renseigner les champs VIVO dans l'assistant :
 
 | Paramètre | Valeur par défaut |
 |-----------|------------------|
@@ -118,14 +91,14 @@ Si vous ignorez cette étape, VIVO démarre avec des valeurs fonctionnelles par 
 | `VIVO_ADMIN_EMAIL` | `vivo_root@example.org` |
 | `VIVO_LANGUAGES` | `en_US` |
 | `VIVO_LANGUAGE_FILTER` | `false` |
-| `TOMCAT_HEAP_MIN` | `2g` (calibré pour `Standard_D4s_v3`) |
-| `TOMCAT_HEAP_MAX` | `6g` (calibré pour `Standard_D4s_v3`) |
+| `TOMCAT_HEAP_MIN` | Calculé selon la taille de VM sélectionnée |
+| `TOMCAT_HEAP_MAX` | Calculé selon la taille de VM sélectionnée |
 
 > Consultez [[fr_Configuring-VIVO]] pour les instructions de reconfiguration post-déploiement.
 
 ### Dimensionnement du tas Tomcat selon la taille de VM
 
-`TOMCAT_HEAP_MIN` et `TOMCAT_HEAP_MAX` doivent être dimensionnés selon la RAM de la VM. La formule utilisée est :
+Le modèle calcule `TOMCAT_HEAP_MIN` et `TOMCAT_HEAP_MAX` selon la RAM de la VM sélectionnée. La formule utilisée est :
 - `TOMCAT_HEAP_MIN = RAM / 8`
 - `TOMCAT_HEAP_MAX = RAM × 3/8`
 
@@ -136,15 +109,15 @@ Si vous ignorez cette étape, VIVO démarre avec des valeurs fonctionnelles par 
 | `Standard_D8s_v3` / `D8as_v4` | 32 Go | `4g` | `12g` | ✅ Recommandé pour la production |
 | `Standard_D16s_v3` | 64 Go | `8g` | `24g` | ✅ Grandes collections |
 
-> Les valeurs par défaut (`2g`/`6g`) sont calibrées pour `Standard_D4s_v3`. Si vous sélectionnez une VM plus grande, spécifiez les valeurs appropriées dans le bloc Données personnalisées ci-dessus.
+> Les valeurs calculées sont écrites dans `/etc/vivo/install.conf` ; n'ajoutez pas de réglages de heap par Données personnalisées.
 
 ---
 
 ## Étape 4 — Vérifier + Créer
 
-Vérifiez le résumé et cliquez sur **Créer**. Azure provisionne la VM et VIVO se configure automatiquement au premier démarrage. Attendez **5 à 10 minutes** avant de vous connecter.
+Vérifiez le groupe de ressources, la région, la taille de VM, le disque, la restriction SSH, l'espace de noms, le courriel administrateur et les langues, puis cliquez sur **Créer**. Azure provisionne la VM et VIVO se configure automatiquement au premier démarrage. Attendez 5 à 10 minutes avant de vous connecter.
 
-> ⚠️ **Note :** Dans un déploiement via l'assistant Marketplace, `TOMCAT_HEAP_MIN` et `TOMCAT_HEAP_MAX` ne sont **pas** calculés automatiquement. Spécifiez-les dans le bloc Données personnalisées (Étape 3) selon la taille de votre VM — consultez le tableau de dimensionnement du tas à l'Étape 3. Si omis, les valeurs par défaut calibrées pour `Standard_D4s_v3` (`2g`/`6g`) sont utilisées.
+Le déploiement crée une adresse IP publique avec un FQDN Azure. Utilisez le FQDN, et non l'adresse IP, pour accéder à VIVO, car le certificat TLS est émis pour ce nom.
 
 ---
 
@@ -168,7 +141,7 @@ make diag IP=<ip-publique-vm>
 
 > Consultez [[fr_Post-Deployment-Verification#diagnostic-automatisé|Diagnostic automatisé]] pour la liste complète des vérifications et les instructions de mise en place.
 
-Si la VM n'a pas été déployée via Marketplace (ex. assistant du Portail ou script de test), assignez un nom DNS avec :
+Le déploiement Marketplace assigne déjà un FQDN Azure. Si une VM a été déployée hors du modèle Marketplace (par exemple par un script de test), assignez un nom DNS avec :
 
 ```bash
 make set-dns IP=<ip-publique-vm>
@@ -176,7 +149,7 @@ make set-dns IP=<ip-publique-vm>
 
 > Consultez [[fr_Post-Deployment-Verification#assigner-un-nom-dns|Assigner un nom DNS]] pour les détails.
 
-Une fois le nom DNS assigné, obtenez un certificat de confiance Let's Encrypt en une seule commande depuis votre poste de travail :
+Au premier démarrage, le déploiement Marketplace tente d'obtenir un certificat Let's Encrypt pour son FQDN Azure. Utilisez la commande suivante pour reprendre une demande initiale échouée ou pour provisionner un certificat après l'assignation d'un nom DNS hors du modèle Marketplace :
 
 ```bash
 make certbot IP=<ip-publique-vm> FQDN=<fqdn-ci-dessus> EMAIL=<votre@courriel.com> SSH_KEY=~/.ssh/votre-clé.pem

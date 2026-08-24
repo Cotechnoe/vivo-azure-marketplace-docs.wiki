@@ -10,9 +10,25 @@ Utilisez ce guide pour vérifier que l'offre VIVO Azure Marketplace se déploie 
 
 ## Prérequis
 
-- Disposez d'un abonnement Azure autorisé à créer un groupe de ressources, une VM, une adresse IP publique et un disque géré.
-- Disposez d'une clé publique SSH. Consultez [[Connexion SSH|fr_SSH-Connection]] si vous devez en créer une.
-- Prévoyez de supprimer le groupe de ressources à la fin de l'évaluation pour arrêter les frais Azure.
+### 1. Créer un compte Azure et un abonnement
+
+1. Créez un [compte Microsoft](https://account.microsoft.com/account) si vous n'en possédez pas déjà un.
+2. Accédez à [Azure gratuit](https://azure.microsoft.com/fr-fr/free/) et créez un compte Azure. L'inscription crée ou active un abonnement Azure ; elle peut demander une vérification d'identité et de paiement.
+3. Connectez-vous au [portail Azure](https://portal.azure.com/) et vérifiez que vous pouvez sélectionner un abonnement actif.
+
+La création de la VM, de l'adresse IP publique et du disque géré peut entraîner des frais Azure après l'épuisement d'un crédit gratuit ou d'une période d'essai. Consultez les tarifs et les conditions de l'abonnement affichés lors de l'inscription avant de continuer.
+
+### 2. Vérifier vos droits d'accès
+
+Avec un compte personnel d'évaluation, vous disposez normalement des droits nécessaires pour créer des ressources dans votre abonnement. Avec un compte d'organisation, demandez à un administrateur l'accès **Contributeur** à un groupe de ressources ou à l'abonnement.
+
+### 3. Préparer l'accès SSH
+
+Vous avez besoin d'une clé publique SSH pour administrer la VM. Consultez [[Connexion SSH|fr_SSH-Connection]] pour en créer une avant d'ouvrir l'assistant Marketplace.
+
+### 4. Prévoir la suppression
+
+Prévoyez de supprimer le groupe de ressources d'évaluation lorsque vous avez terminé. La suppression du groupe retire la VM, l'adresse IP publique, le disque géré et les frais associés.
 
 Ne chargez pas de données institutionnelles réelles dans cet environnement. La VM `Standard_D2s_v3` et le disque de données de 64 Go ci-dessous sont destinés aux tests uniquement.
 

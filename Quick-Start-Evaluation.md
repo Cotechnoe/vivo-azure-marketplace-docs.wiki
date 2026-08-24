@@ -10,9 +10,25 @@ Use this guide to confirm that the VIVO Azure Marketplace offer deploys and open
 
 ## Before you start
 
-- Have an Azure subscription that can create a resource group, VM, public IP address, and managed disk.
-- Have an SSH public key. See [[SSH-Connection]] if you need to create one.
-- Plan to delete the resource group when the evaluation is complete to stop Azure charges.
+### 1. Create an Azure account and subscription
+
+1. Create a [Microsoft account](https://account.microsoft.com/account) if you do not already have one.
+2. Go to [Azure Free](https://azure.microsoft.com/free/) and create an Azure account. The sign-up process creates or activates an Azure subscription; it may ask for identity and payment verification.
+3. Sign in to the [Azure portal](https://portal.azure.com/) and confirm that you can select an active subscription.
+
+Creating the VM, public IP address, and managed disk can incur Azure charges after any free credit or trial period. Review the pricing and subscription terms shown during sign-up before continuing.
+
+### 2. Confirm access
+
+For a personal evaluation account, you normally have permission to create resources in your subscription. For an organization account, ask an administrator for **Contributor** access to a resource group or subscription.
+
+### 3. Prepare SSH access
+
+You need an SSH public key to administer the VM. See [[SSH-Connection]] to create one before opening the Marketplace wizard.
+
+### 4. Plan cleanup
+
+Plan to delete the evaluation resource group when you are finished. Deleting the group removes its VM, public IP address, managed disk, and related charges.
 
 Do not load real institutional data into this environment. The `Standard_D2s_v3` VM and 64 GB data disk below are intended for testing only.
 

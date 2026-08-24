@@ -24,7 +24,9 @@ Avec un compte personnel d'évaluation, vous disposez normalement des droits né
 
 ### 3. Préparer l'accès SSH
 
-Vous avez besoin d'une clé publique SSH pour administrer la VM. Consultez [[Connexion SSH|fr_SSH-Connection]] pour en créer une avant d'ouvrir l'assistant Marketplace.
+Dans l'assistant Marketplace, utilisez **Générer une nouvelle paire de clés** lorsque cette option est disponible. Téléchargez le fichier de clé privée lorsqu'il vous est proposé et conservez-le dans un emplacement sûr : Azure ne permet pas de le télécharger une seconde fois.
+
+Si l'assistant demande uniquement de coller une clé publique SSH, créez-en une auparavant en suivant [[Connexion SSH|fr_SSH-Connection]].
 
 ### 4. Prévoir la suppression
 
@@ -43,7 +45,7 @@ Utilisez les valeurs suivantes dans l'assistant Marketplace :
 | Section | Champ | Valeur d'évaluation |
 |---------|-------|---------------------|
 | Informations de base | Groupe de ressources | Créez un groupe de ressources d'évaluation clairement nommé, par exemple `rg-vivo-evaluation`. |
-| Informations de base | Nom d'utilisateur admin et clé publique SSH | Utilisez un compte et une clé SSH que vous contrôlez. |
+| Informations de base | Nom d'utilisateur admin et authentification SSH | Utilisez un nom de compte que vous contrôlez. Sélectionnez **Générer une nouvelle paire de clés** lorsque cette option est disponible, puis téléchargez et conservez le fichier de clé privée. Sinon, collez une clé publique OpenSSH existante. |
 | Configuration de la VM | Taille de VM | `Standard_D2s_v3` |
 | Configuration de la VM | Taille du disque de données | `64 Go` |
 | Configuration de la VM | Adresse IP source SSH autorisée | Votre adresse IP publique actuelle avec `/32`, par exemple `203.0.113.42/32`. |

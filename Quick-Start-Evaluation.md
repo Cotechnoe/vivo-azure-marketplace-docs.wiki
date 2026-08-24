@@ -24,7 +24,9 @@ For a personal evaluation account, you normally have permission to create resour
 
 ### 3. Prepare SSH access
 
-You need an SSH public key to administer the VM. See [[SSH-Connection]] to create one before opening the Marketplace wizard.
+In the Marketplace wizard, use **Generate new key pair** when that option is available. Download the private key file when prompted and keep it in a safe location: Azure cannot download it again later.
+
+If the wizard only asks you to paste an SSH public key, create one first by following [[SSH-Connection]].
 
 ### 4. Plan cleanup
 
@@ -43,7 +45,7 @@ Use these values in the Marketplace wizard:
 | Section | Field | Evaluation value |
 |---------|-------|------------------|
 | Basics | Resource group | Create a new, clearly named evaluation resource group, for example `rg-vivo-evaluation`. |
-| Basics | Admin username and SSH public key | Use an account and SSH key you control. |
+| Basics | Admin username and SSH authentication | Use an account name you control. Select **Generate new key pair** when available, then download and keep the private key file. Otherwise, paste an existing OpenSSH public key. |
 | VM Configuration | VM size | `Standard_D2s_v3` |
 | VM Configuration | Data disk size | `64 GB` |
 | VM Configuration | Allowed SSH source IP | Your current public IP with `/32`, for example `203.0.113.42/32`. |

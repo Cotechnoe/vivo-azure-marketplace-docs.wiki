@@ -6,6 +6,8 @@ Utilisez ce guide pour vérifier que l'offre VIVO Azure Marketplace se déploie 
 
 > Utilisez le guide complet [[Déployer depuis le Marketplace|fr_Deploying-from-Marketplace]] si vous prévoyez de conserver l'instance ou de charger des données institutionnelles.
 
+> **Durée estimée :** prévoyez 20 à 30 minutes avec un abonnement Azure actif. La création ou la vérification d'un nouveau compte Azure peut prendre plus de temps.
+
 ---
 
 ## Prérequis

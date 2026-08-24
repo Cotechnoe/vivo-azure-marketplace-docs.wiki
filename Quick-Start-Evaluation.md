@@ -42,7 +42,7 @@ Do not load real institutional data into this environment. The `Standard_D2s_v3`
 
 ## Step 1 — Open the offer
 
-Open **VIVO Knowledge Graph** in the [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com) and select **Create**.
+Open **VIVO Knowledge Graph** in the [Microsoft Azure Marketplace](https://marketplace.microsoft.com/en-us/product/cotechnoe.vivo-research-profiles?tab=Overview) and select **Create**.
 
 ## Step 2 — Complete the essential fields
 

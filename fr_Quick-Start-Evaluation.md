@@ -42,7 +42,7 @@ Ne chargez pas de données institutionnelles réelles dans cet environnement. La
 
 ## Étape 1 — Ouvrir l'offre
 
-Ouvrez **VIVO Knowledge Graph** dans le [Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com), puis sélectionnez **Créer**.
+Ouvrez **VIVO Knowledge Graph** dans le [Microsoft Azure Marketplace](https://marketplace.microsoft.com/en-us/product/cotechnoe.vivo-research-profiles?tab=Overview), puis sélectionnez **Créer**.
 
 ## Étape 2 — Renseigner les champs essentiels
 

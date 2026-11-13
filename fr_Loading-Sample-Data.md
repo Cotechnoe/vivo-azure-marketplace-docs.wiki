@@ -118,21 +118,16 @@ Naviguez vers la page d'accueil VIVO. Un **sélecteur de langue** devrait appara
 
 Après le chargement, quel que soit le scénario, confirmez que les données sont entièrement indexées et que la carte des compétences est fonctionnelle.
 
-### Vérifier le nombre de documents Solr
+### Vérifier l'index Solr
 
-Les données d'exemple de base (sans les fichiers de locale i18n) ajoutent environ **436 documents** à l'index Solr.
+Le nombre affiché ci-dessous est le nombre total de documents actuellement présents dans l'index Solr, et non le nombre de documents des données d'exemple. Il varie selon la version de VIVO, les données déjà présentes, la révision des données d'exemple et l'état de l'indexation. N'utilisez pas un nombre fixe pour prouver que les données d'exemple ont été chargées correctement.
 
 ```bash
 curl -s "http://localhost:8983/solr/vivocore/select?q=*:*&rows=0" | python3 -c \
   "import sys, json; d=json.load(sys.stdin); print('Docs indexés :', d['response']['numFound'])"
 ```
 
-Résultat attendu après le chargement des données d'exemple :
-```
-Docs indexés : 436
-```
-
-Si le nombre est inférieur (typiquement ~394 après un démarrage initial), l'indexation Solr est peut-être encore en cours ou le chargement n'a pas abouti.
+Utilisez cette commande uniquement comme diagnostic. Au besoin, comparez le nombre avant et après le chargement sur la même instance de test dédiée, puis vérifiez dans VIVO la présence des personnes, organisations et domaines de recherche attendus. Une variation peut indiquer que l'indexation est en cours; le nombre seul ne permet pas de distinguer les données d'exemple des autres données de l'instance.
 
 ### Vérifier l'API de données de la carte des compétences
 
@@ -176,29 +171,15 @@ Ceci est attendu lorsque les données d'exemple Lyrasis sont utilisées telles q
 
 ---
 
-## Remettre l'instance à zéro
+## Revenir à un état de test vierge
 
-Pour supprimer toutes les données d'exemple et revenir à une instance VIVO vide :
+Ce guide ne fournit pas de procédure sûre pour retirer uniquement les données d'exemple après leur chargement. Elles sont ajoutées à l'instance; la suppression des répertoires du triplestore VIVO ou de l'index Solr peut aussi effacer d'autres données. Les chemins de stockage et le comportement d'initialisation peuvent également varier selon la version de l'image. **N'exécutez pas de commande de suppression de répertoires pour réinitialiser les données d'exemple.**
 
-1. Connectez-vous en SSH à la VM
-2. Arrêtez tous les services :
-   ```bash
-   sudo systemctl stop tomcat solr
-   ```
-3. Videz le triplestore TDB1 et l'index Solr :
-   ```bash
-   sudo rm -rf /data/vivo/home/tdbContentModels
-   sudo rm -rf /data/vivo/home/tdb
-   sudo rm -rf /data/solr/data/vivocore/data
-   ```
-4. Redémarrez les services :
-   ```bash
-   sudo systemctl start solr
-   sleep 15
-   sudo systemctl start tomcat
-   ```
+Pour tester les données d'exemple, utilisez un nouveau déploiement Marketplace jetable, réservé à ce test. Pour retrouver un état vierge, recréez le déploiement de test plutôt que de supprimer manuellement les données VIVO ou Solr. Avant de supprimer des ressources Azure, vérifiez qu'elles appartiennent uniquement à l'environnement de test jetable, que toute donnée à conserver possède une sauvegarde restaurable et que vous êtes autorisé à les supprimer.
 
-VIVO rechargera ses données d'ontologie intégrées au premier démarrage (~2–3 minutes). Une fois terminé, la page d'accueil affichera une instance vide.
+Si les données d'exemple ont été chargées dans une instance contenant des données à conserver, ne tentez pas de la réinitialiser sur place. Suivez la procédure de sauvegarde et de récupération de votre organisation, vérifiez que la sauvegarde peut être restaurée dans une instance isolée et consultez l'administrateur VIVO/de l'instance avant de modifier ou remplacer le déploiement.
+
+Le guide de restauration VIVO 1.15.x cité ci-dessous est une documentation amont pour cette version de VIVO; sa procédure n'a pas été validée pour toutes les images Marketplace. Ne l'appliquez pas à une VM Marketplace sans confirmer au préalable les chemins et le comportement de récupération propres à la version utilisée.
 
 ---
 

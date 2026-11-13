@@ -117,21 +117,16 @@ Navigate to the VIVO home page. A **language selector** should appear in the hea
 
 After loading either scenario, confirm that data is fully indexed and the Capability Map is functional.
 
-### Check Solr index count
+### Check the Solr index
 
-The base sample data (without i18n locale files) adds approximately **436 documents** to the Solr index.
+The document count below is the total number of documents currently in the Solr index, not a count of the sample dataset. It varies with the VIVO version, existing data, sample-data revision, and indexing progress. Do not use a fixed count as proof that the sample data loaded successfully.
 
 ```bash
 curl -s "http://localhost:8983/solr/vivocore/select?q=*:*&rows=0" | python3 -c \
   "import sys, json; d=json.load(sys.stdin); print('Docs indexed:', d['response']['numFound'])"
 ```
 
-Expected output after sample data load:
-```
-Docs indexed: 436
-```
-
-If the count is lower (typically ~394 after a clean boot), Solr indexing may still be in progress or the load did not complete successfully.
+Use this only as a diagnostic. If useful, compare the count before and after loading on the same dedicated test instance, then verify the expected people, organizations, and research areas in VIVO. A changing count can indicate indexing is still in progress; the count alone cannot distinguish sample data from other instance data.
 
 ### Check Capability Map data endpoint
 
@@ -175,29 +170,15 @@ This is expected when using Lyrasis sample data as-is on a customized deployment
 
 ---
 
-## Resetting to a clean state
+## Returning to a clean test state
 
-To remove all sample data and return to an empty VIVO instance:
+This guide does not provide a safe in-place operation for removing only the sample data after it has been loaded. The sample data is added to the instance, and deleting the VIVO triplestore or Solr index directories can remove other data as well. The storage paths and initialization behavior can also vary by image version. **Do not run directory-deletion commands as a sample-data reset.**
 
-1. SSH into the VM
-2. Stop all services:
-   ```bash
-   sudo systemctl stop tomcat solr
-   ```
-3. Clear the TDB1 triplestore and Solr index:
-   ```bash
-   sudo rm -rf /data/vivo/home/tdbContentModels
-   sudo rm -rf /data/vivo/home/tdb
-   sudo rm -rf /data/solr/data/vivocore/data
-   ```
-4. Restart services:
-   ```bash
-   sudo systemctl start solr
-   sleep 15
-   sudo systemctl start tomcat
-   ```
+For sample-data testing, use a fresh, disposable Marketplace deployment dedicated to that test. If it must be returned to a clean state, recreate the test deployment rather than manually deleting VIVO or Solr data. Before removing any Azure resources, verify that they belong only to the disposable test, that any data you need has a restorable backup, and that you are authorized to remove them.
 
-VIVO will reload its built-in ontology data on first start (~2–3 minutes). When complete, the home page will show an empty instance.
+If sample data was loaded into an instance that contains data you need to keep, do not attempt an in-place reset. Follow your organization’s backup and recovery procedure, verify that the backup can be restored to an isolated instance, and consult the VIVO/instance administrator before changing or replacing the deployment.
+
+The linked VIVO 1.15.x restoration guide is upstream documentation for that VIVO release; its procedure has not been validated for every Marketplace image. Do not apply it to a Marketplace VM without first confirming the version-specific paths and recovery behavior.
 
 ---
 

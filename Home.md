@@ -32,7 +32,7 @@ For a full deployment, VIVO is available directly from the [Microsoft Azure Mark
 ```
 Internet (HTTPS 443 / HTTP 80)
         │
-     nginx  ──  reverse proxy + Let's Encrypt TLS certificate (auto-provisioned)
+     nginx  ──  reverse proxy + TLS (Let's Encrypt may be attempted; fallback may remain)
         │
      Tomcat 9  (port 8080 — internal only)
         │

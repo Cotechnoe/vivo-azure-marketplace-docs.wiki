@@ -15,7 +15,7 @@ Two loading scenarios are covered below:
 
 ## Prerequisites
 
-- VIVO is running and accessible at `https://<public-ip>/`
+- VIVO is running and accessible at `https://<fqdn>/`
 - You are logged in as the **site administrator** (the email and password set at deployment)
 - Navigate to: **Site Admin → Add/Remove RDF Data**
 

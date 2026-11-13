@@ -116,11 +116,10 @@ Résultat attendu : `200`
 
 ## Accéder à VIVO dans un navigateur
 
-Naviguez vers `https://<public-ip>/`
+Naviguez vers `https://<fqdn>/` en utilisant le FQDN attribué à la VM.
 
-> La VM provisionne automatiquement un certificat **Let's Encrypt** de confiance lors du premier démarrage (~2–5 min).
-> Si vous vous connectez immédiatement après le déploiement, vous pourriez brièvement voir un avertissement de sécurité du navigateur pour le certificat auto-signé de secours.
-> Attendez quelques minutes et rechargez la page, ou consultez [[fr_HTTPS-TLS-Certificate]] pour plus de détails.
+> Selon la version de l'image et les paramètres de déploiement, le premier démarrage peut tenter de provisionner un certificat **Let's Encrypt**. Cette opération peut échouer et son délai n'est pas garanti.
+> Si le navigateur affiche un avertissement de certificat, ne le contournez pas et n'entrez pas d'identifiants. Vérifiez le certificat servi pour le FQDN et consultez [[fr_HTTPS-TLS-Certificate]] pour les étapes de récupération.
 
 ---
 
@@ -131,7 +130,7 @@ Naviguez vers `https://<public-ip>/`
 | Identifiant (courriel) | valeur du paramètre `vivoAdminEmail` |
 | Mot de passe | valeur du paramètre `vivoAdminPassword` |
 
-Connectez-vous à `https://<public-ip>/` et changez le mot de passe administrateur à la première connexion.
+Connectez-vous à `https://<fqdn>/` et changez le mot de passe administrateur à la première connexion.
 
 ---
 

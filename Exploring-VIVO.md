@@ -10,7 +10,7 @@ This page walks you through the VIVO interface after a successful deployment. It
 
 ## Logging in
 
-Navigate to `https://<public-ip>/` and click **Log in** in the upper-right corner.
+Navigate to `https://<fqdn>/` and click **Log in** in the upper-right corner. Use the VM's FQDN so the browser can verify the TLS certificate.
 
 | Field | Value |
 |-------|-------|

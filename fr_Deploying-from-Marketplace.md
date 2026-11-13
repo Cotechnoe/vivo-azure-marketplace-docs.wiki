@@ -149,7 +149,7 @@ make set-dns IP=<ip-publique-vm>
 
 > Consultez [[fr_Post-Deployment-Verification#assigner-un-nom-dns|Assigner un nom DNS]] pour les détails.
 
-Au premier démarrage, le déploiement Marketplace tente d'obtenir un certificat Let's Encrypt pour son FQDN Azure. Utilisez la commande suivante pour reprendre une demande initiale échouée ou pour provisionner un certificat après l'assignation d'un nom DNS hors du modèle Marketplace :
+Selon la version de l'image et les paramètres de déploiement, le premier démarrage peut tenter d'obtenir un certificat Let's Encrypt pour le FQDN Azure. L'émission et son délai ne sont pas garantis. Vérifiez le certificat servi avant d'entrer des identifiants. Utilisez la commande suivante pour reprendre une demande initiale échouée ou pour provisionner un certificat après l'assignation d'un nom DNS hors du modèle Marketplace :
 
 ```bash
 make certbot IP=<ip-publique-vm> FQDN=<fqdn-ci-dessus> EMAIL=<votre@courriel.com> SSH_KEY=~/.ssh/votre-clé.pem

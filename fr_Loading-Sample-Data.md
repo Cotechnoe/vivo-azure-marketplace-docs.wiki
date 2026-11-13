@@ -15,7 +15,7 @@ Deux scénarios de chargement sont couverts ci-dessous :
 
 ## Prérequis
 
-- VIVO est en cours d'exécution et accessible à `https://<public-ip>/`
+- VIVO est en cours d'exécution et accessible à `https://<fqdn>/`
 - Vous êtes connecté en tant qu'**administrateur du site** (le courriel et le mot de passe définis au déploiement)
 - Naviguez vers : **Site Admin → Add/Remove RDF Data**
 

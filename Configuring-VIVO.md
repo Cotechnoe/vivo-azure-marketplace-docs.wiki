@@ -3,7 +3,7 @@
 > 🇫🇷 Cette page est également disponible en français : [[fr_Configuring-VIVO]]
 
 VIVO configuration is written to `/etc/vivo/install.conf` and applied to `runtime.properties` on first boot.
-For Marketplace deployments, supply these values via the **Advanced → Custom data** field (see [[Deploying-from-Marketplace]]).
+For Marketplace deployments, use the supported inputs in the deployment wizard; do not provide a separate **Custom data** payload (see [[Deploying-from-Marketplace]]).
 For direct ARM deployments, the ARM template writes the file automatically.
 
 ---
@@ -24,7 +24,6 @@ TOMCAT_HEAP_MIN=2g
 TOMCAT_HEAP_MAX=6g
 DATA_DISK_SIZE_GB=128
 ADMIN_USERNAME=azureuser
-# VIVO_FQDN=vivo.myuniversity.edu   # optional: enables automatic Let's Encrypt TLS
 ```
 
 ---
@@ -58,29 +57,24 @@ sudo systemctl restart tomcat
 
 The initial admin password is `rootPassword` (hardcoded in Vitro). VIVO requires a password change on first login.
 
-1. Log in to VIVO at `https://<public-ip>/` with the email from `VIVO_ADMIN_EMAIL` and password `rootPassword`
+1. Log in to VIVO at `https://<fqdn>/` with the email from `VIVO_ADMIN_EMAIL` and password `rootPassword`
 2. Click on your name (top right) → **Edit profile**
 3. Update the password field
 
-Or reset it via the VIVO admin interface at `https://<public-ip>/admin/sparql`.
+Or reset it via the VIVO admin interface at `https://<fqdn>/admin/sparql`.
 
 ---
 
 ## TLS Certificate (Let's Encrypt)
 
-If you set `VIVO_FQDN` in the Custom data block (or `/etc/vivo/install.conf`), the first-boot script automatically requests a Let's Encrypt certificate via `certbot --nginx`.
-
-```ini
-# Optional — add to your Custom data block
-VIVO_FQDN=vivo.myuniversity.edu
-```
+Let's Encrypt behavior depends on the image release and deployment path. When automatic provisioning is configured for the image, first boot attempts a certificate request for the deployment FQDN; issuance and completion time are not guaranteed. Follow [[Deploying-from-Marketplace]] for the supported way to configure the FQDN for your deployment.
 
 **Prerequisites:**
-- The FQDN must resolve to the VM's public IP **before** first boot (ACME HTTP-01 challenge).
+- The FQDN must resolve to the VM's public IP before the ACME HTTP-01 challenge.
 - Port 80 must be reachable from the internet (the ARM template adds this NSG rule automatically).
-- If omitted or if `certbot` fails, the self-signed certificate baked into the image is used.
+- If the request fails, the image's fallback certificate may remain active. Verify the certificate served for the FQDN before entering credentials.
 
-> Renewal is handled automatically via `certbot.timer` (systemd) or `/etc/cron.d/certbot`.
+> Check the renewal mechanism and its active state for the image version in use. See [[HTTPS-TLS-Certificate]] for verification and recovery steps.
 
 ---
 

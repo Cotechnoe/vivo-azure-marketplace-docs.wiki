@@ -114,11 +114,10 @@ Expected: `200`
 
 ## Access VIVO in a browser
 
-Navigate to `https://<public-ip>/`
+Navigate to `https://<fqdn>/` using the FQDN assigned to the VM.
 
-> The VM automatically provisions a trusted **Let's Encrypt** certificate during first boot (~2–5 min).
-> If you connect immediately after deployment, you may briefly see a browser security warning for the self-signed fallback cert.
-> Wait a few minutes and reload, or see [[HTTPS-TLS-Certificate]] for details.
+> Depending on the image release and deployment settings, first boot may attempt to provision a **Let's Encrypt** certificate. This can fail and has no guaranteed completion time.
+> If the browser reports a certificate warning, do not bypass it or enter credentials. Verify the certificate served for the FQDN and see [[HTTPS-TLS-Certificate]] for recovery steps.
 
 ---
 
@@ -129,7 +128,7 @@ Navigate to `https://<public-ip>/`
 | Login (email) | value of `vivoAdminEmail` parameter |
 | Password | value of `vivoAdminPassword` parameter |
 
-Log in at `https://<public-ip>/` and change the admin password on first login.
+Log in at `https://<fqdn>/` and change the admin password on first login.
 
 ---
 

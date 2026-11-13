@@ -32,7 +32,7 @@ Pour un deploiement complet, VIVO est disponible directement depuis le [Microsof
 ```
 Internet (HTTPS 443 / HTTP 80)
         │
-     nginx  ──  proxy inverse + certificat TLS Let's Encrypt (provisionné automatiquement)
+     nginx  ──  proxy inverse + TLS (Let's Encrypt peut être tenté; certificat de secours possible)
         │
      Tomcat 9  (port 8080 — interne uniquement)
         │

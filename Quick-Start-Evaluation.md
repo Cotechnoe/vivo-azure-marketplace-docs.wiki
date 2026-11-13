@@ -76,7 +76,7 @@ Find the Azure FQDN created for the VM, then open:
 https://<azure-fqdn>/
 ```
 
-Use the FQDN rather than the public IP address. The initial boot process attempts to provision the TLS certificate for that name. If HTTPS is not ready, wait a few minutes and then follow [[HTTPS-TLS-Certificate]].
+Use the FQDN rather than the public IP address. Depending on the image release and deployment settings, first boot may attempt to provision a TLS certificate for that name, but issuance and its completion time are not guaranteed. Verify the certificate before entering credentials; if it is untrusted, do not bypass the warning and follow [[HTTPS-TLS-Certificate]].
 
 Seeing the VIVO home page confirms the basic deployment path is working. For a service-level check, follow [[Post-Deployment-Verification]].
 

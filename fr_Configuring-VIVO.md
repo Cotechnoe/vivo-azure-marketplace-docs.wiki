@@ -3,7 +3,7 @@
 > 🇬🇧 This page is also available in English: [[Configuring-VIVO]]
 
 La configuration de VIVO est écrite dans `/etc/vivo/install.conf` et appliquée à `runtime.properties` lors du premier démarrage.
-Pour les déploiements Marketplace, fournissez ces valeurs via le champ **Avancé → Données personnalisées** (voir [[fr_Deploying-from-Marketplace]]).
+Pour les déploiements Marketplace, utilisez les paramètres pris en charge dans l'assistant de déploiement; ne fournissez pas de bloc **Données personnalisées** séparé (voir [[fr_Deploying-from-Marketplace]]).
 Pour les déploiements ARM directs, le modèle ARM écrit le fichier automatiquement.
 
 ---
@@ -25,7 +25,6 @@ TOMCAT_HEAP_MIN=2g
 TOMCAT_HEAP_MAX=6g
 DATA_DISK_SIZE_GB=128
 ADMIN_USERNAME=azureuser
-# VIVO_FQDN=vivo.myuniversity.edu   # optionnel : active le certificat TLS Let's Encrypt automatique
 ```
 
 ---
@@ -61,29 +60,24 @@ sudo systemctl restart tomcat
 
 Le mot de passe administrateur initial est `rootPassword` (codé en dur dans Vitro). VIVO exige un changement de mot de passe lors du premier login.
 
-1. Connectez-vous à VIVO à l'adresse `https://<public-ip>/` avec l'adresse courriel de `VIVO_ADMIN_EMAIL` et le mot de passe `rootPassword`
+1. Connectez-vous à VIVO à l'adresse `https://<fqdn>/` avec l'adresse courriel de `VIVO_ADMIN_EMAIL` et le mot de passe `rootPassword`
 2. Cliquez sur votre nom (en haut à droite) → **Edit profile**
 3. Mettez à jour le champ mot de passe
 
-Ou réinitialisez-le via l'interface d'administration VIVO à `https://<public-ip>/admin/sparql`.
+Ou réinitialisez-le via l'interface d'administration VIVO à `https://<fqdn>/admin/sparql`.
 
 ---
 
 ## Certificat TLS (Let's Encrypt)
 
-Si vous définissez `VIVO_FQDN` dans le bloc Données personnalisées (ou `/etc/vivo/install.conf`), le script de premier démarrage demande automatiquement un certificat Let's Encrypt via `certbot --nginx`.
-
-```ini
-# Optionnel — à ajouter dans votre bloc Données personnalisées
-VIVO_FQDN=vivo.monuniversite.edu
-```
+Le comportement de Let's Encrypt dépend de la version de l'image et du parcours de déploiement. Lorsque le provisionnement automatique est configuré pour l'image, le premier démarrage tente de demander un certificat pour le FQDN du déploiement; l'émission et le délai ne sont pas garantis. Consultez [[fr_Deploying-from-Marketplace]] pour connaître la méthode prise en charge afin de configurer le FQDN de votre déploiement.
 
 **Prérequis :**
-- Le FQDN doit résoudre vers l'IP publique de la VM **avant** le premier démarrage (défi ACME HTTP-01).
+- Le FQDN doit résoudre vers l'adresse IP publique de la VM avant le défi ACME HTTP-01.
 - Le port 80 doit être accessible depuis Internet (le modèle ARM ajoute cette règle NSG automatiquement).
-- Si omis ou si `certbot` échoue, le certificat auto-signé intégré à l'image est conservé.
+- Si la demande échoue, le certificat de secours de l'image peut rester actif. Vérifiez le certificat servi pour le FQDN avant d'entrer des identifiants.
 
-> Le renouvellement est géré automatiquement via `certbot.timer` (systemd) ou `/etc/cron.d/certbot`.
+> Vérifiez le mécanisme de renouvellement et son état actif pour la version d'image utilisée. Consultez [[fr_HTTPS-TLS-Certificate]] pour les étapes de vérification et de récupération.
 
 ---
 

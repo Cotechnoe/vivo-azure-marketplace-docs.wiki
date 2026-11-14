@@ -2,9 +2,9 @@
 
 > 🇬🇧 This page is also available in English: [[Configuring-VIVO]]
 
-La configuration de VIVO est écrite dans `/etc/vivo/install.conf` et appliquée à `runtime.properties` lors du premier démarrage.
-Pour les déploiements Marketplace, utilisez les paramètres pris en charge dans l'assistant de déploiement; ne fournissez pas de bloc **Données personnalisées** séparé (voir [[fr_Deploying-from-Marketplace]]).
-Pour les déploiements ARM directs, le modèle ARM écrit le fichier automatiquement.
+Dans le modèle ARM de référence, cloud-init écrit `/etc/vivo/install.conf` et le script de premier démarrage applique ses paramètres à `runtime.properties`. L'assistant et l'image actuellement publiés n'ont pas été vérifiés indépendamment par rapport à ce modèle.
+
+Pour Marketplace, utilisez les champs proposés par l'assistant; ne remplacez pas un bloc **Données personnalisées** généré par le modèle par un second bloc. Pour un déploiement direct du modèle ARM de référence, fournissez ses paramètres au modèle; il génère son propre `customData`. D'autres modèles ARM ou images peuvent se comporter différemment. Consultez [[fr_Deploying-from-Marketplace]].
 
 ---
 
@@ -14,7 +14,7 @@ Pour les déploiements ARM directs, le modèle ARM écrit le fichier automatique
 /etc/vivo/install.conf
 ```
 
-Contenu :
+Exemple de valeurs du modèle de référence; le contenu réel dépend de la version déployée :
 
 ```ini
 VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
@@ -56,15 +56,9 @@ sudo systemctl restart tomcat
 
 ---
 
-## Modifier le mot de passe administrateur
+## Mot de passe administrateur VIVO
 
-Le mot de passe administrateur initial est `rootPassword` (codé en dur dans Vitro). VIVO exige un changement de mot de passe lors du premier login.
-
-1. Connectez-vous à VIVO à l'adresse `https://<fqdn>/` avec l'adresse courriel de `VIVO_ADMIN_EMAIL` et le mot de passe `rootPassword`
-2. Cliquez sur votre nom (en haut à droite) → **Edit profile**
-3. Mettez à jour le champ mot de passe
-
-Ou réinitialisez-le via l'interface d'administration VIVO à `https://<fqdn>/admin/sparql`.
+Consultez [[fr_Post-Deployment-Verification#première-connexion-de-ladministrateur-vivo]] pour la procédure de première connexion, qui dépend de la version. Confirmez les instructions de votre image déployée et changez immédiatement tout mot de passe initial ou par défaut. Ne considérez pas la page d'administration SPARQL comme une procédure de réinitialisation du mot de passe.
 
 ---
 

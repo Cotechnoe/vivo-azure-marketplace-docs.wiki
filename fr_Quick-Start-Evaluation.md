@@ -48,7 +48,7 @@ Ouvrez **VIVO Knowledge Graph** dans le [Microsoft Azure Marketplace](https://ma
 
 ## Étape 2 — Renseigner les champs essentiels
 
-Utilisez les valeurs suivantes dans l'assistant Marketplace :
+Les valeurs suivantes correspondent au modèle de référence et sont proposées pour l'évaluation. L'assistant réel n'a pas été vérifié indépendamment par rapport à ce modèle; confirmez les champs et la version de l'image sélectionnée avant le déploiement. Si un champ nécessaire manque ou diffère, arrêtez et contactez l'éditeur.
 
 | Section | Champ | Valeur d'évaluation |
 |---------|-------|---------------------|
@@ -62,7 +62,7 @@ Utilisez les valeurs suivantes dans l'assistant Marketplace :
 | Configuration VIVO | Langue(s) VIVO | Sélectionnez une langue, par exemple `en_US`. |
 | Configuration VIVO | Activer le filtre de langue RDF | Laissez désactivé. |
 
-N'ajoutez pas de fichier cloud-init dans **Avancé → Données personnalisées**. Le modèle Marketplace génère la configuration nécessaire au premier démarrage à partir des champs de l'assistant.
+Ne remplacez pas la configuration cloud-init générée par un modèle via **Avancé → Données personnalisées**. Le modèle ARM de référence génère sa propre configuration de premier démarrage; sa correspondance avec l'offre publiée reste à vérifier.
 
 ## Étape 3 — Créer et attendre
 

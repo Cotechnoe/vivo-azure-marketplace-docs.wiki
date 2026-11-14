@@ -10,10 +10,10 @@ After deployment, verify that all VIVO services are running correctly.
 
 A companion tool runs all post-deployment checks in a single command **from your workstation** — no manual SSH sessions required.
 
-**Prerequisites:** Git, `make`, SSH access to the VM, and your `.pem` key.
+**Prerequisites:** Git, `make`, SSH access to the VM, and your SSH private key. The public repository can be cloned over HTTPS without GitHub SSH authentication.
 
 ```bash
-git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+git clone https://github.com/Cotechnoe/vivo-azure-marketplace-docs.git
 cd vivo-azure-marketplace-docs
 make diag IP=<vm-public-ip>
 ```
@@ -121,14 +121,15 @@ Navigate to `https://<fqdn>/` using the FQDN assigned to the VM.
 
 ---
 
-## Default credentials
+## First VIVO administrator login
 
-| Field | Default value |
-|-------|---------------|
-| Login (email) | value of `vivoAdminEmail` parameter |
-| Password | value of `vivoAdminPassword` parameter |
+The VIVO administrator login is separate from the VM's SSH account. Verify the TLS certificate for `https://<fqdn>/` before entering credentials; see [[HTTPS-TLS-Certificate]].
 
-Log in at `https://<fqdn>/` and change the admin password on first login.
+The reference deployment template maps its administrator email input to `rootUser.emailAddress`. Its inputs do **not** include a `vivoAdminPassword` parameter. The published offer's current wizard and image have not been independently checked against that template; use the email and first-login instructions supplied with your actual deployment, or contact the publisher if they are unclear. Do not assume the SSH key or SSH username is the VIVO password.
+
+For comparison, the [Vitro root-user implementation at the reference revision](https://github.com/vivo-project/Vitro/blob/c6fdb5091b9026f57901c97cfec88223a63cff47/api/src/main/java/edu/cornell/mannlib/vitro/webapp/auth/RootUserSetup.java#L106) creates a root account only when the configured root email has no existing account. For that new account it uses a public default initial password when `rootUser.password` is not configured and, by default, requires a password change. Both settings can be overridden. **This source does not establish which settings the published image uses.** Do not assume an existing account has been reset when the VM restarts.
+
+Use the password explicitly specified for your deployed version, restrict access until the account is secured, and change any initial or default password immediately to a unique strong password. If the expected credentials or change-password flow do not work, stop and consult the publisher or instance administrator; do not post credentials or configuration secrets in a public issue.
 
 ---
 

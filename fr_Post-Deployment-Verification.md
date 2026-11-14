@@ -10,10 +10,10 @@ Après le déploiement, vérifiez que tous les services VIVO fonctionnent correc
 
 Un outil compagnon exécute toutes les vérifications post-déploiement en une seule commande **depuis votre poste de travail** — sans session SSH manuelle.
 
-**Prérequis :** Git, `make`, accès SSH à la VM et votre clé `.pem`.
+**Prérequis :** Git, `make`, accès SSH à la VM et votre clé privée SSH. Le dépôt public peut être cloné en HTTPS sans authentification SSH GitHub.
 
 ```bash
-git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+git clone https://github.com/Cotechnoe/vivo-azure-marketplace-docs.git
 cd vivo-azure-marketplace-docs
 make diag IP=<ip-publique-vm>
 ```
@@ -123,14 +123,15 @@ Naviguez vers `https://<fqdn>/` en utilisant le FQDN attribué à la VM.
 
 ---
 
-## Identifiants par défaut
+## Première connexion de l'administrateur VIVO
 
-| Champ | Valeur par défaut |
-|-------|-------------------|
-| Identifiant (courriel) | valeur du paramètre `vivoAdminEmail` |
-| Mot de passe | valeur du paramètre `vivoAdminPassword` |
+Le compte administrateur VIVO est distinct du compte SSH de la VM. Vérifiez le certificat TLS de `https://<fqdn>/` avant d'entrer des identifiants; consultez [[fr_HTTPS-TLS-Certificate]].
 
-Connectez-vous à `https://<fqdn>/` et changez le mot de passe administrateur à la première connexion.
+Le modèle de déploiement de référence associe son champ de courriel administrateur à `rootUser.emailAddress`. Ses paramètres ne comprennent **pas** `vivoAdminPassword`. L'assistant et l'image actuellement publiés n'ont pas été vérifiés indépendamment par rapport à ce modèle; utilisez le courriel et la procédure de première connexion fournis pour votre déploiement, ou contactez l'éditeur s'ils ne sont pas clairs. Ne supposez pas que la clé ou le nom d'utilisateur SSH est le mot de passe VIVO.
+
+À titre de comparaison, [l'implémentation du compte root Vitro à la révision de référence](https://github.com/vivo-project/Vitro/blob/c6fdb5091b9026f57901c97cfec88223a63cff47/api/src/main/java/edu/cornell/mannlib/vitro/webapp/auth/RootUserSetup.java#L106) crée un compte root uniquement si aucun compte n'existe pour le courriel root configuré. Pour ce nouveau compte, elle utilise un mot de passe initial public par défaut si `rootUser.password` n'est pas configuré et exige par défaut son changement. Ces deux réglages peuvent être remplacés. **Cette source ne démontre pas les réglages de l'image publiée.** Ne supposez pas qu'un compte existant est réinitialisé au redémarrage de la VM.
+
+Utilisez le mot de passe explicitement indiqué pour votre version déployée, limitez l'accès jusqu'à la sécurisation du compte et remplacez immédiatement tout mot de passe initial ou par défaut par un mot de passe unique et robuste. Si les identifiants attendus ou le changement de mot de passe ne fonctionnent pas, arrêtez et consultez l'éditeur ou l'administrateur de l'instance; ne publiez ni identifiants ni secrets de configuration dans une issue publique.
 
 ---
 

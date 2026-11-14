@@ -12,12 +12,7 @@ This page walks you through the VIVO interface after a successful deployment. It
 
 Navigate to `https://<fqdn>/` and click **Log in** in the upper-right corner. Use the VM's FQDN so the browser can verify the TLS certificate.
 
-| Field | Value |
-|-------|-------|
-| Username | The email address set as `vivoAdminEmail` at deployment |
-| Password | The password set as `vivoAdminPassword` at deployment |
-
-> **First login note:** VIVO's built-in root user email is set in `runtime.properties` as `rootUser.emailAddress`. On this Marketplace deployment that value is pre-configured from the `vivoAdminEmail` parameter. You will be prompted to change the password on first login.
+Use the VIVO administrator email and password applicable to your deployed version, not the VM's SSH credentials. For the first login, the current verification limits, and instructions to secure the account, see [[Post-Deployment-Verification#first-vivo-administrator-login]].
 
 After logging in, the header shows your name and a **Site Admin** link becomes visible.
 

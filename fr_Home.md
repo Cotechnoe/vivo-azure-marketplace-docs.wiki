@@ -50,6 +50,8 @@ Internet (HTTPS 443 / HTTP 80)
 
 ## Paramètres de déploiement
 
+Ces noms de paramètres proviennent du modèle de déploiement de référence; ils ne constituent pas une liste vérifiée des champs de l'assistant Marketplace actuel. Consultez [[fr_Deploying-from-Marketplace]] pour les limites de vérification et [[fr_Post-Deployment-Verification#première-connexion-de-ladministrateur-vivo]] pour la première connexion.
+
 | Paramètre | Description | Exemple |
 |-----------|-------------|---------|
 | `adminUsername` | Nom d'utilisateur administrateur SSH de la VM | `azureuser` |
@@ -59,7 +61,6 @@ Internet (HTTPS 443 / HTTP 80)
 | `sshSourceIP` | CIDR autorisé pour l'accès SSH | `203.0.113.0/32` ou `*` |
 | `vivoNamespace` | URI de base RDF pour les entités VIVO | `http://vivo.monuniversite.ca/individual/` |
 | `vivoAdminEmail` | Courriel de connexion de l'administrateur VIVO | `vivo_root@monuniversite.ca` |
-| `vivoAdminPassword` | Mot de passe de l'administrateur VIVO *(min. 12 caractères)* | — |
 | `vivoLanguages` | Langue(s) supportée(s) | `en_US` ou `en_US,fr_CA` |
 | `vivoLanguageFilter` | Activer le filtre de langue RDF | `false` |
 

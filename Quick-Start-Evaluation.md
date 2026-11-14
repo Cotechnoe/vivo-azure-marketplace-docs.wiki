@@ -48,7 +48,7 @@ Open **VIVO Knowledge Graph** in the [Microsoft Azure Marketplace](https://marke
 
 ## Step 2 — Complete the essential fields
 
-Use these values in the Marketplace wizard:
+The following values correspond to the reference template and are suggestions for evaluation. The live wizard has not been independently checked against that template; confirm the fields and selected image version before deployment. If a necessary field is missing or differs, stop and contact the publisher.
 
 | Section | Field | Evaluation value |
 |---------|-------|------------------|
@@ -62,7 +62,7 @@ Use these values in the Marketplace wizard:
 | VIVO Configuration | VIVO Language(s) | Select one language, such as `en_US`. |
 | VIVO Configuration | Enable RDF Language Filter | Leave disabled. |
 
-Do not add a cloud-init file through **Advanced → Custom data**. The Marketplace template generates the required first-boot configuration from the wizard fields.
+Do not replace a template-generated cloud-init configuration through **Advanced → Custom data**. The reference ARM template generates its own first-boot configuration; its correspondence with the published offer remains to be verified.
 
 ## Step 3 — Create and wait
 

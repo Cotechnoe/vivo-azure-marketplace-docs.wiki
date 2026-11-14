@@ -2,9 +2,11 @@
 
 > 🇬🇧 This page is also available in English: [[Deploying-from-Marketplace]]
 
-Cette page décrit les étapes de l'assistant de déploiement Azure Marketplace.
+Cette page décrit les champs de déploiement du modèle de référence. L'assistant Marketplace réel et sa correspondance avec ce modèle n'ont **pas** été vérifiés indépendamment pour l'image actuellement publiée. Les champs, libellés et valeurs par défaut peuvent varier; confirmez-les dans l'assistant de l'offre et de la version sélectionnées avant le déploiement.
 
-> **Note — configuration VIVO :** L'assistant de l'offre expose les champs de configuration VIVO. Le modèle de déploiement génère lui-même le `customData` nécessaire ; ne fournissez pas un second fichier cloud-init via **Avancé → Données personnalisées**.
+L'offre expose une image de VM Marketplace, tandis que [Microsoft documente `createUiDefinition.json` pour les interfaces portail des applications managées](https://learn.microsoft.com/fr-fr/azure/azure-resource-manager/managed-applications/create-uidefinition-overview). L'existence d'une définition d'interface de référence ne démontre pas que l'offre VM publiée l'utilise ou qu'elle utilise le modèle ARM associé. Considérez les tableaux de champs ci-dessous comme une référence, non comme une description confirmée de l'assistant réel.
+
+> **Note — configuration VIVO :** Le modèle de référence génère son propre `customData`; ne le remplacez pas par un second fichier cloud-init via **Avancé → Données personnalisées**. Si l'assistant réel ne propose pas les champs nécessaires ou se comporte différemment, arrêtez et contactez l'éditeur plutôt que de supposer que ces instructions s'appliquent.
 
 ---
 
@@ -55,7 +57,7 @@ Le NSG (Network Security Group) Azure est automatiquement configuré lors du dé
 
 ## Étape 3 — Configuration VIVO
 
-La section **VIVO Configuration** de l'assistant transmet ces valeurs au modèle de déploiement. Au premier démarrage, cloud-init écrit `/etc/vivo/install.conf` et lance automatiquement le script d'initialisation VIVO.
+Dans la définition de référence, la section **VIVO Configuration** transmet ces valeurs au modèle ARM. Pour ce modèle, cloud-init écrit `/etc/vivo/install.conf` et lance le script de premier démarrage. La correspondance avec l'offre publiée reste à vérifier.
 
 | Champ | Recommandation |
 |-------|----------------|
@@ -134,7 +136,7 @@ curl -sk https://localhost/ | grep -i vivo
 Ou lancez le **diagnostic automatisé** depuis votre poste de travail pour tout vérifier en une seule commande (services, pare-feu, TLS, Solr, SPARQL, journaux) :
 
 ```bash
-git clone git@github.com:Cotechnoe/vivo-azure-marketplace-docs.git
+git clone https://github.com/Cotechnoe/vivo-azure-marketplace-docs.git
 cd vivo-azure-marketplace-docs
 make diag IP=<ip-publique-vm>
 ```

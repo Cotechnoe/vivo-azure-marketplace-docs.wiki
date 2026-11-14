@@ -2,9 +2,9 @@
 
 > 🇫🇷 Cette page est également disponible en français : [[fr_Configuring-VIVO]]
 
-VIVO configuration is written to `/etc/vivo/install.conf` and applied to `runtime.properties` on first boot.
-For Marketplace deployments, use the supported inputs in the deployment wizard; do not provide a separate **Custom data** payload (see [[Deploying-from-Marketplace]]).
-For direct ARM deployments, the ARM template writes the file automatically.
+In the reference ARM template, cloud-init writes `/etc/vivo/install.conf` and the first-boot script applies its settings to `runtime.properties`. The published offer's current wizard and image have not been independently checked against this template.
+
+For Marketplace deployments, use the fields offered by the wizard; do not replace a template-generated **Custom data** payload with a second one. For a direct deployment of the reference ARM template, supply its parameters to that template; it generates its own `customData`. Other ARM templates or images can behave differently. See [[Deploying-from-Marketplace]].
 
 ---
 
@@ -14,7 +14,7 @@ For direct ARM deployments, the ARM template writes the file automatically.
 /etc/vivo/install.conf
 ```
 
-Contains:
+Example values from the reference template; actual contents depend on the deployed version:
 ```ini
 VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
 VIVO_ADMIN_EMAIL=vivo_root@myuniversity.edu
@@ -53,15 +53,9 @@ sudo systemctl restart tomcat
 
 ---
 
-## Changing the admin password
+## VIVO administrator password
 
-The initial admin password is `rootPassword` (hardcoded in Vitro). VIVO requires a password change on first login.
-
-1. Log in to VIVO at `https://<fqdn>/` with the email from `VIVO_ADMIN_EMAIL` and password `rootPassword`
-2. Click on your name (top right) → **Edit profile**
-3. Update the password field
-
-Or reset it via the VIVO admin interface at `https://<fqdn>/admin/sparql`.
+See [[Post-Deployment-Verification#first-vivo-administrator-login]] for the version-dependent first-login procedure. Confirm the instructions for your deployed image and change any initial or default password immediately. Do not rely on the SPARQL administration page as a password-reset procedure.
 
 ---
 

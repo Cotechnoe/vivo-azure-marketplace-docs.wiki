@@ -95,7 +95,7 @@ The following pages are also available in French / Les pages suivantes sont éga
 | Page | Français |
 |------|----------|
 | [[Home]] | [[fr_Home]] |
-| [[Quick Start Evaluation|Quick-Start-Evaluation]] | [[Évaluation rapide|fr_Quick-Start-Evaluation]] |
+| [Quick Start Evaluation](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/Quick-Start-Evaluation) | [Évaluation rapide](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/wiki/fr_Quick-Start-Evaluation) |
 | [[Deploying-from-Marketplace]] | [[fr_Deploying-from-Marketplace]] |
 | [[SSH-Connection]] | [[fr_SSH-Connection]] |
 | [[Post-Deployment-Verification]] | [[fr_Post-Deployment-Verification]] |

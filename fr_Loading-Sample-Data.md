@@ -16,14 +16,14 @@ Deux scénarios de chargement sont couverts ci-dessous :
 ## Prérequis
 
 - VIVO est en cours d'exécution et accessible à `https://<fqdn>/`
-- Vous êtes connecté en tant qu'**administrateur du site** (le courriel et le mot de passe définis au déploiement)
+- Vous êtes connecté en tant qu'**administrateur du site** (le compte sécurisé pour cette instance ; consultez [[fr_Post-Deployment-Verification#première-connexion-de-ladministrateur-vivo]])
 - Naviguez vers : **Site Admin → Add/Remove RDF Data**
 
 ---
 
 ## Scénario 1 — Sans i18n (anglais uniquement)
 
-Chargez un seul fichier N3. Les étiquettes sont incorporées en anglais sans marqueurs de langue.
+Chargez un seul fichier N3. Le fichier amont actuel comprend des étiquettes anglaises avec balises de langue ; ce n'est pas un jeu sans balises.
 
 ### Étape 1 — Charger les données d'exemple
 
@@ -31,7 +31,7 @@ Dans **Add/Remove RDF Data** :
 
 | Champ | Valeur |
 |-------|--------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/sample-data.n3` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/sample-data.n3` |
 | Action | **Add instance data** |
 | File type | **N3** |
 
@@ -51,28 +51,13 @@ Le répertoire `i18n/` du dépôt de données d'exemple distribue les étiquette
 
 | Fichier | Contenu |
 |---------|---------|
-| [`sample-data.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data.ttl) | Données de base — structure et relations, **sans étiquettes de langue** |
-| [`sample-data-en_US.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-en_US.ttl) | Étiquettes en anglais (`en_US`) pour toutes les ressources |
-| [`sample-data-fr_CA.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-fr_CA.ttl) | Étiquettes en français canadien (`fr_CA`) pour toutes les ressources |
+| [`sample-data-i18n.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n.ttl) | Données de base — structure, relations et étiquettes anglaises avec balises de langue |
+| [`sample-data-i18n-en_US.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-en_US.ttl) | Énoncés anglais (`en_US`) supplémentaires ; pas un ensemble complet pour chaque ressource |
+| [`sample-data-i18n-fr_CA.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-fr_CA.ttl) | Énoncés français canadiens (`fr_CA`) supplémentaires ; pas une traduction complète |
 
 ### Étape 1 — Activer le mode multi-locale
 
-Connectez-vous en SSH à la VM et configurez `runtime.properties` pour le mode multi-locale :
-
-```bash
-sudo sed -i \
-  -e 's|^languages\.forceLocale|#languages.forceLocale|' \
-  -e 's|^#\?languages\.selectableLocales.*|languages.selectableLocales = en_US, fr_CA|' \
-  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = true|' \
-  /data/vivo/home/config/runtime.properties
-sudo systemctl restart tomcat
-```
-
-Attendez le redémarrage de Tomcat (~30 secondes), puis vérifiez :
-
-```bash
-grep -E "languageFilter|forceLocale|selectableLocales" /data/vivo/home/config/runtime.properties
-```
+Suivez [[fr_Configuring-VIVO#mode-2--multi-locale]] pour configurer le fichier actif, y compris les propriétés absentes ou commentées. Après redémarrage de Tomcat, vérifiez le sélecteur et des valeurs d'exemple avant d'importer davantage de données. Le fichier de base contient déjà des étiquettes anglaises ; les fichiers par locale le complètent.
 
 ### Étape 2 — Charger les données de base
 
@@ -80,7 +65,7 @@ Dans **Site Admin → Add/Remove RDF Data** :
 
 | Champ | Valeur |
 |-------|--------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -90,7 +75,7 @@ Cliquez sur **Submit**.
 
 | Champ | Valeur |
 |-------|--------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-en_US.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-en_US.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -100,7 +85,7 @@ Cliquez sur **Submit**.
 
 | Champ | Valeur |
 |-------|--------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-fr_CA.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-fr_CA.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -135,22 +120,22 @@ Confirmez que l'API retourne des résultats avant de tester l'interface navigate
 
 ```bash
 # Lister tous les domaines de recherche indexés
-curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
+curl -sS "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
 
 # Récupérer les chercheurs liés à un concept spécifique
-curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
+curl -sS "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
 ```
 
-Résultat attendu : une fonction de rappel JSONP contenant des données JSON (`ipretResults({...})`).
+Pour la requête contenant `callback=ipretResults`, examinez la réponse JSONP (`ipretResults({...})`) et ses enregistrements ; cela ne valide pas la visualisation navigateur.
 
-Si la réponse est du HTML (page d'erreur VIVO), les données sont manquantes. Si le navigateur bloque la requête, consultez [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+Si la réponse est du HTML, examinez statut HTTP, authentification et erreur applicative ; cela ne prouve pas à lui seul l'absence de données. Si le navigateur bloque la requête, consultez [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ### Vérifier l'en-tête Content-Type
 
 Les navigateurs appliquent une vérification stricte du type MIME. Confirmez que nginx retourne le bon type :
 
 ```bash
-curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+curl -sS -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
   | grep -i content-type
 ```
 
@@ -159,15 +144,15 @@ Résultat attendu :
 content-type: application/javascript; charset=UTF-8
 ```
 
-Si la réponse retourne `text/html`, appliquez la correction nginx décrite dans [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
+Si la réponse retourne `text/html`, examinez réponse et configuration active avant d'envisager le contournement historique dans [[fr_Troubleshooting#carte-des-compétences-vide--jsonp-bloqué-par-le-type-mime]].
 
 ---
 
 ## Note sur les espaces de nommage (namespace)
 
-Les données d'exemple VIVO de [vivo-project/sample-data](https://github.com/vivo-project/sample-data) utilisent le namespace par défaut `http://vivo.mydomain.edu/individual/`. Lorsque votre instance VIVO est configurée avec un namespace personnalisé (ex. : `http://vivo.moninstitution.edu/individual/`), la carte des compétences et les fonctions de recherche fonctionneront correctement, mais la navigation directe vers les pages de profil individuel par URI risque de ne pas aboutir.
+Examinez les namespaces des fichiers amont choisis : leurs URI de ressources peuvent différer du namespace de votre instance. Charger un fichier ne réécrit pas ses identifiants. Vérifiez liens des profils, recherche et visualisations plutôt que de supposer leur fonctionnement pour chaque combinaison de namespaces.
 
-Ceci est attendu lorsque les données d'exemple Lyrasis sont utilisées telles quelles sur un déploiement personnalisé. Ces données permettent d'explorer les fonctionnalités de VIVO ; elles ne sont pas destinées à un usage en production.
+Le scénario Firefox archivé de la 1.2.0 reconstruisait une sélection de données par formulaires, en omettant des sujets source incomplets et une relation de lieu de publication non prise en charge. Il ne testait pas cette procédure d'import RDF et n'établissait pas un graphe identique. Les fichiers amont peuvent changer ; consignez la révision utilisée pour reproduire un essai.
 
 ---
 

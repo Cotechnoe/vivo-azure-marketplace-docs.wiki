@@ -2,13 +2,13 @@
 
 > 🇫🇷 Cette page est également disponible en français : [[fr_Post-Deployment-Verification]]
 
-After deployment, verify that all VIVO services are running correctly.
+After deployment, check initialization, storage, service responses and TLS separately. See [[Home#image-120--status-and-verification]] for the scope of the archived image 1.2.0 tests.
 
 ---
 
 ## Automated Diagnostic
 
-A companion tool runs all post-deployment checks in a single command **from your workstation** — no manual SSH sessions required.
+A companion tool runs a set of diagnostic probes in a single command **from your workstation** — no manual SSH sessions required.
 
 **Prerequisites:** Git, `make`, SSH access to the VM, and your SSH private key. The public repository can be cloned over HTTPS without GitHub SSH authentication.
 
@@ -24,26 +24,26 @@ If your SSH user or key path differ from the defaults:
 make diag IP=<vm-public-ip> SSH_USER=azureuser SSH_KEY=~/.ssh/your-key.pem
 ```
 
-The script runs **12 checks** and prints a colour-coded summary:
+The script covers **12 diagnostic sections** and prints a colour-coded summary:
 
 | # | Check | What it verifies |
 |---|-------|------------------|
-| 1 | cloud-init | Provisioning completed successfully |
-| 2 | First-boot | `/etc/vivo/.first-boot-done` present (or log confirms completion) |
-| 3 | Install config | `/etc/vivo/install.conf` loaded with correct values |
-| 4 | Systemd services | nginx / tomcat / solr are `active` and `enabled` |
+| 1 | cloud-init | Reported cloud-init status; does not test every application function |
+| 2 | First-boot | Marker present, or completion inferred by a log-text heuristic |
+| 3 | Install config | File exists and its contents are displayed; review values yourself |
+| 4 | Systemd services | nginx / tomcat / solr active state checked; enabled state displayed |
 | 5 | Disk usage | `/data` (or root) usage below warning threshold |
-| 6 | HTTP/HTTPS | Port 80 redirects (301) and port 443 returns 200 |
-| 7 | TLS certificate | Certificate expiry from the running nginx |
-| 8 | UFW firewall | Ports 8983 (Solr) and 8080 (Tomcat) are explicitly `DENY` |
+| 6 | HTTP/HTTPS | Local HTTP redirect (301/302) and HTTPS response with trust checks bypassed |
+| 7 | TLS certificate | Expiry text from local NGINX; no chain, hostname or expiry-threshold validation |
+| 8 | UFW firewall | Textual DENY entries for 8983/8080; not an effective NSG audit |
 | 9 | Solr ping | `vivocore` core responds OK (tested from inside the VM) |
 | 10 | SPARQL endpoint | `/api/sparqlQuery` responds (200 or 403 — both acceptable) |
-| 11 | Tomcat heap | JVM `-Xms`/`-Xmx` settings are configured |
-| 12 | Error scan | No ERROR/Exception lines in first-boot and Tomcat logs |
+| 11 | Tomcat heap | Heap settings found in files, not workload suitability |
+| 12 | Error scan | Recent matching log lines reported as warnings; not an exhaustive scan |
 
-**Exit codes:** `0` = all passed · `1` = one or more FAIL · `2` = SSH connection error
+**Exit codes:** `0` = no FAIL recorded (WARNs may remain) · `1` = one or more FAIL · `2` = SSH connection error
 
-**Typical healthy output:**
+**Illustrative summary; counts vary and do not certify a healthy deployment:**
 ```
 ════════════════════════════════════════════════════════
   OK  : 16   FAIL: 0   WARN: 2
@@ -51,14 +51,22 @@ The script runs **12 checks** and prints a colour-coded summary:
 ```
 
 > **Expected WARNs:**
-> - *First-boot marker absent* — downgraded to WARN when the log confirms the boot completed. The marker file is created by the first-boot script; if absent it is not critical.
-> - *`/data` not found* — normal on VMs without a separate data disk. The root filesystem usage is reported as a fallback.
+> - *First-boot marker absent* — downgraded to WARN when the log confirms the boot completed. The fallback is a log-text heuristic; confirm completion and investigate a missing marker before relying on initialization.
+> - *`/data` not found* — root filesystem usage is reported as a fallback. This does not prove the intended data disk is available; investigate before loading data.
+
+---
+
+## Interpret the diagnostic limits
+
+A 200 or 403 SPARQL status is accepted by this helper, without validating authenticated query results. A 401 with an authentication challenge can indicate a protected endpoint, but the current helper reports it as FAIL. Inspect status, challenge and access policy; do not make SPARQL public just to clear a diagnostic failure.
+
+HTTP/HTTPS probes run **inside the VM**. They do not validate external NSG reachability, DNS, browser trust or backup recoverability. `curl -k` bypasses certificate checks; a successful page response with that option is not a TLS trust check. Review and redact the diagnostic output before sharing it, as it prints addresses, configuration and log excerpts.
 
 ---
 
 ## Assign a DNS Name
 
-VMs deployed through the Azure Marketplace receive a DNS name automatically. If you created the VM via the Portal wizard or a test script, the DNS name may be absent.
+Check whether this deployment has a DNS name; Marketplace does not establish that the reference ARM template generated one. The helper below changes the Azure public-IP resource and uses the CLI's current subscription. Confirm that subscription and resource before running it. It does not configure private DNS or request a certificate.
 
 Assign a DNS label in one command (requires `az` CLI logged in with the appropriate subscription):
 
@@ -92,6 +100,22 @@ If status is `running`, first-boot is still in progress — wait a few minutes a
 
 ---
 
+## Check OS, image provenance and storage
+
+For image 1.2.0, check Ubuntu 24.04 and the active Azure LTS 6.8 kernel. The provenance file identifies the packaged VIVO/Vitro sources and WAR checksum; it does not identify the Marketplace image selected in Azure, which must be checked separately.
+
+```bash
+cat /etc/os-release
+uname -r
+sudo cat /etc/vivo/build-provenance.json
+findmnt --mountpoint /data
+lsblk -f
+```
+
+If a separate data disk was requested, `/data` must be a mount from that disk. A `/data` directory on the OS disk is not proof that the data disk mounted. Investigate a missing mount before loading data.
+
+---
+
 ## Check services
 
 ```bash
@@ -105,7 +129,7 @@ All three should return `active`.
 ## Check VIVO responds
 
 ```bash
-curl -sk -o /dev/null -w "%{http_code}" http://localhost:8080/
+curl -sS -o /dev/null -w "%{http_code}" http://localhost:8080/
 ```
 
 Expected: `200`
@@ -125,9 +149,11 @@ Navigate to `https://<fqdn>/` using the FQDN assigned to the VM.
 
 The VIVO administrator login is separate from the VM's SSH account. Verify the TLS certificate for `https://<fqdn>/` before entering credentials; see [[HTTPS-TLS-Certificate]].
 
-The reference deployment template maps its administrator email input to `rootUser.emailAddress`. Its inputs do **not** include a `vivoAdminPassword` parameter. The published offer's current wizard and image have not been independently checked against that template; use the email and first-login instructions supplied with your actual deployment, or contact the publisher if they are unclear. Do not assume the SSH key or SSH username is the VIVO password.
+The 1.2.0 first-boot implementation maps `VIVO_ADMIN_EMAIL` to `rootUser.emailAddress`; verify that your configuration was applied. The reference ARM inputs do **not** include a `vivoAdminPassword` parameter. The published offer's current wizard and image have not been independently checked against that template; use the email and first-login instructions supplied with your actual deployment, or contact the publisher if they are unclear. Do not assume the SSH key or SSH username is the VIVO password.
 
-For comparison, the [Vitro root-user implementation at the reference revision](https://github.com/vivo-project/Vitro/blob/c6fdb5091b9026f57901c97cfec88223a63cff47/api/src/main/java/edu/cornell/mannlib/vitro/webapp/auth/RootUserSetup.java#L106) creates a root account only when the configured root email has no existing account. For that new account it uses a public default initial password when `rootUser.password` is not configured and, by default, requires a password change. Both settings can be overridden. **This source does not establish which settings the published image uses.** Do not assume an existing account has been reset when the VM restarts.
+For comparison, the [Vitro root-user implementation at the revision packaged in 1.2.0](https://github.com/vivo-project/Vitro/blob/c6fdb5091b9026f57901c97cfec88223a63cff47/api/src/main/java/edu/cornell/mannlib/vitro/webapp/auth/RootUserSetup.java#L106) creates a root account only when the configured root email has no existing account. For that new account it uses a public default initial password when `rootUser.password` is not configured and, by default, requires a password change. Both settings can be overridden. **This source does not establish which settings the published image uses.** Do not assume an existing account has been reset when the VM restarts.
+
+The archived Chromium tests render the homepage, HTTP redirect and login form without submitting credentials. The Firefox population test signs in using credentials supplied through a private file and expects `/siteAdmin`; it does not test creation of a new root account or the mandatory first-password-change flow. Do not infer those behaviors from the passed test counts.
 
 Use the password explicitly specified for your deployed version, restrict access until the account is secured, and change any initial or default password immediately to a unique strong password. If the expected credentials or change-password flow do not work, stop and consult the publisher or instance administrator; do not post credentials or configuration secrets in a public issue.
 

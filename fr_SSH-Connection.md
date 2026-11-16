@@ -43,7 +43,7 @@ ssh -i ~/.ssh/your-key.pem <nom-admin>@<ip-publique>
 
 ## Obtenir l'adresse IP publique
 
-Après le déploiement, trouvez l'adresse IP publique dans le portail Azure sous votre groupe de ressources, ou dans l'onglet **Outputs** du déploiement (`publicIPAddress`).
+Après le déploiement, relevez l'adresse prévue pour SSH dans la configuration réseau de la VM. Une IP publique ou une sortie de déploiement `publicIPAddress` dépend du parcours choisi ; un déploiement privé exige un accès réseau adapté. Vérifiez la règle NSG autorisant votre source d'administration.
 
 ---
 

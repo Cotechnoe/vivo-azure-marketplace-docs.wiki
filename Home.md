@@ -1,10 +1,26 @@
 # VIVO Knowledge Graph — Azure Marketplace Documentation
 
-Welcome to the official documentation for **VIVO Knowledge Graph** deployed via the Microsoft Azure Marketplace.
-
 > 🇫🇷 Cette page est également disponible en français : [[fr_Home]]
 
+Welcome to the official documentation for **VIVO Knowledge Graph** deployed via the Microsoft Azure Marketplace.
+
 VIVO is an open-source research networking platform used by universities and research institutions to represent, manage, and share scholarly data as a semantic knowledge graph.
+
+---
+
+## Image 1.2.0 — status and verification
+
+| Item | Verified or reported status as of 14 November 2026 |
+| --- | --- |
+| Preview image | **1.2.0**, Ubuntu **24.04 LTS**; VIVO and Vitro **1.16.0** |
+| Included stack | Java 21, Tomcat 9, Solr 9, Jena TDB1 and NGINX; configuration and ongoing administration are required |
+| Marketplace | Certification and preview creation succeeded according to the publisher's confirmation and Partner Center screenshot; Go live was pending. The screenshot does not itself show the image version. |
+| Public offer | The listing observed that day still described Ubuntu 22.04; confirm the image actually selected before deployment. |
+| Checks performed | Image packaging/provenance and guest OS/services checked; network smoke 10/10, Chromium 3/3 and Firefox form population 1/1 passed on a test VM from the exact image. |
+| Limits | SPARQL required authentication. TLS used a self-signed certificate. Form population omitted incomplete source subjects and an unsupported publication-venue relationship; it was not an identical RDF import. |
+| Certification Test Tool | Official CTT report deferred; Partner Center certification does not replace that report. |
+
+These results do not establish general VIVO functional correctness, browser certificate trust, workload capacity or the complete Marketplace deployment path. The intended initial configuration path for image 1.2.0 uses Custom data; follow [[Deploying-from-Marketplace]] for deployment checks and [[Configuring-VIVO]] for operation and backups. A new VM does not automatically migrate an existing instance's data or configuration.
 
 ---
 
@@ -16,49 +32,41 @@ For a full deployment, VIVO is available directly from the [Microsoft Azure Mark
 
 | Step | Description | Page |
 |------|-------------|------|
-| 1 | Deploy VIVO and fill in configuration parameters | [[Deploying-from-Marketplace]] |
+| 1 | Select the image and confirm its configuration method | [[Deploying-from-Marketplace]] |
 | 2 | Connect to the VM via SSH | [[SSH-Connection]] |
 | 3 | Verify services are running | [[Post-Deployment-Verification]] |
-| 3 | Confirm HTTPS certificate is active | [[HTTPS-TLS-Certificate]] |
-| 4 | Configure VIVO settings | [[Configuring-VIVO]] |
-| 5 | Load sample data to explore features | [[Loading-Sample-Data]] |
-| 6 | Explore the VIVO interface | [[Exploring-VIVO]] |
-| 7 | Troubleshoot common issues | [[Troubleshooting]] |
+| 4 | Verify HTTPS certificate trust | [[HTTPS-TLS-Certificate]] |
+| 5 | Configure VIVO settings | [[Configuring-VIVO]] |
+| 6 | Load sample data to explore features | [[Loading-Sample-Data]] |
+| 7 | Explore the VIVO interface | [[Exploring-VIVO]] |
+| 8 | Troubleshoot common issues | [[Troubleshooting]] |
 
 ---
 
 ## Architecture Overview
 
-```
-Internet (HTTPS 443 / HTTP 80)
-        │
-     nginx  ──  reverse proxy + TLS (Let's Encrypt may be attempted; fallback may remain)
-        │
-     Tomcat 9  (port 8080 — internal only)
-        │
-     VIVO application  (ROOT.war)
-        │
-     Apache Solr  (port 8983 — internal only)
-        │
-     /data  ──  Azure managed data disk  (TDB1 triplestore, Solr index, logs)
+```text
+Client -- HTTPS --> NGINX -- HTTP loopback --> Tomcat / VIVO
+                                               |-- Jena TDB1: RDF storage
+                                               |-- Solr: search index
+/data: VIVO home, RDF stores, Solr data and logs
 ```
 
-> **Security:** Ports **8080** (Tomcat) and **8983** (Solr) are blocked at the NSG level.
-> Only ports **80** (HTTP → HTTPS redirect) and **443** (HTTPS) are publicly accessible.
+The image configures UFW to deny external access to Tomcat (8080) and Solr (8983). Also check the deployment's effective Azure NSG rules: restrict SSH (22) to trusted sources, allow web access only as intended, and keep 8080/8983 private. DNS, a separate data disk and NSG rules depend on the deployment; verify them instead of assuming they were created.
 
 ---
 
 ## Deployment Parameters
 
-These are parameter names from the reference deployment template, not a verified list of the current Marketplace wizard fields. See [[Deploying-from-Marketplace]] for the verification limits and [[Post-Deployment-Verification#first-vivo-administrator-login]] for first login.
+These are parameter names from the reference ARM template, not fields to expect in the Marketplace VM wizard. The deployment guide describes the intended Custom data path for image 1.2.0 without claiming the complete Marketplace wizard was tested. See [[Deploying-from-Marketplace]] for the verification limits and [[Post-Deployment-Verification#first-vivo-administrator-login]] for first login.
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
 | `adminUsername` | VM SSH administrator username | `azureuser` |
 | `adminPublicKey` | SSH public key (OpenSSH format) | `ssh-ed25519 AAAA...` |
-| `vmSize` | Azure VM size | `Standard_D2s_v3` |
-| `dataDiskSizeGB` | Data disk size for VIVO storage | `64` |
-| `sshSourceIP` | Allowed CIDR for SSH access | `203.0.113.0/32` or `*` |
+| `vmSize` | Azure VM size | Choose for the workload |
+| `dataDiskSizeGB` | Data disk size for VIVO storage | Size for the workload |
+| `sshSourceIP` | Allowed CIDR for SSH access | Trusted source CIDR |
 | `vivoNamespace` | RDF base URI for VIVO entities | `http://vivo.myuniversity.edu/individual/` |
 | `vivoAdminEmail` | VIVO administrator login email | `vivo_root@myuniversity.edu` |
 | `vivoLanguages` | Supported locale(s) | `en_US` or `en_US,fr_CA` |

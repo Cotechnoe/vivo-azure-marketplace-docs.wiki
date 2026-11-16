@@ -6,7 +6,7 @@ Use this guide to confirm that the VIVO Azure Marketplace offer deploys and open
 
 > Use the complete [[Deploying-from-Marketplace]] guide when you plan to keep the instance or load institutional data.
 
-> **Estimated time:** Allow 20 to 30 minutes with an active Azure subscription. Creating or verifying a new Azure account can take longer.
+> **Timing:** Account verification, regional capacity, VM initialization and certificate issuance vary; no deployment or certificate completion time is guaranteed.
 
 ---
 
@@ -18,7 +18,7 @@ Use this guide to confirm that the VIVO Azure Marketplace offer deploys and open
 2. Go to [Azure Free](https://azure.microsoft.com/free/) and create an Azure account. The sign-up process creates or activates an Azure subscription; it may ask for identity and payment verification.
 3. Sign in to the [Azure portal](https://portal.azure.com/) and confirm that you can select an active subscription.
 
-Creating the VM, public IP address, and managed disk can incur Azure charges after any free credit or trial period. Review the pricing and subscription terms shown during sign-up before continuing.
+The Marketplace plan, VM, public IP address and disks may incur charges; do not assume the offer is covered by free credits or free-account services. Review the pricing and subscription terms shown during sign-up before continuing.
 
 ### 2. Diagnose access for an existing account
 
@@ -38,53 +38,29 @@ If the wizard only asks you to paste an SSH public key, create one first by foll
 
 ### 4. Plan cleanup
 
-Plan to delete the evaluation resource group when you are finished. Deleting the group removes its VM, public IP address, managed disk, and related charges.
+Use a dedicated evaluation resource group and keep institutional data out of it. Agree who may remove the resources when the trial is finished. Review both the plan price and Azure infrastructure charges before creating anything.
 
-Do not load real institutional data into this environment. The `Standard_D2s_v3` VM and 64 GB data disk below are intended for testing only.
+## Step 1 — Select the offer and image
 
-## Step 1 — Open the offer
+Open the [VIVO offer](https://marketplace.microsoft.com/en-us/product/cotechnoe.vivo-research-profiles?tab=Overview). Confirm whether you are evaluating the public offer or the 1.2.0 preview; the dated [[release status|Home#image-120--status-and-verification]] distinguishes them.
 
-Open **VIVO Knowledge Graph** in the [Microsoft Azure Marketplace](https://marketplace.microsoft.com/en-us/product/cotechnoe.vivo-research-profiles?tab=Overview) and select **Create**.
+## Step 2 — Configure and deploy
 
-## Step 2 — Complete the essential fields
+Follow [[Deploying-from-Marketplace]] for VM, disks, network and the intended Custom data path of image 1.2.0. That guide supplies the configuration example and distinguishes direct ARM deployment. The archived image checks are not an end-to-end validation of the Marketplace wizard.
 
-The following values correspond to the reference template and are suggestions for evaluation. The live wizard has not been independently checked against that template; confirm the fields and selected image version before deployment. If a necessary field is missing or differs, stop and contact the publisher.
+Use a temporary namespace such as `https://vivo-evaluation.example.org/individual/`, a controlled administrator email and one locale such as `en_US`. Choose VM/disk capacity for the evaluation; no minimum size or workload capacity is established here.
 
-| Section | Field | Evaluation value |
-|---------|-------|------------------|
-| Basics | Resource group | Create a new, clearly named evaluation resource group, for example `rg-vivo-evaluation`. |
-| Basics | Admin username and SSH authentication | Use an account name you control. Select **Generate new key pair** when available, then download and keep the private key file. Otherwise, paste an existing OpenSSH public key. |
-| VM Configuration | VM size | `Standard_D2s_v3` |
-| VM Configuration | Data disk size | `64 GB` |
-| VM Configuration | Allowed SSH source IP | Your current public IP with `/32`, for example `203.0.113.42/32`. |
-| VIVO Configuration | VIVO RDF Namespace | A temporary, unique URI, for example `https://vivo-evaluation.example.org/individual/`. |
-| VIVO Configuration | VIVO Administrator Email | An email address you can access. |
-| VIVO Configuration | VIVO Language(s) | Select one language, such as `en_US`. |
-| VIVO Configuration | Enable RDF Language Filter | Leave disabled. |
+## Step 3 — Verify initialization and HTTPS
 
-Do not replace a template-generated cloud-init configuration through **Advanced → Custom data**. The reference ARM template generates its own first-boot configuration; its correspondence with the published offer remains to be verified.
+Follow [[Post-Deployment-Verification]] to check cloud-init, storage and services. Then configure DNS if needed and follow [[HTTPS-TLS-Certificate]] to obtain and verify a certificate for `https://<fqdn>/` before entering credentials. An HTTP response with certificate verification disabled is not evidence of browser trust.
 
-## Step 3 — Create and wait
+A rendered home page confirms only that page's response. Check the intended account, configuration and functions separately; sample-data import is not established by the form-population tests.
 
-Review the deployment and select **Create**. Allow 5 to 10 minutes after Azure reports that deployment is complete: the VM still needs to initialize VIVO, Solr, Tomcat, and nginx.
+## Step 4 — Finish the evaluation
 
-## Step 4 — Open VIVO
-
-Find the Azure FQDN created for the VM, then open:
-
-```
-https://<azure-fqdn>/
-```
-
-Use the FQDN rather than the public IP address. Depending on the image release and deployment settings, first boot may attempt to provision a TLS certificate for that name, but issuance and its completion time are not guaranteed. Verify the certificate before entering credentials; if it is untrusted, do not bypass the warning and follow [[HTTPS-TLS-Certificate]].
-
-Seeing the VIVO home page confirms the basic deployment path is working. For a service-level check, follow [[Post-Deployment-Verification]].
-
-## Step 5 — Delete the evaluation environment
-
-When you are finished, delete the evaluation resource group in the Azure portal. This removes the VM, public IP address, managed disk, and related resources, and stops further charges.
+Before deleting anything, confirm the resource group contains only disposable evaluation resources and preserve anything needed through a restorable backup. When authorized, remove that dedicated group, verify deletion completed, and review remaining resources and billing. Resources outside that group, backups and retained storage may continue to incur charges. See [Azure VM states and billing](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing).
 
 ## Next steps
 
-- Use [[Deploying-from-Marketplace]] for a production-oriented deployment, sizing, and security configuration.
-- Use [[Loading-Sample-Data]] only after you decide to keep a non-production environment for further exploration.
+- Review [[Configuring-VIVO#operations-backups-and-costs]] before keeping the service.
+- Use [[Loading-Sample-Data]] only on a dedicated non-production instance.

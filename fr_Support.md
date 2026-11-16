@@ -15,9 +15,17 @@ Pour les problèmes spécifiques à cette offre Azure Marketplace VM (échecs de
 
 Lors de la déclaration d'un problème, veuillez inclure :
 
+- La version d'image (par exemple 1.2.0), les versions VIVO/Vitro et le statut public ou préversion, sans les confondre
+- Le parcours de configuration réellement suivi (Marketplace/Custom data ou ARM direct)
 - La région Azure et la taille de VM utilisées
 - La sortie de `sudo cloud-init status --long`
 - Les extraits de journaux pertinents de `/var/log/vivo-first-boot.log` ou `sudo journalctl -u tomcat --no-pager -n 50`
+
+---
+
+Relisez et expurgez toute sortie avant publication. Ne joignez ni secrets, mots de passe, clés privées, jetons, adresses IP, noms d'hôtes internes ni données personnelles. `make diag` peut afficher configuration et journaux ; ne collez pas sa sortie complète sans revue. La préparation d'un diagnostic n'autorise pas une suppression ou une réinitialisation.
+
+Les responsabilités de maintenance, certificats, sauvegardes et récupération sont décrites dans [[fr_Configuring-VIVO#exploitation-sauvegardes-et-coûts]]. Ne considérez pas un test réussi ou une certification Marketplace comme une garantie de conformité ou de capacité.
 
 ---
 

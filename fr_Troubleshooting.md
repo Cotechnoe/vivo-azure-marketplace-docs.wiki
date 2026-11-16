@@ -4,8 +4,8 @@
 
 Problèmes courants rencontrés lors du déploiement et de l'exploitation de VIVO sur Azure Marketplace.
 
-> **Lancez d'abord le diagnostic automatisé.** La commande `make diag` vérifie tous les services, les règles de pare-feu, le certificat TLS, Solr, le point de terminaison SPARQL et les journaux en une seule passe depuis votre poste de travail.
-> → Voir [[fr_Post-Deployment-Verification#diagnostic-automatisé|Diagnostic automatisé]] pour la mise en place et l'utilisation.
+> **Lancez d'abord le diagnostic automatisé.** La commande `make diag` sonde les services, le pare-feu invité, l'expiration du certificat, Solr, le statut SPARQL et des journaux récents ; les sondes sont lancées depuis votre poste. Consultez leurs limites dans le guide de vérification.
+> → Voir [[Diagnostic automatisé|fr_Post-Deployment-Verification#diagnostic-automatisé]] pour la mise en place et l'utilisation.
 
 ---
 
@@ -18,9 +18,9 @@ VIVO_LANGUAGES: unbound variable
 cloud-final.service: Failed
 ```
 
-**Cause :** La VM a été créée en dehors du modèle de déploiement Marketplace — les paramètres de configuration requis n'ont jamais été injectés.
+**Contexte historique :** D'anciens scripts pouvaient échouer sur des paramètres absents. L'implémentation 1.2.0 fournit des valeurs de secours ; cette erreur n'identifie pas à elle seule le mode de déploiement. Confirmez version d'image, configuration appliquée et script en échec dans les journaux.
 
-**Correction :** Supprimez la VM et redéployez depuis la page de l'offre Azure Marketplace en utilisant le modèle de déploiement standard.
+**Action :** Examinez cloud-init et le journal d'initialisation, puis consultez l'éditeur avant une récupération. Préservez données et configuration existantes. Ne supprimez pas une VM et ne réinitialisez pas le marqueur de premier démarrage comme correction générale. Consultez [[fr_Deploying-from-Marketplace]] et [[fr_Configuring-VIVO]].
 
 ---
 
@@ -54,9 +54,9 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 "message": "The specified disk size 64 GB is less than the size of the corresponding disk in the VM image: 256 GB."
 ```
 
-**Cause :** Le modèle de déploiement d'une version précédente de l'offre définissait une taille de disque inférieure à celle requise par l'image. Ce problème a été corrigé.
+**Cause :** Le modèle de déploiement d'une version précédente de l'offre définissait une taille de disque inférieure à celle requise par l'image. Cet exemple historique ne démontre pas l'état de l'offre publique actuelle ni sa taille de disque requise.
 
-**Correction :** Redéployez en utilisant la version actuelle de l'offre depuis Azure Marketplace.
+**Action :** Vérifiez la taille de disque OS exigée par l'image sélectionnée et retirez le réglage trop petit de la configuration de déploiement. Ne remplacez pas une VM existante et ne perdez pas de données sans plan de récupération ni autorisation.
 
 ---
 
@@ -77,9 +77,9 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 
 ## VIVO est accessible mais affiche le namespace example.org par défaut
 
-**Cause :** Les paramètres de déploiement (`vivoNamespace`, `vivoAdminEmail`) ont été laissés à leurs valeurs par défaut.
+**Cause possible :** Les réglages prévus n'ont pas été fournis ou appliqués avant l'initialisation. Le namespace de secours de l'image est un exemple, pas une configuration institutionnelle.
 
-**Correction :** Redéployez avec les valeurs de votre institution, ou mettez à jour manuellement `runtime.properties`. Voir [[fr_Configuring-VIVO]].
+**Action :** Comparez les réglages initiaux à `runtime.properties` actif. Si des données sont déjà chargées, modifier le namespace configuré ne migre pas leurs identifiants. Consultez [[fr_Configuring-VIVO]] avant le changement.
 
 ---
 
@@ -87,7 +87,7 @@ ssh -i ~/.ssh/your-key.pem azureuser@<public-ip>
 
 **Symptôme :** Firefox/Chrome affiche « Risque de sécurité potentiel » ou « Votre connexion n'est pas privée » pour le FQDN.
 
-**Cause :** certbot n'a pas réussi à obtenir un certificat Let's Encrypt lors du premier démarrage.
+**Causes possibles :** Aucun FQDN fourni, échec de la demande Certbot, certificat servi expiré, non reconnu ou pour un autre nom. Les essais 1.2.0 utilisaient un certificat autosigné ; ils n'établissent pas la confiance du navigateur.
 
 **Diagnostic :**
 
@@ -114,7 +114,7 @@ sudo tail -100 /opt/tomcat/logs/catalina.out
 
 **Symptôme :**
 
-La carte des compétences VIVO à `/vis/capabilitymap` charge son cadre mais n'affiche aucun nœud, même après le chargement des données d'exemple et avec plus de 400 documents dans Solr. La console du navigateur affiche :
+La carte des compétences VIVO à `/vis/capabilitymap` charge son cadre mais n'affiche aucun nœud, même après le chargement des données d'exemple et avec des données indexées dans Solr. La console du navigateur affiche :
 
 ```
 La ressource à l'adresse /visualizationAjax... a été bloquée en raison d'un type MIME
@@ -123,14 +123,14 @@ La ressource à l'adresse /visualizationAjax... a été bloquée en raison d'un 
 
 **Cause :**
 
-L'endpoint `/visualizationAjax` de VIVO retourne `Content-Type: text/html` pour toutes les réponses, y compris les réponses JSONP (dont le corps est du JavaScript de la forme `ipretResults({...})`). Nginx applique `X-Content-Type-Options: nosniff` de manière globale. Les navigateurs respectent cette directive et bloquent l'exécution du rappel JSONP, ce qui rend la carte vide.
+Dans les déploiements historiques affectés, l'endpoint `/visualizationAjax` de VIVO retournait `Content-Type: text/html` pour toutes les réponses, y compris les réponses JSONP (dont le corps est du JavaScript de la forme `ipretResults({...})`). Nginx applique `X-Content-Type-Options: nosniff` de manière globale. Les navigateurs respectent cette directive et bloquent l'exécution du rappel JSONP, ce qui rend la carte vide.
 
 **Étape 1 — Vérifier que les données sont présentes côté serveur**
 
 Avant de corriger nginx, confirmez que le backend retourne des données :
 
 ```bash
-curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 200
+curl -sS "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 200
 ```
 
 Résultat attendu (JSONP) :
@@ -138,21 +138,21 @@ Résultat attendu (JSONP) :
 ipretResults({"researchers":[...], "researchAreas":[...]})
 ```
 
-Si la sortie est du HTML vide, les données d'exemple n'ont pas été chargées — consultez [[fr_Loading-Sample-Data]].
+Si la sortie est du HTML, examinez statut, authentification et erreurs applicatives avant de conclure à l'absence de données — consultez [[fr_Loading-Sample-Data]].
 
 **Étape 2 — Vérifier l'en-tête Content-Type**
 
 ```bash
-curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+curl -sS -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
   | grep -i content-type
 ```
 
-- Retourne `text/html` → correction nginx requise (voir Étape 3)
+- Retourne `text/html` → examiner réponse et configuration active avant de choisir une correction (Étape 3)
 - Retourne `application/javascript` → nginx est déjà corrigé, vérifiez la console du navigateur pour d'autres erreurs
 
-**Étape 3 — Appliquer la correction nginx**
+**Étape 3 — Examiner le contournement nginx historique**
 
-Ajoutez un bloc `location /visualizationAjax {}` dédié dans **chaque** bloc `server { listen 443 ... }` du fichier `/etc/nginx/conf.d/vivo.conf` :
+L'image 1.2.0 inclut déjà le contournement ci-dessous. Pour une ancienne instance affectée, examinez et sauvegardez d'abord la configuration NGINX active. N'ajoutez pas de location en double. Avec un administrateur, envisagez un bloc `location /visualizationAjax {}` dédié dans le bloc `server { listen 443 ... }` du fichier `/etc/nginx/conf.d/vivo.conf` :
 
 ```nginx
 # Correctif JSONP — VIVO retourne text/html pour /visualizationAjax
@@ -172,7 +172,7 @@ location /visualizationAjax {
 }
 ```
 
-> **Pourquoi pas de `X-Content-Type-Options: nosniff` ici ?** Lorsqu'un bloc `location` définit un `add_header`, il **remplace** tous les `add_header` hérités des blocs parents (règle d'héritage nginx). Le bloc ci-dessus omet intentionnellement `nosniff` pour permettre au navigateur d'accepter `Content-Type: application/javascript`. Les autres en-têtes de sécurité (HSTS, X-Frame-Options, Referrer-Policy) sont explicitement répétés pour maintenir la posture de sécurité.
+> **Contournement historique :** Ce bloc reproduit le type MIME JavaScript et les en-têtes locaux de l'image. Retirer `nosniff` n'est pas une exigence générale lorsque le bon type MIME est servi. Selon les [règles standard d'héritage NGINX](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header), des directives `add_header` locales affectent l'héritage ; vérifiez version installée et configuration active plutôt que d'en faire une politique générale de sécurité.
 
 Après modification, validez et rechargez nginx :
 
@@ -182,8 +182,4 @@ sudo nginx -t && sudo systemctl reload nginx
 
 Relancez la vérification de l'Étape 2 — `content-type: application/javascript; charset=UTF-8` confirme que la correction est active.
 
-> Ce correctif est inclus dans le modèle d'image Packer (`packer/provisioners/04-configure-nginx.sh`) et la configuration nginx Docker (`docker/nginx/vivo.conf`) depuis le commit `f92ba3f`. Les nouveaux déploiements depuis ces sources ne sont pas affectés.
-
----
-
-*Page originale (English) : [[Troubleshooting]]*
+> Le contournement est présent dans l'image 1.2.0. Sa présence ne valide pas toutes les visualisations ; confirmez la réponse et le comportement navigateur avec vos données.

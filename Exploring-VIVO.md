@@ -4,7 +4,7 @@
 
 This page walks you through the VIVO interface after a successful deployment. It covers logging in, searching, browsing profiles, and using the site administration tools.
 
-> The examples below assume the [[Loading-Sample-Data|sample data]] has been loaded. On a fresh empty instance, search results will be empty until real or sample data is added.
+> The examples below assume the [[sample data|Loading-Sample-Data]] has been loaded. On a fresh empty instance, search results will be empty until real or sample data is added.
 
 ---
 
@@ -103,7 +103,7 @@ The **Site Admin** panel (accessible from the header when logged in as admin) pr
 | Section | Description |
 |---------|-------------|
 | **Add/Remove RDF Data** | Load or delete RDF triples (N3, Turtle, RDF/XML) |
-| **Ingest Menu** | Harvest data from external sources |
+| **Ingest Menu** | Ingestion tools; configure sources and integrations separately |
 | **User Accounts** | Create and manage user accounts |
 | **Site Configuration** | Theme, contact info, and display settings |
 | **SPARQL Query** | Run SPARQL queries directly against the triplestore |
@@ -119,7 +119,7 @@ VIVO includes built-in visualizations accessible from person and organization pr
 - **Publication timeline** — chronological view of scholarly output
 - **Geographic map** — distribution of collaborators by location (when location data is present)
 
-These are available under the **Visualization** tab on profile pages.
+Tool availability and results depend on the interface, configuration and data. The 1.2.0 checks do not validate every visualization or integration; see [[Home#image-120--status-and-verification]].
 
 ---
 

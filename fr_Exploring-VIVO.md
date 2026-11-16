@@ -4,7 +4,7 @@
 
 Cette page vous guide à travers l'interface VIVO après un déploiement réussi. Elle couvre la connexion, la recherche, la consultation des profils et l'utilisation des outils d'administration du site.
 
-> Les exemples ci-dessous supposent que les [[fr_Loading-Sample-Data|données d'exemple]] ont été chargées. Sur une instance vide, les résultats de recherche seront vides jusqu'à ce que des données réelles ou d'exemple soient ajoutées.
+> Les exemples ci-dessous supposent que les [[données d'exemple|fr_Loading-Sample-Data]] ont été chargées. Sur une instance vide, les résultats de recherche seront vides jusqu'à ce que des données réelles ou d'exemple soient ajoutées.
 
 ---
 
@@ -103,7 +103,7 @@ Le panneau **Site Admin** (accessible depuis l'en-tête lorsque connecté en tan
 | Section | Description |
 |---------|-------------|
 | **Add/Remove RDF Data** | Charger ou supprimer des triplets RDF (N3, Turtle, RDF/XML) |
-| **Ingest Menu** | Récupérer des données depuis des sources externes |
+| **Ingest Menu** | Outils d'ingestion ; sources et intégrations à configurer séparément |
 | **User Accounts** | Créer et gérer des comptes utilisateur |
 | **Site Configuration** | Thème, coordonnées et paramètres d'affichage |
 | **SPARQL Query** | Exécuter des requêtes SPARQL directement sur le triplestore |
@@ -119,7 +119,7 @@ VIVO inclut des visualisations intégrées accessibles depuis les profils de per
 - **Chronologie des publications** — vue chronologique de la production savante
 - **Carte géographique** — distribution des collaborateurs par lieu (lorsque les données de localisation sont présentes)
 
-Ces visualisations sont disponibles sous l'onglet **Visualization** des pages de profil.
+La présence et le résultat de ces outils dépendent de l'interface, de la configuration et des données. Les essais 1.2.0 ne valident pas toutes les visualisations ou intégrations ; consultez [[fr_Home#image-120--statut-et-vérifications]].
 
 ---
 

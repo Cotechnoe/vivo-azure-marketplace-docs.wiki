@@ -8,12 +8,16 @@ VIVO est servi exclusivement via HTTPS (port 443). Cette page explique comment l
 
 ## Certificat Let's Encrypt automatique
 
-Selon la version de l'image Marketplace et les paramètres de déploiement, le premier démarrage peut tenter d'obtenir un certificat TLS auprès de [Let's Encrypt](https://letsencrypt.org/). L'émission n'est pas garantie : le FQDN doit résoudre vers la VM, le port 80 doit être accessible et le défi ACME doit réussir.
+L'image **1.2.0** démarre avec un **certificat autosigné**. Son script de premier démarrage ne tente Let's Encrypt que si `VIVO_FQDN` est non vide et si Certbot est disponible. Vérifiez que le déploiement fournit réellement cette valeur : le modèle ARM de référence le fait, mais cela ne démontre pas le comportement de l'assistant Marketplace. Assigner un nom DNS après le premier démarrage ne relance pas à lui seul la demande de certificat.
+
+Les essais archivés de la 1.2.0 utilisaient un certificat autosigné avec vérification de confiance contournée. L'obtention d'un certificat reconnu par le navigateur n'a **pas** été démontrée sur ce parcours Marketplace. La procédure ci-dessous décrit une intervention d'administration ou de récupération, et non une émission réussie observée pour cette préversion.
+
+Pour le [défi HTTP-01](https://letsencrypt.org/docs/challenge-types/#http-01-challenge) du greffon NGINX, le DNS public doit résoudre vers le point d'accès prévu et le port entrant **80** doit être accessible à l'autorité de certification. Une règle NSG limitée à votre poste ne suffit pas à ce défi. Pour un service privé, prévoyez un certificat institutionnel ou une autre méthode de validation configurée séparément ; DNS-01 n'est pas configuré par cette image.
 
 **Fonctionnement :**
 
 1. Nginx démarre avec le certificat configuré par l'image.
-2. Si le provisionnement automatique est configuré, le script de premier démarrage tente `certbot --nginx` pour le FQDN du déploiement, par exemple :
+2. Lorsque les conditions ci-dessus sont remplies, le premier démarrage tente `certbot --nginx` pour le FQDN fourni, par exemple :
    ```
    {projectName}-{uniqueHash}.{region}.cloudapp.azure.com
    ```
@@ -32,7 +36,7 @@ Vérifiez le certificat configuré sur la VM :
 # Depuis la VM
 sudo certbot certificates
 
-# Résultat attendu :
+# Exemple après émission réussie :
 # Found the following certs:
 #   Certificate Name: vivo-xxxx.canadacentral.cloudapp.azure.com
 #   Domains: vivo-xxxx.canadacentral.cloudapp.azure.com
@@ -49,13 +53,13 @@ curl --silent --show-error --output /dev/null \
   "https://${FQDN}/"
 ```
 
-Le résultat de vérification TLS doit être `0`. Vous pouvez aussi examiner le certificat dans le navigateur et confirmer que son sujet/SAN comprend le FQDN et que le navigateur fait confiance à son émetteur.
+La commande doit se terminer avec succès et indiquer un résultat de vérification TLS `0` ; une réponse HTTP ou une date d'expiration ne suffit pas. N'ajoutez pas `-k` à ce contrôle de confiance. Vous pouvez aussi examiner le certificat dans le navigateur et confirmer que son sujet/SAN comprend le FQDN et que le navigateur fait confiance à son émetteur.
 
 ---
 
 ## Avertissement de sécurité du navigateur (certificat auto-signé de secours)
 
-Si la demande du premier démarrage échoue (par exemple, DNS non prêt, port 80 bloqué ou limite ACME atteinte), le certificat de secours peut rester actif.
+Si aucun FQDN n'a été fourni, aucune demande n'a été faite. En cas d'échec d'une demande (DNS non prêt, port 80 bloqué ou limite ACME atteinte, par exemple), le certificat autosigné peut rester actif. Un certificat personnalisé expiré ou ne correspondant pas au nom peut aussi provoquer un avertissement.
 
 **Symptôme :** Le navigateur indique que le certificat n'est pas fiable, qu'il est expiré ou qu'il ne correspond pas au FQDN.
 
@@ -67,7 +71,7 @@ N'utilisez pas l'adresse IP publique comme URL dans le navigateur : le certifica
 
 ## Provisionnement manuel du certificat
 
-Si le provisionnement automatique a échoué, confirmez d'abord que le FQDN résout vers l'adresse IP publique actuelle de la VM et que le port entrant 80 est accessible. Depuis votre poste de travail, demandez le certificat avec :
+Si aucune demande n'a été faite ou si le provisionnement automatique a échoué, confirmez d'abord que le FQDN résout vers l'adresse IP publique actuelle de la VM et que le port entrant 80 est accessible. Depuis un clone du dépôt documentaire sur votre poste, avec `make`, OpenSSH et OpenSSL installés, demandez le certificat avec :
 
 ```bash
 make certbot IP=<ip-publique-vm> FQDN=<fqdn> EMAIL=<votre@courriel.com> SSH_KEY=~/.ssh/votre-clé.pem
@@ -107,7 +111,7 @@ curl --silent --show-error --output /dev/null \
 
 ## Renouvellement du certificat
 
-Vérifiez le mécanisme de renouvellement configuré pour cette image; il peut s'agir d'un minuteur systemd ou d'une tâche cron. Ne supposez pas qu'un minuteur ou une entrée cron est actif simplement parce qu'un certificat existe.
+Consultez les [instructions de renouvellement Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#automated-renewals) et vérifiez le mécanisme configuré pour cette image ; il peut s'agir d'un minuteur systemd ou d'une tâche cron. Ne supposez pas qu'un minuteur ou une entrée cron est actif simplement parce qu'un certificat existe.
 
 Pour un minuteur systemd :
 

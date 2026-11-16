@@ -2,128 +2,88 @@
 
 > 🇬🇧 This page is also available in English: [[Configuring-VIVO]]
 
-Dans le modèle ARM de référence, cloud-init écrit `/etc/vivo/install.conf` et le script de premier démarrage applique ses paramètres à `runtime.properties`. L'assistant et l'image actuellement publiés n'ont pas été vérifiés indépendamment par rapport à ce modèle.
-
-Pour Marketplace, utilisez les champs proposés par l'assistant; ne remplacez pas un bloc **Données personnalisées** généré par le modèle par un second bloc. Pour un déploiement direct du modèle ARM de référence, fournissez ses paramètres au modèle; il génère son propre `customData`. D'autres modèles ARM ou images peuvent se comporter différemment. Consultez [[fr_Deploying-from-Marketplace]].
+L'image **1.2.0** contient la pile applicative ; les réglages institutionnels et l'exploitation continue relèvent de l'administration. Consultez [[fr_Deploying-from-Marketplace]] pour la configuration initiale et la distinction entre Custom data Marketplace et déploiement ARM direct.
 
 ---
 
-## Fichier de configuration principal
+## Paramètres initiaux et configuration active
 
-```
-/etc/vivo/install.conf
-```
+Au premier démarrage, l'image lit `/etc/vivo/install.conf`, initialise le disque de données et applique namespace, courriel administrateur, langues et tas Tomcat. Elle crée ensuite `/etc/vivo/.first-boot-done` ; les exécutions suivantes ignorent l'initialisation lorsque ce marqueur existe.
 
-Exemple de valeurs du modèle de référence; le contenu réel dépend de la version déployée :
+Modifier `install.conf` après cette étape n'applique **pas** automatiquement les changements. Ne supprimez pas le marqueur et ne relancez pas cloud-init pour reconfigurer une instance contenant des données. Examinez et modifiez plutôt les fichiers actifs :
 
-```ini
-VIVO_NAMESPACE=http://vivo.myuniversity.edu/individual/
-VIVO_ADMIN_EMAIL=vivo_root@myuniversity.edu
-VIVO_LANGUAGES=en_US
-VIVO_LANGUAGE_FILTER=false
-TOMCAT_HEAP_MIN=2g
-TOMCAT_HEAP_MAX=6g
-DATA_DISK_SIZE_GB=128
-ADMIN_USERNAME=azureuser
-```
+| Fichier | Rôle |
+| --- | --- |
+| `/data/vivo/home/config/runtime.properties` | Namespace VIVO, paramètres du compte root et langues |
+| `/opt/tomcat/bin/setenv.sh` | `CATALINA_OPTS` de Tomcat, dont `-Xms` et `-Xmx` |
+| `/etc/nginx/conf.d/vivo.conf` | Site NGINX de l'image ; vérifier la configuration active, que Certbot ou un administrateur peut modifier |
 
----
+Avant une modification, conservez une copie, prévoyez une fenêtre de maintenance adaptée et un plan de récupération. Par exemple :
 
-## Emplacement de runtime.properties
-
-Le fichier de configuration principal de VIVO se trouve dans le répertoire home de VIVO :
-
-```
-/data/vivo/home/config/runtime.properties
+```bash
+sudo cp -a /data/vivo/home/config/runtime.properties \
+  /data/vivo/home/config/runtime.properties.bak.$(date +%Y%m%d%H%M%S)
+sudoedit /data/vivo/home/config/runtime.properties
 ```
 
-> Il s'agit du chemin `vivo_home_dir/config/runtime.properties` référencé dans la [documentation officielle VIVO](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization).
-
----
+Cette commande copie seulement la configuration ; elle ne sauvegarde ni les magasins RDF actifs ni l'instance complète.
 
 ## Modifier le namespace VIVO
 
-Le namespace est un identifiant permanent pour les entités RDF de votre institution.
-**Il doit être défini correctement avant d'ajouter des données.**
+Choisissez le namespace **avant de charger les données**. Dans `runtime.properties`, assurez-vous d'avoir une seule entrée active, en remplaçant l'exemple par l'URI institutionnelle :
 
-Pour le mettre à jour :
-
-```bash
-sudo sed -i 's|^Vitro.defaultNamespace.*|Vitro.defaultNamespace = http://vivo.myuniversity.edu/individual/|' \
-  /data/vivo/home/config/runtime.properties
-sudo systemctl restart tomcat
+```properties
+Vitro.defaultNamespace = https://vivo.example.org/individual/
 ```
 
----
+Une modification ultérieure ne réécrit pas les identifiants RDF existants et ne migre pas les données. Planifiez séparément tout changement sur une instance peuplée, avec récupération testée. Redémarrez Tomcat après une modification approuvée et vérifiez le namespace prévu sur de nouvelles données de test.
 
 ## Mot de passe administrateur VIVO
 
-Consultez [[fr_Post-Deployment-Verification#première-connexion-de-ladministrateur-vivo]] pour la procédure de première connexion, qui dépend de la version. Confirmez les instructions de votre image déployée et changez immédiatement tout mot de passe initial ou par défaut. Ne considérez pas la page d'administration SPARQL comme une procédure de réinitialisation du mot de passe.
+Consultez [[fr_Post-Deployment-Verification#première-connexion-de-ladministrateur-vivo]] pour la première connexion et les limites des essais archivés. Les comptes SSH et Web VIVO sont distincts. N'utilisez pas une page SPARQL publique comme procédure de réinitialisation de mot de passe.
 
----
+Modifier `rootUser.emailAddress` ne renomme pas un compte et ne réinitialise pas son mot de passe. Au démarrage, Vitro peut créer un autre compte root si aucun compte ne correspond au courriel configuré. Examinez les comptes administrateurs existants et limitez l'accès avant ce changement ; vérifiez et sécurisez le compte obtenu avant de rouvrir l'accès.
 
 ## Certificat TLS (Let's Encrypt)
 
-Le comportement de Let's Encrypt dépend de la version de l'image et du parcours de déploiement. Lorsque le provisionnement automatique est configuré pour l'image, le premier démarrage tente de demander un certificat pour le FQDN du déploiement; l'émission et le délai ne sont pas garantis. Consultez [[fr_Deploying-from-Marketplace]] pour connaître la méthode prise en charge afin de configurer le FQDN de votre déploiement.
-
-**Prérequis :**
-- Le FQDN doit résoudre vers l'adresse IP publique de la VM avant le défi ACME HTTP-01.
-- Le port 80 doit être accessible depuis Internet (le modèle ARM ajoute cette règle NSG automatiquement).
-- Si la demande échoue, le certificat de secours de l'image peut rester actif. Vérifiez le certificat servi pour le FQDN avant d'entrer des identifiants.
-
-> Vérifiez le mécanisme de renouvellement et son état actif pour la version d'image utilisée. Consultez [[fr_HTTPS-TLS-Certificate]] pour les étapes de vérification et de récupération.
-
----
+L'image démarre avec un certificat autosigné. Le premier démarrage ne tente Certbot que si `VIVO_FQDN` est renseigné et si Certbot est disponible ; l'émission exige encore un DNS et la validation ACME. Modifier cette valeur après l'initialisation ne demande pas de certificat. Consultez [[fr_HTTPS-TLS-Certificate]] pour l'émission manuelle, la vérification de confiance et le renouvellement.
 
 ## Internationalisation (i18n)
 
-VIVO supporte deux modes de langue, contrôlés par `VIVO_LANGUAGES` et `VIVO_LANGUAGE_FILTER` dans `/etc/vivo/install.conf`.
+Les paramètres initiaux `VIVO_LANGUAGES` et `VIVO_LANGUAGE_FILTER` sont appliqués à `runtime.properties` au premier démarrage. Ensuite, modifiez directement les propriétés actives. Sélectionner une langue ne traduit pas les données RDF institutionnelles et n'installe pas les traductions manquantes.
 
-### Paramètres de configuration
+### Mode 1 — Locale unique
 
-| Variable | Défaut | Description |
-|----------|--------|-------------|
-| `VIVO_LANGUAGES` | `en_US` | Liste de codes de locale séparés par des virgules (ex. : `en_US,fr_CA`) |
-| `VIVO_LANGUAGE_FILTER` | `false` | Filtrer les données RDF selon la langue active (`true` / `false`) |
-
-### Mode 1 — Locale unique (une valeur dans `VIVO_LANGUAGES`)
-
-L'interface est verrouillée sur la locale spécifiée — aucun sélecteur de langue n'est affiché.
+Dans `runtime.properties`, assurez-vous que ces entrées sont actives une seule fois ; supprimez ou commentez toute entrée active `languages.selectableLocales` :
 
 ```properties
-# /data/vivo/home/config/runtime.properties (défini automatiquement au premier démarrage)
 languages.forceLocale = en_US
 RDFService.languageFilter = false
 ```
 
-Utilisez ce mode lorsque votre instance sert un public unilingue.
+### Mode 2 — Multi-locale
 
-### Mode 2 — Multi-locale (deux valeurs ou plus dans `VIVO_LANGUAGES`)
-
-Un sélecteur de langue apparaît dans l'interface VIVO. La première locale de la liste est celle par défaut.
+Assurez-vous que ces entrées sont actives une seule fois ; supprimez ou commentez toute entrée active `languages.forceLocale` :
 
 ```properties
-# /data/vivo/home/config/runtime.properties (défini automatiquement au premier démarrage)
 languages.selectableLocales = en_US, fr_CA
 RDFService.languageFilter = true
 ```
 
-Utilisez ce mode lorsque vos données RDF contiennent des valeurs `rdfs:label` dans plusieurs langues et que vous souhaitez permettre aux utilisateurs de basculer entre elles.
+La première locale est celle par défaut. Le sélecteur et les traductions de l'interface dépendent des ressources présentes. Le filtre constitue un choix distinct ; gardez-le à `false` sauf si vous souhaitez une sélection des valeurs RDF selon la langue.
 
 ### Filtre de langue RDF (`RDFService.languageFilter`)
 
-Lorsqu'il est activé (`true`), VIVO filtre les triplets RDF pour n'afficher que les valeurs correspondant à la langue active de l'utilisateur. Si aucune correspondance exacte n'est trouvée, VIVO utilise la balise de langue la plus proche.
+Avec `true`, Vitro sélectionne les littéraux selon les préférences de langue et les règles de repli. Il ne masque **pas** simplement toutes les valeurs sans langue et ne garantit pas non plus leur affichage systématique : la sélection dépend aussi des valeurs alternatives du même sujet et de la même propriété. Consultez [l'implémentation du filtre dans la révision Vitro embarquée](https://github.com/vivo-project/Vitro/blob/c6fdb5091b9026f57901c97cfec88223a63cff47/api/src/main/java/edu/cornell/mannlib/vitro/webapp/rdfservice/filter/LanguageFilterModel.java).
 
-Définissez-le à `false` si vos données ne sont pas systématiquement étiquetées avec des littéraux de langue — les chaînes non étiquetées seront toujours affichées quelle que soit la locale.
-
-> **Note :** Les codes de locale utilisent un **tiret bas** dans `runtime.properties` (`fr_CA`) mais un **tiret** dans les fichiers de données RDF (`@fr-CA`). Il s'agit du comportement standard de l'i18n Java.
+Les codes de locale utilisent un tiret bas dans les réglages (`fr_CA`) et les balises de langue RDF un tiret (`@fr-CA`). Vérifiez des données représentatives avec et sans langue dans chaque locale avant d'activer le filtre pour les données institutionnelles.
 
 ### Locales supportées
 
-Cette image Marketplace est livrée avec des packs de langue pour :
+Les codes suivants identifient ces langues lorsque leurs ressources de traduction sont installées. Ce tableau ne certifie ni l'exhaustivité ni la présence de chaque traduction dans l'image 1.2.0 :
 
 | Code de locale | Langue |
-|----------------|--------|
+| --- | --- |
 | `en_US` | Anglais (États-Unis) |
 | `en_CA` | Anglais (Canada) |
 | `fr_CA` | Français (Canada) |
@@ -133,42 +93,26 @@ Cette image Marketplace est livrée avec des packs de langue pour :
 | `ru_RU` | Russe |
 | `sr_Latn_RS` | Serbe (latin, Serbie) |
 
-> Source : [vivo-project/VIVO-languages](https://github.com/vivo-project/VIVO-languages) et [vivo-project/Vitro i18n](https://github.com/vivo-project/Vitro/tree/main/webapp/src/main/webapp/i18n).
+### Appliquer et vérifier les langues
 
-Pour d'autres locales, consultez la page [Créer de nouveaux fichiers de langue](https://wiki.lyrasis.org/display/VIVODOC115x/Internationalization) dans la documentation officielle VIVO.
-
-### Modifier les paramètres de langue après le déploiement
-
-Modifiez directement `runtime.properties` sur la VM :
-
-**Basculer vers une locale unique :**
+Utilisez l'éditeur comme indiqué plus haut pour ajouter les propriétés absentes ou remplacer les entrées existantes, y compris celles commentées avec espaces. Évitez les clés actives en double ; `languages.forceLocale` prévaut sur les locales sélectionnables. Redémarrez ensuite Tomcat dans la fenêtre de maintenance prévue :
 
 ```bash
-sudo sed -i \
-  -e 's|^languages\.selectableLocales|#languages.selectableLocales|' \
-  -e 's|^#\?languages\.forceLocale.*|languages.forceLocale = en_US|' \
-  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = false|' \
-  /data/vivo/home/config/runtime.properties
 sudo systemctl restart tomcat
-```
-
-**Basculer vers le mode multi-locale :**
-
-```bash
-sudo sed -i \
-  -e 's|^languages\.forceLocale|#languages.forceLocale|' \
-  -e 's|^#\?languages\.selectableLocales.*|languages.selectableLocales = en_US, fr_CA|' \
-  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = true|' \
-  /data/vivo/home/config/runtime.properties
-sudo systemctl restart tomcat
-```
-
-**Vérifier les paramètres i18n actuels :**
-
-```bash
-grep -E "languageFilter|forceLocale|selectableLocales" \
+systemctl is-active tomcat
+grep -E '^[[:space:]]*(languages\.(forceLocale|selectableLocales)|RDFService\.languageFilter)[[:space:]]*=' \
   /data/vivo/home/config/runtime.properties
 ```
+
+Vérifiez l'interface et des données représentatives après démarrage ; l'état du service ne prouve pas à lui seul le comportement linguistique.
+
+## Exploitation, sauvegardes et coûts
+
+- **Accès et données :** sécuriser les comptes administrateurs, examiner l'accès SPARQL et les règles NSG/UFW effectives, décider quelles informations de recherche peuvent être publiques. L'ingestion externe et les intégrations d'identifiants nécessitent configuration ou développement.
+- **Maintenance :** planifier les mises à jour OS et applicatives, surveiller journaux, espace disque et services. L'image 1.2.0 suit la série de noyau Azure LTS 6.8 par une politique APT ; examiner cette politique avec l'éditeur avant de changer de série. Un contrôle de sécurité au build ne constitue pas une assurance continue contre les vulnérabilités.
+- **Sauvegardes et récupération :** prévoir des sauvegardes cohérentes avec l'application pour les magasins RDF VIVO, VIVO home/configuration, les données et réglages Solr, ainsi que les réglages hors `/data` comme Tomcat et NGINX. Protéger clés de certificat et autres secrets. Copier un répertoire TDB actif n'est pas une sauvegarde validée. Tester la récupération sur une instance isolée et définir perte de données et délai de récupération tolérés. Les essais archivés de l'image n'établissent ni politique de sauvegarde automatique ni service de haute disponibilité.
+- **Coûts :** distinguer le tarif du plan de ceux de la VM Azure, des disques, du réseau, des sauvegardes et des services externes. Arrêter l'OS invité n'équivaut pas à désallouer la VM ; disques et réseau peuvent encore être facturés après désallocation. Consultez les [états et la facturation des VM Azure](https://learn.microsoft.com/fr-fr/azure/virtual-machines/states-billing).
+- **Responsabilités institutionnelles :** évaluer emplacement des données, sauvegardes, réplication, flux sortants, télémétrie et services externes selon vos politiques. Un déploiement dans votre abonnement ne prouve pas à lui seul résidence exclusive des données, absence de télémétrie ou conformité réglementaire. Une mise à jour d'image ne migre pas automatiquement les données ou la configuration d'une VM existante.
 
 ---
 

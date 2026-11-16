@@ -16,14 +16,14 @@ Two loading scenarios are covered below:
 ## Prerequisites
 
 - VIVO is running and accessible at `https://<fqdn>/`
-- You are logged in as the **site administrator** (the email and password set at deployment)
+- You are logged in as the **site administrator** (the account secured for this instance; see [[Post-Deployment-Verification#first-vivo-administrator-login]])
 - Navigate to: **Site Admin → Add/Remove RDF Data**
 
 ---
 
 ## Scenario 1 — Without i18n (English only)
 
-Load a single N3 file. Labels are embedded in English with no language tags.
+Load a single N3 file. The current upstream file includes English language-tagged labels; it is not an untagged dataset.
 
 ### Step 1 — Load the sample data
 
@@ -31,7 +31,7 @@ In **Add/Remove RDF Data**:
 
 | Field | Value |
 |-------|-------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/sample-data.n3` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/sample-data.n3` |
 | Action | **Add instance data** |
 | File type | **N3** |
 
@@ -51,27 +51,13 @@ The `i18n/` directory of the sample data repository distributes labels by locale
 
 | File | Content |
 |------|---------|
-| [`sample-data.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data.ttl) | Base data — structure and relationships, **no language-tagged labels** |
-| [`sample-data-en_US.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-en_US.ttl) | English (`en_US`) labels for all resources |
-| [`sample-data-fr_CA.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-fr_CA.ttl) | French Canadian (`fr_CA`) labels for all resources |
+| [`sample-data-i18n.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n.ttl) | Base data — structure, relationships and English-tagged labels |
+| [`sample-data-i18n-en_US.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-en_US.ttl) | Additional English (`en_US`) statements; not a complete set for every resource |
+| [`sample-data-i18n-fr_CA.ttl`](https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-fr_CA.ttl) | Additional French Canadian (`fr_CA`) statements; not a complete translation |
 
 ### Step 1 — Enable multi-locale mode
 
-SSH into the VM and configure `runtime.properties` for multi-locale:
-
-```bash
-sudo sed -i \
-  -e 's|^languages\.forceLocale|#languages.forceLocale|' \
-  -e 's|^#\?languages\.selectableLocales.*|languages.selectableLocales = en_US, fr_CA|' \
-  -e 's|^RDFService\.languageFilter.*|RDFService.languageFilter = true|' \
-  /data/vivo/home/config/runtime.properties
-sudo systemctl restart tomcat
-```
-
-Wait for Tomcat to restart (~30 seconds), then verify:
-```bash
-grep -E "languageFilter|forceLocale|selectableLocales" /data/vivo/home/config/runtime.properties
-```
+Follow [[Configuring-VIVO#mode-2--multi-locale]] to configure the active file, including missing or commented properties. After restarting Tomcat, verify the selector and sample values before importing more data. The base file already includes English labels; the locale files supplement it.
 
 ### Step 2 — Load base data
 
@@ -79,7 +65,7 @@ In **Site Admin → Add/Remove RDF Data**:
 
 | Field | Value |
 |-------|-------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -89,7 +75,7 @@ Click **Submit**.
 
 | Field | Value |
 |-------|-------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-en_US.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-en_US.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -99,7 +85,7 @@ Click **Submit**.
 
 | Field | Value |
 |-------|-------|
-| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/master/i18n/sample-data-fr_CA.ttl` |
+| URL | `https://raw.githubusercontent.com/vivo-project/sample-data/main/i18n/sample-data-i18n-fr_CA.ttl` |
 | Action | **Add instance data** |
 | File type | **Turtle** |
 
@@ -134,22 +120,22 @@ Verify the visualization data API returns results before testing the browser UI:
 
 ```bash
 # List all indexed research area concepts
-curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
+curl -sS "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=all&data=concepts" | head -c 500
 
 # Retrieve researchers linked to a specific concept
-curl -sk "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
+curl -sS "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" | head -c 500
 ```
 
-Expected: A JavaScript JSONP callback containing JSON data (`ipretResults({...})`).
+For the request containing `callback=ipretResults`, inspect the JSONP response (`ipretResults({...})`) and its records; this does not validate the browser visualization.
 
-If the response is HTML (a VIVO error page), the data is missing. If the browser blocks the request, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+If the response is HTML, inspect HTTP status, authentication and the application error; it does not uniquely prove missing data. If the browser blocks the request, see [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ### Check Content-Type header
 
 Browsers enforce strict MIME checking. Confirm nginx returns the correct type:
 
 ```bash
-curl -sk -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
+curl -sS -I "https://<fqdn>/visualizationAjax?vis=capabilitymap&query=Rhetoric&callback=ipretResults&noCacheIE=1" \
   | grep -i content-type
 ```
 
@@ -158,15 +144,15 @@ Expected:
 content-type: application/javascript; charset=UTF-8
 ```
 
-If it returns `text/html`, apply the nginx fix described in [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
+If it returns `text/html`, inspect the response and active configuration before considering the historical workaround in [[Troubleshooting#capability-map-is-empty--jsonp-blocked-by-mime-type]].
 
 ---
 
 ## Namespace note
 
-The VIVO sample data from [vivo-project/sample-data](https://github.com/vivo-project/sample-data) uses the default namespace `http://vivo.mydomain.edu/individual/`. When your VIVO instance is configured with a custom namespace (e.g. `http://vivo.myinstitution.edu/individual/`), the Capability Map and search features will work correctly, but direct URI navigation to individual profile pages may not resolve.
+Inspect the namespaces in the chosen upstream files: their resource URIs can differ from the namespace configured for your instance. Loading a file does not rewrite its identifiers. Verify profile links, search and visualizations rather than assuming they work for every namespace combination.
 
-This is expected when using Lyrasis sample data as-is on a customized deployment. The data serves its purpose for exploring VIVO features; it is not intended for production use.
+The archived 1.2.0 Firefox scenario reconstructed selected data through forms, with incomplete source subjects and an unsupported publication-venue relation omitted. It did not exercise this RDF-import procedure or establish an identical graph. Upstream files may change; record the revision used for a repeatable test.
 
 ---
 

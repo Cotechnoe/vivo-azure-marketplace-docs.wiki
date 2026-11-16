@@ -6,7 +6,7 @@ Utilisez ce guide pour vérifier que l'offre VIVO Azure Marketplace se déploie 
 
 > Utilisez le guide complet [[Déployer depuis le Marketplace|fr_Deploying-from-Marketplace]] si vous prévoyez de conserver l'instance ou de charger des données institutionnelles.
 
-> **Durée estimée :** prévoyez 20 à 30 minutes avec un abonnement Azure actif. La création ou la vérification d'un nouveau compte Azure peut prendre plus de temps.
+> **Délai :** vérification du compte, capacité régionale, initialisation de la VM et émission du certificat varient ; aucun délai de déploiement ou de certificat n'est garanti.
 
 ---
 
@@ -18,7 +18,7 @@ Utilisez ce guide pour vérifier que l'offre VIVO Azure Marketplace se déploie 
 2. Accédez à [Azure gratuit](https://azure.microsoft.com/fr-fr/free/) et créez un compte Azure. L'inscription crée ou active un abonnement Azure ; elle peut demander une vérification d'identité et de paiement.
 3. Connectez-vous au [portail Azure](https://portal.azure.com/) et vérifiez que vous pouvez sélectionner un abonnement actif.
 
-La création de la VM, de l'adresse IP publique et du disque géré peut entraîner des frais Azure après l'épuisement d'un crédit gratuit ou d'une période d'essai. Consultez les tarifs et les conditions de l'abonnement affichés lors de l'inscription avant de continuer.
+Le plan Marketplace, la VM, l'IP publique et les disques peuvent être facturés ; ne supposez pas que l'offre est couverte par les crédits ou services du compte gratuit. Consultez les tarifs et les conditions de l'abonnement affichés lors de l'inscription avant de continuer.
 
 ### 2. Diagnostiquer l'accès pour un compte existant
 
@@ -38,53 +38,29 @@ Si l'assistant demande uniquement de coller une clé publique SSH, créez-en une
 
 ### 4. Prévoir la suppression
 
-Prévoyez de supprimer le groupe de ressources d'évaluation lorsque vous avez terminé. La suppression du groupe retire la VM, l'adresse IP publique, le disque géré et les frais associés.
+Utilisez un groupe de ressources dédié à l'évaluation, sans données institutionnelles. Convenez de la personne autorisée à retirer les ressources à la fin de l'essai. Vérifiez tarif du plan et frais Azure avant toute création.
 
-Ne chargez pas de données institutionnelles réelles dans cet environnement. La VM `Standard_D2s_v3` et le disque de données de 64 Go ci-dessous sont destinés aux tests uniquement.
+## Étape 1 — Sélectionner l'offre et l'image
 
-## Étape 1 — Ouvrir l'offre
+Ouvrez l'[offre VIVO](https://marketplace.microsoft.com/fr-fr/product/cotechnoe.vivo-research-profiles?tab=Overview). Confirmez si vous évaluez l'offre publique ou la préversion 1.2.0 ; le [[statut daté|fr_Home#image-120--statut-et-vérifications]] les distingue.
 
-Ouvrez **VIVO Knowledge Graph** dans le [Microsoft Azure Marketplace](https://marketplace.microsoft.com/en-us/product/cotechnoe.vivo-research-profiles?tab=Overview), puis sélectionnez **Créer**.
+## Étape 2 — Configurer et déployer
 
-## Étape 2 — Renseigner les champs essentiels
+Suivez [[fr_Deploying-from-Marketplace]] pour VM, disques, réseau et parcours Custom data prévu pour l'image 1.2.0. Ce guide fournit l'exemple de configuration et distingue le déploiement ARM direct. Les contrôles archivés de l'image ne valident pas l'assistant Marketplace de bout en bout.
 
-Les valeurs suivantes correspondent au modèle de référence et sont proposées pour l'évaluation. L'assistant réel n'a pas été vérifié indépendamment par rapport à ce modèle; confirmez les champs et la version de l'image sélectionnée avant le déploiement. Si un champ nécessaire manque ou diffère, arrêtez et contactez l'éditeur.
+Utilisez un namespace temporaire comme `https://vivo-evaluation.example.org/individual/`, un courriel administrateur contrôlé et une locale comme `en_US`. Choisissez les capacités VM/disque pour l'évaluation ; aucune taille minimale ni capacité de charge n'est établie ici.
 
-| Section | Champ | Valeur d'évaluation |
-|---------|-------|---------------------|
-| Informations de base | Groupe de ressources | Créez un groupe de ressources d'évaluation clairement nommé, par exemple `rg-vivo-evaluation`. |
-| Informations de base | Nom d'utilisateur admin et authentification SSH | Utilisez un nom de compte que vous contrôlez. Sélectionnez **Générer une nouvelle paire de clés** lorsque cette option est disponible, puis téléchargez et conservez le fichier de clé privée. Sinon, collez une clé publique OpenSSH existante. |
-| Configuration de la VM | Taille de VM | `Standard_D2s_v3` |
-| Configuration de la VM | Taille du disque de données | `64 Go` |
-| Configuration de la VM | Adresse IP source SSH autorisée | Votre adresse IP publique actuelle avec `/32`, par exemple `203.0.113.42/32`. |
-| Configuration VIVO | Espace de noms RDF VIVO | Une URI temporaire et unique, par exemple `https://vivo-evaluation.example.org/individual/`. |
-| Configuration VIVO | Courriel administrateur VIVO | Une adresse courriel à laquelle vous avez accès. |
-| Configuration VIVO | Langue(s) VIVO | Sélectionnez une langue, par exemple `en_US`. |
-| Configuration VIVO | Activer le filtre de langue RDF | Laissez désactivé. |
+## Étape 3 — Vérifier initialisation et HTTPS
 
-Ne remplacez pas la configuration cloud-init générée par un modèle via **Avancé → Données personnalisées**. Le modèle ARM de référence génère sa propre configuration de premier démarrage; sa correspondance avec l'offre publiée reste à vérifier.
+Suivez [[fr_Post-Deployment-Verification]] pour vérifier cloud-init, stockage et services. Configurez ensuite le DNS au besoin et suivez [[fr_HTTPS-TLS-Certificate]] pour obtenir et vérifier un certificat pour `https://<fqdn>/` avant d'entrer des identifiants. Une réponse HTTP avec vérification du certificat désactivée ne prouve pas la confiance du navigateur.
 
-## Étape 3 — Créer et attendre
+Un accueil affiché confirme seulement la réponse de cette page. Vérifiez séparément compte, configuration et fonctions prévus ; les tests de population par formulaires n'établissent pas l'import des données d'exemple.
 
-Vérifiez le déploiement, puis sélectionnez **Créer**. Attendez 5 à 10 minutes après qu'Azure a signalé la fin du déploiement : la VM doit encore initialiser VIVO, Solr, Tomcat et nginx.
+## Étape 4 — Terminer l'évaluation
 
-## Étape 4 — Ouvrir VIVO
-
-Relevez le FQDN Azure créé pour la VM, puis ouvrez :
-
-```
-https://<fqdn-azure>/
-```
-
-Utilisez le FQDN plutôt que l'adresse IP publique. Le premier démarrage tente de provisionner le certificat TLS pour ce nom. Si HTTPS n'est pas prêt, attendez quelques minutes, puis consultez [[Certificat HTTPS / TLS|fr_HTTPS-TLS-Certificate]].
-
-L'affichage de la page d'accueil VIVO confirme que le parcours de déploiement de base fonctionne. Pour une vérification des services, consultez [[Vérification post-déploiement|fr_Post-Deployment-Verification]].
-
-## Étape 5 — Supprimer l'environnement d'évaluation
-
-Lorsque vous avez terminé, supprimez le groupe de ressources d'évaluation dans le portail Azure. Cette opération supprime la VM, l'adresse IP publique, le disque géré et les ressources associées, et arrête les frais ultérieurs.
+Avant toute suppression, confirmez que le groupe ne contient que des ressources d'évaluation jetables et préservez ce qui est nécessaire par une sauvegarde restaurable. Après autorisation, retirez ce groupe dédié, vérifiez la fin de la suppression et examinez ressources restantes et facturation. Les ressources hors de ce groupe, sauvegardes et stockage conservé peuvent continuer à être facturés. Consultez les [états et la facturation des VM Azure](https://learn.microsoft.com/fr-fr/azure/virtual-machines/states-billing).
 
 ## Étapes suivantes
 
-- Utilisez [[Déployer depuis le Marketplace|fr_Deploying-from-Marketplace]] pour un déploiement orienté production, le dimensionnement et la configuration de sécurité.
-- Utilisez [[Chargement des données d'exemple|fr_Loading-Sample-Data]] seulement si vous conservez un environnement hors production pour poursuivre l'exploration.
+- Consultez [[fr_Configuring-VIVO#exploitation-sauvegardes-et-coûts]] avant de conserver le service.
+- Utilisez [[fr_Loading-Sample-Data]] seulement sur une instance dédiée hors production.

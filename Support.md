@@ -14,9 +14,18 @@ For issues specific to this Azure Marketplace VM offer (deployment failures, ARM
 - **GitHub Issues:** [https://github.com/Cotechnoe/vivo-azure-marketplace-docs/issues](https://github.com/Cotechnoe/vivo-azure-marketplace-docs/issues)
 
 When reporting an issue, please include:
+
+- The image version (for example 1.2.0), VIVO/Vitro versions and public/preview status, kept distinct
+- The configuration path actually followed (Marketplace/Custom data or direct ARM)
 - The Azure region and VM size used
 - The output of `sudo cloud-init status --long`
 - Relevant log excerpts from `/var/log/vivo-first-boot.log` or `sudo journalctl -u tomcat --no-pager -n 50`
+
+---
+
+Review and redact all output before publication. Do not attach secrets, passwords, private keys, tokens, IP addresses, internal hostnames or personal data. `make diag` can print configuration and logs; do not paste its full output without review. Preparing a diagnostic does not authorize deletion or reinitialization.
+
+Maintenance, certificate, backup and recovery responsibilities are described in [[Configuring-VIVO#operations-backups-and-costs]]. A passed test or Marketplace certification is not a compliance or capacity guarantee.
 
 ---
 

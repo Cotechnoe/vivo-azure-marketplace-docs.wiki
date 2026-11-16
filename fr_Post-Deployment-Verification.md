@@ -37,7 +37,7 @@ Le script couvre **12 rubriques de diagnostic** et affiche un résumé en couleu
 | 7 | Certificat TLS | Texte d'expiration de NGINX local ; sans validation de chaîne, de nom ou de seuil d'expiration |
 | 8 | Pare-feu UFW | Entrées DENY textuelles pour 8983/8080 ; pas un audit NSG effectif |
 | 9 | Solr ping | Le cœur `vivocore` répond OK (testé depuis la VM) |
-| 10 | Endpoint SPARQL | `/api/sparqlQuery` répond (200 ou 403 — les deux sont acceptables) |
+| 10 | Endpoint SPARQL | Réponse HTTP 200 ; 403 ou 401 avec défi Basic valide signalés en WARN ; résultat de requête non validé |
 | 11 | Heap Tomcat | Réglages de tas trouvés dans les fichiers ; pas leur adéquation à la charge |
 | 12 | Scan erreurs | Lignes récentes correspondantes signalées comme avertissements ; pas un audit exhaustif |
 
@@ -53,12 +53,15 @@ Le script couvre **12 rubriques de diagnostic** et affiche un résumé en couleu
 > **WARNs attendus :**
 > - *Marqueur premier boot absent* — rétrogradé en WARN si le journal confirme la fin du boot. Ce repli repose sur une heuristique textuelle ; confirmez la fin et examinez le marqueur absent avant de vous fier à l'initialisation.
 > - *`/data` introuvable* — l'utilisation de la racine est affichée en remplacement. Cela ne prouve pas que le disque de données prévu est disponible ; examinez le problème avant de charger des données.
+> - *Accès SPARQL restreint* — un 403 ou un 401 avec défi Basic valide indique que le point d’accès a répondu ; aucune requête authentifiée n’a été testée.
 
 ---
 
 ## Interpréter les limites du diagnostic
 
-L'outil accepte un statut SPARQL 200 ou 403 sans valider le résultat d'une requête authentifiée. Un 401 avec défi d'authentification peut indiquer un point d'accès protégé, mais l'outil actuel le signale comme FAIL. Examinez statut, défi et politique d'accès ; ne rendez pas SPARQL public pour supprimer un échec de diagnostic.
+L’outil corrigé accepte une réponse HTTP 200 sans valider le résultat de la requête. Un HTTP 403 ou un HTTP 401 avec défi `WWW-Authenticate: Basic` valide, comprenant le paramètre obligatoire `realm`, est signalé en WARN : le point d’accès a répondu, mais aucune requête authentifiée n’a été testée. Un 401 sans défi Basic valide, un statut HTTP inattendu ou une erreur de connexion ou de transfert SSH/curl reste un FAIL.
+
+Les anciennes versions de l’outil n’acceptent que 200/403 et signalent 401 comme FAIL. Comparez votre script local au dépôt courant avant d’interpréter le résultat. Examinez statut, défi et politique d’accès ; ne rendez pas SPARQL public pour supprimer un échec de diagnostic.
 
 Les sondes HTTP/HTTPS s'exécutent **dans la VM**. Elles ne valident ni accès NSG externe, ni DNS, ni confiance du navigateur, ni récupération des sauvegardes. `curl -k` contourne la vérification du certificat ; une page reçue ainsi ne prouve pas la confiance TLS. Relisez et expurgez la sortie du diagnostic avant partage : elle affiche adresses, configuration et extraits de journaux.
 

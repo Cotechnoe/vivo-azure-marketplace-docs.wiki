@@ -37,7 +37,7 @@ The script covers **12 diagnostic sections** and prints a colour-coded summary:
 | 7 | TLS certificate | Expiry text from local NGINX; no chain, hostname or expiry-threshold validation |
 | 8 | UFW firewall | Textual DENY entries for 8983/8080; not an effective NSG audit |
 | 9 | Solr ping | `vivocore` core responds OK (tested from inside the VM) |
-| 10 | SPARQL endpoint | `/api/sparqlQuery` responds (200 or 403 — both acceptable) |
+| 10 | SPARQL endpoint | HTTP 200 response; 403 or 401 with a valid Basic challenge reported as WARN; query results not validated |
 | 11 | Tomcat heap | Heap settings found in files, not workload suitability |
 | 12 | Error scan | Recent matching log lines reported as warnings; not an exhaustive scan |
 
@@ -53,12 +53,15 @@ The script covers **12 diagnostic sections** and prints a colour-coded summary:
 > **Expected WARNs:**
 > - *First-boot marker absent* — downgraded to WARN when the log confirms the boot completed. The fallback is a log-text heuristic; confirm completion and investigate a missing marker before relying on initialization.
 > - *`/data` not found* — root filesystem usage is reported as a fallback. This does not prove the intended data disk is available; investigate before loading data.
+> - *SPARQL access restricted* — a 403 or a 401 with a valid Basic challenge shows that the endpoint responded; an authenticated query has not been tested.
 
 ---
 
 ## Interpret the diagnostic limits
 
-A 200 or 403 SPARQL status is accepted by this helper, without validating authenticated query results. A 401 with an authentication challenge can indicate a protected endpoint, but the current helper reports it as FAIL. Inspect status, challenge and access policy; do not make SPARQL public just to clear a diagnostic failure.
+The updated helper accepts an HTTP 200 response without validating query results. HTTP 403 and HTTP 401 with a valid `WWW-Authenticate: Basic` challenge, including its required `realm` parameter, are reported as WARN: the endpoint responded, but an authenticated query has not been tested. A 401 without a valid Basic challenge, an unexpected HTTP status or an SSH/curl connection or transfer error remains a FAIL.
+
+Older helper revisions accept only 200/403 and report 401 as FAIL. Compare your local script with the current repository before interpreting the result. Inspect status, challenge and access policy; do not make SPARQL public just to clear a diagnostic failure.
 
 HTTP/HTTPS probes run **inside the VM**. They do not validate external NSG reachability, DNS, browser trust or backup recoverability. `curl -k` bypasses certificate checks; a successful page response with that option is not a TLS trust check. Review and redact the diagnostic output before sharing it, as it prints addresses, configuration and log excerpts.
 
